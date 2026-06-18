@@ -1,0 +1,206 @@
+# code2llm | 51f 3983L | shell:20,yaml:9,conf:4,yml:3,txt:2,ini:2,javascript:2,c:2,go:2,cpp:2,python:1 | 2026-06-18
+# generated in 0.01s
+# CC̅=3.5 | critical:8/224 | dups:0 | cycles:8
+
+HEALTH[17]:
+  🔴 GOD   src/host/cmd/uritic-host/main.go = 880L, 7 classes, 43m, max CC=32
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject -> src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32-i2c-http-mqtt.src.main.F -> src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi -> src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🔴 CYCLE Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete. This indicates high coupling and may lead to infinite recursion or initialization issues.
+  🟡 CC    dispatch CC=26 (limit:15)
+  🟡 CC    handleUriCallJson CC=36 (limit:15)
+  🟡 CC    control CC=15 (limit:15)
+  🟡 CC    add_trace CC=29 (limit:15)
+  🟡 CC    handleUriCall CC=37 (limit:15)
+  🟡 CC    Dispatch CC=32 (limit:15)
+  🟡 CC    run CC=17 (limit:15)
+  🟡 CC    profile_transport CC=21 (limit:15)
+
+REFACTOR[3]:
+  1. split src/host/cmd/uritic-host/main.go  (god module)
+  2. split 8 high-CC methods  (CC>15)
+  3. break 8 circular dependencies
+
+PIPELINES[60]:
+  [1] Src [out]: out
+      PURITY: 100% pure
+  [2] Src [connect]: connect → encString → utf8
+      PURITY: 100% pure
+  [3] Src [proto]: proto → setState
+      PURITY: 100% pure
+  [4] Src [vh]: vh → setState
+      PURITY: 100% pure
+  [5] Src [pl]: pl → setState
+      PURITY: 100% pure
+  [6] Src [body]: body → disconnect → sendRaw
+      PURITY: 100% pure
+  [7] Src [off]: off → sendRaw
+      PURITY: 100% pure
+  [8] Src [payload]: payload → sendRaw
+      PURITY: 100% pure
+  [9] Src [subscribe]: subscribe → concat
+      PURITY: 100% pure
+  [10] Src [id]: id → publish → utf8
+      PURITY: 100% pure
+  [11] Src [bytes]: bytes → disconnect → sendRaw
+      PURITY: 100% pure
+  [12] Src [tic_usb_get_status]: tic_usb_get_status → memset
+      PURITY: 100% pure
+  [13] Src [tic_usb_energize]: tic_usb_energize → quick → control → xSemaphoreTake
+      PURITY: 100% pure
+  [14] Src [tic_usb_exit_safe_start]: tic_usb_exit_safe_start → quick → control → xSemaphoreTake
+      PURITY: 100% pure
+  [15] Src [tic_usb_deenergize]: tic_usb_deenergize → quick → control → xSemaphoreTake
+      PURITY: 100% pure
+  [16] Src [tic_usb_halt_and_hold]: tic_usb_halt_and_hold → quick → control → xSemaphoreTake
+      PURITY: 100% pure
+  [17] Src [tic_usb_go_home]: tic_usb_go_home → write7 → control → xSemaphoreTake
+      PURITY: 100% pure
+  [18] Src [tic_usb_set_target_position]: tic_usb_set_target_position → write32 → control → xSemaphoreTake
+      PURITY: 100% pure
+  [19] Src [tic_usb_set_max_speed]: tic_usb_set_max_speed → write32 → control → xSemaphoreTake
+      PURITY: 100% pure
+  [20] Src [tic_usb_set_max_accel]: tic_usb_set_max_accel → write32 → control → xSemaphoreTake
+      PURITY: 100% pure
+  [21] Src [main]: main → getenvDefault
+      PURITY: 100% pure
+  [22] Src [handleCall]: handleCall → writeJSON
+      PURITY: 100% pure
+  [23] Src [server]: server → jsonBool
+      PURITY: 100% pure
+  [24] Src [mqtt]: mqtt → jsonBool
+      PURITY: 100% pure
+  [25] Src [tic]: tic → jsonBool
+      PURITY: 100% pure
+  [26] Src [handleHttpCall]: handleHttpCall → sendCors
+      PURITY: 100% pure
+  [27] Src [mqttCallback]: mqttCallback → t → ensureMqtt
+      PURITY: 100% pure
+  [28] Src [setup]: setup → delay → htmlPage → F → ...(1 more)
+      PURITY: 100% pure
+  [29] Src [loop]: loop → ensureMqtt
+      PURITY: 100% pure
+  [30] Src [daemon_task]: daemon_task → usb_host_lib_handle_events → client_event_cb → usb_host_device_close → ...(7 more)
+      PURITY: 100% pure
+  [31] Src [ESP_LOGI]: ESP_LOGI → client_task → ESP_ERROR_CHECK → ctrl_cb → ...(4 more)
+      PURITY: 100% pure
+  [32] Src [mqttClient]: mqttClient
+      PURITY: 100% pure
+  [33] Src [mqttConnected]: mqttConnected
+      PURITY: 100% pure
+  [34] Src [getRequest]: getRequest
+      PURITY: 100% pure
+  [35] Src [baseReq]: baseReq → setRequest
+      PURITY: 100% pure
+  [36] Src [req]: req → show
+      PURITY: 100% pure
+  [37] Src [res]: res
+      PURITY: 100% pure
+  [38] Src [txt]: txt → show
+      PURITY: 100% pure
+  [39] Src [connectMqtt]: connectMqtt → mqttTopics
+      PURITY: 100% pure
+  [40] Src [topics]: topics → show
+      PURITY: 100% pure
+  [41] Src [client]: client → show
+      PURITY: 100% pure
+  [42] Src [get_bool]: get_bool
+      PURITY: 100% pure
+  [43] Src [json_print]: json_print → http_options → httpd_resp_set_hdr → http_root → ...(2 more)
+      PURITY: 100% pure
+  [44] Src [parse_stepper_uri]: parse_stepper_uri → snprintf → cJSON_Delete → http_options → ...(4 more)
+      PURITY: 100% pure
+  [45] Src [httpd_register_uri_handler]: httpd_register_uri_handler
+      PURITY: 100% pure
+  [46] Src [mqtt_event]: mqtt_event → snprintf → cJSON_Delete → http_options → ...(4 more)
+      PURITY: 100% pure
+  [47] Src [esp_mqtt_client_register_event]: esp_mqtt_client_register_event → app_main → ESP_ERROR_CHECK
+      PURITY: 100% pure
+  [48] Src [esp_mqtt_client_start]: esp_mqtt_client_start → app_main → ESP_ERROR_CHECK
+      PURITY: 100% pure
+  [49] Src [server]: server → jsonBool
+      PURITY: 100% pure
+  [50] Src [tic]: tic → jsonBool
+      PURITY: 100% pure
+
+LAYERS:
+  host/                           CC̄=5.2    ←in:0  →out:0
+  │ !! main.go                    359L  5C   18m  CC=26     ←0
+  │
+  esp32/                          CC̄=4.8    ←in:0  →out:0
+  │ !! main.cpp                   291L  0C   18m  CC=37     ←0
+  │ platformio.ini              13L  0C    0m  CC=0.0    ←0
+  │
+  scripts/                        CC̄=4.0    ←in:0  →out:0
+  │ integration-test.sh        247L  0C    4m  CC=0.0    ←0
+  │ !! generate-urisys-runtime    205L  0C    7m  CC=21     ←0
+  │ run-urisys-flow.sh          37L  0C    0m  CC=0.0    ←0
+  │ build-host.sh               31L  0C    1m  CC=0.0    ←0
+  │ build-esp32.sh              26L  0C    0m  CC=0.0    ←0
+  │ ci-markpact.sh              24L  0C    0m  CC=0.0    ←0
+  │ smoke-host-mock.sh          18L  0C    0m  CC=0.0    ←0
+  │ docker-up.sh                17L  0C    0m  CC=0.0    ←0
+  │ build-esp32p4-usb.sh        15L  0C    0m  CC=0.0    ←0
+  │ build-all.sh                14L  0C    0m  CC=0.0    ←0
+  │ docker-smoke-mqtt.sh        13L  0C    0m  CC=0.0    ←0
+  │ docker-smoke-http.sh        10L  0C    0m  CC=0.0    ←0
+  │ run-rpi3-http-mqtt.sh        8L  0C    0m  CC=0.0    ←0
+  │ run-linux-http-mqtt.sh       8L  0C    0m  CC=0.0    ←0
+  │ flash-esp32.sh               5L  0C    0m  CC=0.0    ←0
+  │ docker-build.sh              4L  0C    0m  CC=0.0    ←0
+  │ docker-down.sh               4L  0C    0m  CC=0.0    ←0
+  │ docker-smoke-routes.sh       4L  0C    0m  CC=0.0    ←0
+  │ docker-tic-list.sh           4L  0C    0m  CC=0.0    ←0
+  │
+  src/                            CC̄=3.1    ←in:0  →out:0
+  │ !! main.go                    880L  7C   43m  CC=32     ←0
+  │ !! main.cpp                   295L  0C   23m  CC=36     ←0
+  │ !! main.c                     258L  0C   35m  CC=29     ←0
+  │ !! tic_usb.c                  189L  0C   34m  CC=15     ←0
+  │ mqtt-ws-mini.js             85L  1C   28m  CC=7      ←0
+  │ app.js                      85L  0C   13m  CC=6      ←0
+  │ platformio.ini              14L  0C    0m  CC=0.0    ←0
+  │ CMakeLists.txt               8L  0C    0m  CC=0.0    ←0
+  │ CMakeLists.txt               5L  0C    0m  CC=0.0    ←0
+  │ idf_component.yml            2L  0C    0m  CC=0.0    ←0
+  │
+  ./                              CC̄=0.0    ←in:0  →out:0
+  │ docker-compose.yml         114L  0C    0m  CC=0.0    ←0
+  │ project.sh                  63L  0C    0m  CC=0.0    ←0
+  │ Makefile                    35L  0C    0m  CC=0.0    ←0
+  │ docker-compose.usbip.yml    21L  0C    0m  CC=0.0    ←0
+  │ tree.sh                      1L  0C    0m  CC=0.0    ←0
+  │
+  docker/                         CC̄=0.0    ←in:0  →out:0
+  │ Dockerfile                  76L  0C    0m  CC=0.0    ←0
+  │ nginx.conf                  27L  0C    0m  CC=0.0    ←0
+  │ mosquitto.conf              12L  0C    0m  CC=0.0    ←0
+  │
+  mqtt/                           CC̄=0.0    ←in:0  →out:0
+  │ mosquitto.conf              12L  0C    0m  CC=0.0    ←0
+  │ mosquitto-websocket.conf    12L  0C    0m  CC=0.0    ←0
+  │
+  flows/                          CC̄=0.0    ←in:0  →out:0
+  │ tic-t249-hybrid-pc-esp32.uri.flow.yaml    44L  0C    0m  CC=0.0    ←0
+  │ tic-t249-safe-relative-move.uri.flow.yaml    34L  0C    0m  CC=0.0    ←0
+  │
+  profiles/                       CC̄=0.0    ←in:0  →out:0
+  │ targets.yaml               142L  0C    0m  CC=0.0    ←0
+  │ urisys.runtime.hybrid.yaml    85L  0C    0m  CC=0.0    ←0
+  │ stepper.payload.schema.yaml    34L  0C    0m  CC=0.0    ←0
+  │ urisys.runtime.mqtt-pc.yaml    30L  0C    0m  CC=0.0    ←0
+  │ urisys.runtime.esp32-only.yaml    28L  0C    0m  CC=0.0    ←0
+  │ urisys.runtime.pc-only.yaml    28L  0C    0m  CC=0.0    ←0
+  │ edge.config.yaml             7L  0C    0m  CC=0.0    ←0
+  │
+
+COUPLING: no cross-package imports detected
+
+EXTERNAL:
+  validation: run `vallm batch .` → validation.toon
+  duplication: run `redup scan .` → duplication.toon

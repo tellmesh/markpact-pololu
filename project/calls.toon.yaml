@@ -1,0 +1,194 @@
+# code2llm call graph | /home/tom/github/tellmesh/markpact-pololu
+# generated in 0.13s
+# nodes: 191 | edges: 232 | modules: 9
+# CC̄=3.5
+
+HUBS[20]:
+  esp32.src.main.handleUriCall
+    CC=37  in:0  out:33  total:33
+  src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+    CC=36  in:2  out:25  total:27
+  src.host.cmd.uritic-host.main.main
+    CC=9  in:0  out:25  total:25
+  scripts.generate-urisys-runtime.profile_transport
+    CC=21  in:2  out:23  total:25
+  src.host.cmd.uritic-host.main.Dispatch
+    CC=32  in:3  out:20  total:23
+  src.web.mqtt-ws-mini.MiniMqttWs.connect
+    CC=7  in:0  out:19  total:19
+  host.cmd.uritic-host.main.dispatch
+    CC=26  in:1  out:18  total:19
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    CC=15  in:7  out:11  total:18
+  src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+    CC=29  in:1  out:17  total:18
+  scripts.generate-urisys-runtime.build_resolver
+    CC=9  in:1  out:15  total:16
+  scripts.generate-urisys-runtime.main
+    CC=6  in:0  out:15  total:15
+  src.host.cmd.uritic-host.main.handleLegacyCallTopic
+    CC=4  in:1  out:14  total:15
+  src.host.cmd.uritic-host.main.run
+    CC=17  in:1  out:12  total:13
+  host.cmd.uritic-host.main.main
+    CC=2  in:0  out:12  total:12
+  src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+    CC=2  in:2  out:10  total:12
+  host.cmd.uritic-host.main.runTiccmd
+    CC=5  in:2  out:10  total:12
+  src.host.cmd.uritic-host.main.connect
+    CC=6  in:1  out:11  total:12
+  src.host.cmd.uritic-host.main.handleCall
+    CC=8  in:0  out:12  total:12
+  src.host.cmd.uritic-host.main.runTiccmd
+    CC=5  in:2  out:10  total:12
+  src.host.cmd.uritic-host.main.handleRequestTopic
+    CC=5  in:1  out:10  total:11
+
+MODULES:
+  esp32.src.main  [16 funcs]
+    addTrace  CC=4  out:9
+    delay  CC=1  out:0
+    handleUriCall  CC=37  out:33
+    in  CC=2  out:2
+    jsonBool  CC=6  out:2
+    jsonString  CC=2  out:2
+    loop  CC=1  out:2
+    out  CC=4  out:9
+    parseStepperUri  CC=8  out:4
+    sendError  CC=1  out:1
+  host.cmd.uritic-host.main  [15 funcs]
+    boolFrom  CC=6  out:1
+    clamp64  CC=3  out:0
+    dispatch  CC=26  out:18
+    errResp  CC=1  out:0
+    getenvDefault  CC=2  out:1
+    handleCall  CC=9  out:10
+    intValue  CC=10  out:5
+    main  CC=2  out:12
+    moveArgs  CC=5  out:5
+    parseStepperURI  CC=7  out:5
+  scripts.generate-urisys-runtime  [6 funcs]
+    build_resolver  CC=9  out:15
+    load_targets  CC=3  out:4
+    main  CC=6  out:15
+    mqtt_meta  CC=3  out:3
+    profile_transport  CC=21  out:23
+    runtime_profiles  CC=4  out:5
+  src.firmware.esp32-i2c-http-mqtt.src.main  [23 funcs]
+    F  CC=1  out:1
+    addError  CC=1  out:1
+    applyMotionLimits  CC=5  out:3
+    base  CC=1  out:1
+    clamp32  CC=3  out:0
+    delay  CC=1  out:3
+    ensureMqtt  CC=1  out:0
+    handleHttpCall  CC=3  out:5
+    handleUriCallJson  CC=36  out:25
+    htmlPage  CC=1  out:1
+  src.firmware.esp32p4-usb-http-mqtt.main.main  [32 funcs]
+    ESP_ERROR_CHECK  CC=1  out:0
+    ESP_LOGI  CC=2  out:0
+    ESP_RETURN_ON_ERROR  CC=1  out:1
+    add_status  CC=1  out:2
+    add_trace  CC=29  out:17
+    app_main  CC=2  out:10
+    apply_motion_limits  CC=3  out:6
+    cJSON_AddBoolToObject  CC=2  out:1
+    cJSON_AddNumberToObject  CC=6  out:4
+    cJSON_Delete  CC=1  out:1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb  [34 funcs]
+    ESP_ERROR_CHECK  CC=1  out:1
+    ESP_LOGI  CC=1  out:1
+    ESP_LOGW  CC=1  out:1
+    client_event_cb  CC=5  out:2
+    client_task  CC=2  out:5
+    control  CC=15  out:11
+    ctrl_cb  CC=2  out:1
+    daemon_task  CC=2  out:1
+    le16  CC=1  out:0
+    le32  CC=1  out:0
+  src.host.cmd.uritic-host.main  [37 funcs]
+    Dispatch  CC=32  out:20
+    RunForever  CC=6  out:5
+    boolFrom  CC=6  out:1
+    clamp64  CC=3  out:0
+    connect  CC=6  out:11
+    errResp  CC=1  out:0
+    exampleMoveCall  CC=1  out:0
+    getenvDefault  CC=2  out:1
+    handleCall  CC=8  out:12
+    handleContract  CC=3  out:5
+  src.web.app  [9 funcs]
+    baseReq  CC=1  out:2
+    client  CC=1  out:1
+    connectMqtt  CC=6  out:10
+    mqttTopics  CC=2  out:5
+    req  CC=1  out:1
+    setRequest  CC=1  out:1
+    show  CC=2  out:1
+    topics  CC=1  out:1
+    txt  CC=2  out:2
+  src.web.mqtt-ws-mini  [19 funcs]
+    body  CC=2  out:5
+    bytes  CC=2  out:5
+    connect  CC=7  out:19
+    disconnect  CC=2  out:4
+    id  CC=1  out:1
+    off  CC=3  out:2
+    payload  CC=3  out:2
+    pl  CC=1  out:2
+    proto  CC=1  out:2
+    publish  CC=2  out:5
+
+EDGES:
+  src.web.mqtt-ws-mini.encString → src.web.mqtt-ws-mini.utf8
+  src.web.mqtt-ws-mini.packet → src.web.mqtt-ws-mini.concat
+  src.web.mqtt-ws-mini.packet → src.web.mqtt-ws-mini.encRemainingLength
+  src.web.mqtt-ws-mini.MiniMqttWs.connect → src.web.mqtt-ws-mini.encString
+  src.web.mqtt-ws-mini.MiniMqttWs.connect → src.web.mqtt-ws-mini.concat
+  src.web.mqtt-ws-mini.MiniMqttWs.connect → src.web.mqtt-ws-mini.packet
+  src.web.mqtt-ws-mini.MiniMqttWs.connect → src.web.mqtt-ws-mini.MiniMqttWs.setState
+  src.web.mqtt-ws-mini.MiniMqttWs.proto → src.web.mqtt-ws-mini.MiniMqttWs.setState
+  src.web.mqtt-ws-mini.MiniMqttWs.vh → src.web.mqtt-ws-mini.MiniMqttWs.setState
+  src.web.mqtt-ws-mini.MiniMqttWs.pl → src.web.mqtt-ws-mini.MiniMqttWs.setState
+  src.web.mqtt-ws-mini.MiniMqttWs.body → src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  src.web.mqtt-ws-mini.MiniMqttWs.body → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.body → src.web.mqtt-ws-mini.packet
+  src.web.mqtt-ws-mini.MiniMqttWs.off → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.payload → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.subscribe → src.web.mqtt-ws-mini.concat
+  src.web.mqtt-ws-mini.MiniMqttWs.subscribe → src.web.mqtt-ws-mini.encString
+  src.web.mqtt-ws-mini.MiniMqttWs.subscribe → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.subscribe → src.web.mqtt-ws-mini.packet
+  src.web.mqtt-ws-mini.MiniMqttWs.id → src.web.mqtt-ws-mini.MiniMqttWs.publish
+  src.web.mqtt-ws-mini.MiniMqttWs.publish → src.web.mqtt-ws-mini.utf8
+  src.web.mqtt-ws-mini.MiniMqttWs.publish → src.web.mqtt-ws-mini.concat
+  src.web.mqtt-ws-mini.MiniMqttWs.publish → src.web.mqtt-ws-mini.encString
+  src.web.mqtt-ws-mini.MiniMqttWs.publish → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.publish → src.web.mqtt-ws-mini.packet
+  src.web.mqtt-ws-mini.MiniMqttWs.bytes → src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  src.web.mqtt-ws-mini.MiniMqttWs.bytes → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.bytes → src.web.mqtt-ws-mini.packet
+  src.web.mqtt-ws-mini.MiniMqttWs.disconnect → src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  src.web.mqtt-ws-mini.MiniMqttWs.disconnect → src.web.mqtt-ws-mini.packet
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xTaskCreatePinnedToCore
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.memset
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.read_block
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le16
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le32
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_energize → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_exit_safe_start → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_deenergize → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_halt_and_hold → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_go_home → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write7
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_target_position → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_speed → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_accel → src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  host.cmd.uritic-host.main.main → host.cmd.uritic-host.main.getenvDefault
+  host.cmd.uritic-host.main.main → host.cmd.uritic-host.main.writeJSON
+  host.cmd.uritic-host.main.handleCall → host.cmd.uritic-host.main.writeJSON
+  host.cmd.uritic-host.main.handleCall → host.cmd.uritic-host.main.errResp
+  host.cmd.uritic-host.main.handleCall → host.cmd.uritic-host.main.dispatch
+  host.cmd.uritic-host.main.dispatch → host.cmd.uritic-host.main.parseStepperURI

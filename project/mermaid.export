@@ -1,0 +1,474 @@
+flowchart TD
+%% generated in 0.00s
+    subgraph esp32__src
+        esp32__src__main__server["server"]
+        esp32__src__main__tic["tic"]
+        esp32__src__main__jsonBool["jsonBool"]
+        esp32__src__main__jsonString["jsonString"]
+        esp32__src__main__sendJson["sendJson"]
+        esp32__src__main__serializeJson["serializeJson"]
+        esp32__src__main__sendError["sendError"]
+        esp32__src__main__out["out"]
+        esp32__src__main__addTrace["addTrace"]
+        esp32__src__main__parseStepperUri("parseStepperUri CC=8")
+        esp32__src__main__clamp64["clamp64"]
+        esp32__src__main__applyMotionLimits["applyMotionLimits"]
+        esp32__src__main__handleUriCall{{handleUriCall CC=37}}
+        esp32__src__main__in["in"]
+        esp32__src__main__setupWiFi["setupWiFi"]
+        esp32__src__main__delay["delay"]
+        esp32__src__main__setup["setup"]
+        esp32__src__main__loop["loop"]
+    end
+    subgraph host__cmd
+        host__cmd__uritic_host__main__main["main"]
+        host__cmd__uritic_host__main__handleCall("handleCall CC=9")
+        host__cmd__uritic_host__main__dispatch{{dispatch CC=26}}
+        host__cmd__uritic_host__main__moveArgs["moveArgs"]
+        host__cmd__uritic_host__main__runCommandOrPlan["runCommandOrPlan"]
+        host__cmd__uritic_host__main__runTiccmd["runTiccmd"]
+        host__cmd__uritic_host__main__parseStepperURI["parseStepperURI"]
+        host__cmd__uritic_host__main__parseCurrentPosition["parseCurrentPosition"]
+        host__cmd__uritic_host__main__writeJSON["writeJSON"]
+        host__cmd__uritic_host__main__errResp["errResp"]
+        host__cmd__uritic_host__main__ticErr["ticErr"]
+        host__cmd__uritic_host__main__boolFrom["boolFrom"]
+        host__cmd__uritic_host__main__strFrom["strFrom"]
+        host__cmd__uritic_host__main__stringValue["stringValue"]
+        host__cmd__uritic_host__main__intValue("intValue CC=10")
+        host__cmd__uritic_host__main__getenvDefault["getenvDefault"]
+        host__cmd__uritic_host__main__abs64["abs64"]
+        host__cmd__uritic_host__main__clamp64["clamp64"]
+    end
+    subgraph scripts__build_host
+        scripts__build_host__build["build"]
+    end
+    subgraph scripts__generate_urisys_runtime
+        scripts__generate_urisys_runtime__load_targets["load_targets"]
+        scripts__generate_urisys_runtime__mqtt_meta["mqtt_meta"]
+        scripts__generate_urisys_runtime__profile_transport{{profile_transport CC=21}}
+        scripts__generate_urisys_runtime__runtime_profiles["runtime_profiles"]
+        scripts__generate_urisys_runtime__build_resolver("build_resolver CC=9")
+        scripts__generate_urisys_runtime__render_header["render_header"]
+        scripts__generate_urisys_runtime__main["main"]
+    end
+    subgraph scripts__integration_test
+        scripts__integration_test__cleanup["cleanup"]
+        scripts__integration_test__json_ok["json_ok"]
+        scripts__integration_test__mqtt_roundtrip["mqtt_roundtrip"]
+        scripts__integration_test__load_resolver_into_runtime["load_resolver_into_runtime"]
+    end
+    subgraph src__firmware
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_start["tic_usb_start"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_get_status["tic_usb_get_status"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_energize["tic_usb_energize"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_exit_safe_start["tic_usb_exit_safe_start"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_deenergize["tic_usb_deenergize"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_halt_and_hold["tic_usb_halt_and_hold"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_go_home["tic_usb_go_home"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_target_position["tic_usb_set_target_position"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_max_speed["tic_usb_set_max_speed"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_max_accel["tic_usb_set_max_accel"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__server["server"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__mqtt["mqtt"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__tic["tic"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__jsonBool["jsonBool"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__jsonString["jsonString"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__serializeJson["serializeJson"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__parseStepperUri("parseStepperUri CC=9")
+        src__firmware__esp32_i2c_http_mqtt__src__main__clamp32["clamp32"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__addError["addError"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__applyMotionLimits["applyMotionLimits"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson{{handleUriCallJson CC=36}}
+        src__firmware__esp32_i2c_http_mqtt__src__main__sendCors["sendCors"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__handleHttpCall["handleHttpCall"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__htmlPage["htmlPage"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__F["F"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__setupWiFi["setupWiFi"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__mqttCallback["mqttCallback"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__t["t"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__base["base"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__ensureMqtt["ensureMqtt"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__setup["setup"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__delay["delay"]
+        src__firmware__esp32_i2c_http_mqtt__src__main__loop["loop"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__le32["le32"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__le16["le16"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__daemon_task["daemon_task"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_lib_handle_events["usb_host_lib_handle_events"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_event_cb["client_event_cb"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_device_close["usb_host_device_close"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_LOGW["ESP_LOGW"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__try_open_device["try_open_device"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_LOGI["ESP_LOGI"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task["client_task"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_ERROR_CHECK["ESP_ERROR_CHECK"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_client_handle_events["usb_host_client_handle_events"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xTaskCreatePinnedToCore["xTaskCreatePinnedToCore"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ctrl_cb["ctrl_cb"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreGive["xSemaphoreGive"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control{{control CC=15}}
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreTake["xSemaphoreTake"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_transfer_free["usb_host_transfer_free"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__vSemaphoreDelete["vSemaphoreDelete"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick["quick"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write7["write7"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write32["write32"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__read_block["read_block"]
+        src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__memset["memset"]
+        src__firmware__esp32p4_usb_http_mqtt__main__main__clamp64["clamp64"]
+        src__firmware__esp32p4_usb_http_mqtt__main__main__get_int["get_int"]
+        src__firmware__esp32p4_usb_http_mqtt__main__main__get_bool["get_bool"]
+    end
+    subgraph src__host
+        src__host__cmd__uritic_host__main__main("main CC=9")
+        src__host__cmd__uritic_host__main__handleRoutes["handleRoutes"]
+        src__host__cmd__uritic_host__main__handleExamples["handleExamples"]
+        src__host__cmd__uritic_host__main__handleContract["handleContract"]
+        src__host__cmd__uritic_host__main__exampleMoveCall["exampleMoveCall"]
+        src__host__cmd__uritic_host__main__normalizeCallRequest("normalizeCallRequest CC=11")
+        src__host__cmd__uritic_host__main__handleCall("handleCall CC=8")
+        src__host__cmd__uritic_host__main__Dispatch{{Dispatch CC=32}}
+        src__host__cmd__uritic_host__main__moveArgs["moveArgs"]
+        src__host__cmd__uritic_host__main__runCommandOrPlan["runCommandOrPlan"]
+        src__host__cmd__uritic_host__main__runTiccmd["runTiccmd"]
+        src__host__cmd__uritic_host__main__topicBases["topicBases"]
+        src__host__cmd__uritic_host__main__NewMinimalMQTTClient["NewMinimalMQTTClient"]
+        src__host__cmd__uritic_host__main__RunForever["RunForever"]
+        src__host__cmd__uritic_host__main__run{{run CC=17}}
+        src__host__cmd__uritic_host__main__handlePublish["handlePublish"]
+        src__host__cmd__uritic_host__main__handleRequestTopic["handleRequestTopic"]
+        src__host__cmd__uritic_host__main__handleLegacyCallTopic["handleLegacyCallTopic"]
+        src__host__cmd__uritic_host__main__publishJSON["publishJSON"]
+        src__host__cmd__uritic_host__main__mqttTCPAddr["mqttTCPAddr"]
+        src__host__cmd__uritic_host__main__connect["connect"]
+        src__host__cmd__uritic_host__main__subscribe["subscribe"]
+        src__host__cmd__uritic_host__main__publish["publish"]
+        src__host__cmd__uritic_host__main__pingLoop["pingLoop"]
+        src__host__cmd__uritic_host__main__writeMQTTString["writeMQTTString"]
+        src__host__cmd__uritic_host__main__writeMQTTPacket["writeMQTTPacket"]
+        src__host__cmd__uritic_host__main__readMQTTPacket["readMQTTPacket"]
+        src__host__cmd__uritic_host__main__decodePublish["decodePublish"]
+        src__host__cmd__uritic_host__main__parseStepperURI["parseStepperURI"]
+        src__host__cmd__uritic_host__main__parseCurrentPosition["parseCurrentPosition"]
+        src__host__cmd__uritic_host__main__writeJSON["writeJSON"]
+        src__host__cmd__uritic_host__main__writeOptions["writeOptions"]
+        src__host__cmd__uritic_host__main__errResp["errResp"]
+        src__host__cmd__uritic_host__main__ticErr["ticErr"]
+        src__host__cmd__uritic_host__main__boolFrom["boolFrom"]
+        src__host__cmd__uritic_host__main__strFrom["strFrom"]
+        src__host__cmd__uritic_host__main__stringValue["stringValue"]
+        src__host__cmd__uritic_host__main__intValue("intValue CC=10")
+        src__host__cmd__uritic_host__main__getenvDefault["getenvDefault"]
+        src__host__cmd__uritic_host__main__hostnameShort["hostnameShort"]
+        src__host__cmd__uritic_host__main__abs64["abs64"]
+        src__host__cmd__uritic_host__main__clamp64["clamp64"]
+        src__host__cmd__uritic_host__main__corsMiddleware["corsMiddleware"]
+    end
+    subgraph src__web
+        src__web__mqtt_ws_mini__utf8["utf8"]
+        src__web__mqtt_ws_mini__encString["encString"]
+        src__web__mqtt_ws_mini__b["b"]
+        src__web__mqtt_ws_mini__out["out"]
+        src__web__mqtt_ws_mini__encRemainingLength["encRemainingLength"]
+        src__web__mqtt_ws_mini__concat["concat"]
+        src__web__mqtt_ws_mini__len["len"]
+        src__web__mqtt_ws_mini__packet["packet"]
+        src__web__mqtt_ws_mini__readString["readString"]
+        src__web__mqtt_ws_mini__start["start"]
+        src__web__mqtt_ws_mini__MiniMqttWs__setState["setState"]
+        src__web__mqtt_ws_mini__MiniMqttWs__connect["connect"]
+        src__web__mqtt_ws_mini__MiniMqttWs__proto["proto"]
+        src__web__mqtt_ws_mini__MiniMqttWs__vh["vh"]
+        src__web__mqtt_ws_mini__MiniMqttWs__pl["pl"]
+        src__web__mqtt_ws_mini__MiniMqttWs__buf["buf"]
+        src__web__mqtt_ws_mini__MiniMqttWs__type["type"]
+        src__web__mqtt_ws_mini__MiniMqttWs__mul["mul"]
+        src__web__mqtt_ws_mini__MiniMqttWs__body["body"]
+        src__web__mqtt_ws_mini__MiniMqttWs__resolve["resolve"]
+        src__web__mqtt_ws_mini__MiniMqttWs__off["off"]
+        src__web__mqtt_ws_mini__MiniMqttWs__payload["payload"]
+        src__web__mqtt_ws_mini__MiniMqttWs__sendRaw["sendRaw"]
+        src__web__mqtt_ws_mini__MiniMqttWs__subscribe["subscribe"]
+        src__web__mqtt_ws_mini__MiniMqttWs__id["id"]
+        src__web__mqtt_ws_mini__MiniMqttWs__publish["publish"]
+        src__web__mqtt_ws_mini__MiniMqttWs__bytes["bytes"]
+        src__web__mqtt_ws_mini__MiniMqttWs__disconnect["disconnect"]
+        src__web__app__mqttClient["mqttClient"]
+        src__web__app__mqttConnected["mqttConnected"]
+        src__web__app__show["show"]
+        src__web__app__getRequest["getRequest"]
+        src__web__app__setRequest["setRequest"]
+        src__web__app__baseReq["baseReq"]
+        src__web__app__req["req"]
+        src__web__app__res["res"]
+        src__web__app__txt["txt"]
+        src__web__app__mqttTopics["mqttTopics"]
+        src__web__app__connectMqtt["connectMqtt"]
+        src__web__app__topics["topics"]
+        src__web__app__client["client"]
+    end
+    src__web__mqtt_ws_mini__encString --> src__web__mqtt_ws_mini__utf8
+    src__web__mqtt_ws_mini__packet --> src__web__mqtt_ws_mini__concat
+    src__web__mqtt_ws_mini__packet --> src__web__mqtt_ws_mini__encRemainingLength
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__encString
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__concat
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__packet
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__MiniMqttWs__setState
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__connect --> src__web__mqtt_ws_mini__MiniMqttWs__resolve
+    src__web__mqtt_ws_mini__MiniMqttWs__proto --> src__web__mqtt_ws_mini__MiniMqttWs__setState
+    src__web__mqtt_ws_mini__MiniMqttWs__vh --> src__web__mqtt_ws_mini__MiniMqttWs__setState
+    src__web__mqtt_ws_mini__MiniMqttWs__pl --> src__web__mqtt_ws_mini__MiniMqttWs__setState
+    src__web__mqtt_ws_mini__MiniMqttWs__body --> src__web__mqtt_ws_mini__MiniMqttWs__disconnect
+    src__web__mqtt_ws_mini__MiniMqttWs__body --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__body --> src__web__mqtt_ws_mini__packet
+    src__web__mqtt_ws_mini__MiniMqttWs__off --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__payload --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__subscribe --> src__web__mqtt_ws_mini__concat
+    src__web__mqtt_ws_mini__MiniMqttWs__subscribe --> src__web__mqtt_ws_mini__encString
+    src__web__mqtt_ws_mini__MiniMqttWs__subscribe --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__subscribe --> src__web__mqtt_ws_mini__packet
+    src__web__mqtt_ws_mini__MiniMqttWs__id --> src__web__mqtt_ws_mini__MiniMqttWs__publish
+    src__web__mqtt_ws_mini__MiniMqttWs__publish --> src__web__mqtt_ws_mini__utf8
+    src__web__mqtt_ws_mini__MiniMqttWs__publish --> src__web__mqtt_ws_mini__concat
+    src__web__mqtt_ws_mini__MiniMqttWs__publish --> src__web__mqtt_ws_mini__encString
+    src__web__mqtt_ws_mini__MiniMqttWs__publish --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__publish --> src__web__mqtt_ws_mini__packet
+    src__web__mqtt_ws_mini__MiniMqttWs__bytes --> src__web__mqtt_ws_mini__MiniMqttWs__disconnect
+    src__web__mqtt_ws_mini__MiniMqttWs__bytes --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__bytes --> src__web__mqtt_ws_mini__packet
+    src__web__mqtt_ws_mini__MiniMqttWs__disconnect --> src__web__mqtt_ws_mini__MiniMqttWs__sendRaw
+    src__web__mqtt_ws_mini__MiniMqttWs__disconnect --> src__web__mqtt_ws_mini__packet
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_start --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_ERROR_CHECK
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_start --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xTaskCreatePinnedToCore
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_get_status --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__memset
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_get_status --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__read_block
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_get_status --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__le16
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_get_status --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__le32
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_energize --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_exit_safe_start --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_deenergize --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_halt_and_hold --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_go_home --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write7
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_target_position --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write32
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_max_speed --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write32
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_set_max_accel --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write32
+    host__cmd__uritic_host__main__main --> host__cmd__uritic_host__main__getenvDefault
+    host__cmd__uritic_host__main__main --> host__cmd__uritic_host__main__writeJSON
+    host__cmd__uritic_host__main__handleCall --> host__cmd__uritic_host__main__writeJSON
+    host__cmd__uritic_host__main__handleCall --> host__cmd__uritic_host__main__errResp
+    host__cmd__uritic_host__main__handleCall --> host__cmd__uritic_host__main__dispatch
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__parseStepperURI
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__errResp
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__boolFrom
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__strFrom
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__runTiccmd
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__ticErr
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__parseCurrentPosition
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__runCommandOrPlan
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__stringValue
+    host__cmd__uritic_host__main__dispatch --> host__cmd__uritic_host__main__intValue
+    host__cmd__uritic_host__main__moveArgs --> host__cmd__uritic_host__main__intValue
+    host__cmd__uritic_host__main__moveArgs --> host__cmd__uritic_host__main__clamp64
+    host__cmd__uritic_host__main__runCommandOrPlan --> host__cmd__uritic_host__main__runTiccmd
+    host__cmd__uritic_host__main__runCommandOrPlan --> host__cmd__uritic_host__main__ticErr
+    src__firmware__esp32_i2c_http_mqtt__src__main__server --> src__firmware__esp32_i2c_http_mqtt__src__main__jsonBool
+    src__firmware__esp32_i2c_http_mqtt__src__main__mqtt --> src__firmware__esp32_i2c_http_mqtt__src__main__jsonBool
+    src__firmware__esp32_i2c_http_mqtt__src__main__tic --> src__firmware__esp32_i2c_http_mqtt__src__main__jsonBool
+    src__firmware__esp32_i2c_http_mqtt__src__main__jsonString --> src__firmware__esp32_i2c_http_mqtt__src__main__serializeJson
+    src__firmware__esp32_i2c_http_mqtt__src__main__serializeJson --> src__firmware__esp32_i2c_http_mqtt__src__main__parseStepperUri
+    src__firmware__esp32_i2c_http_mqtt__src__main__addError --> src__firmware__esp32_i2c_http_mqtt__src__main__sendCors
+    src__firmware__esp32_i2c_http_mqtt__src__main__applyMotionLimits --> src__firmware__esp32_i2c_http_mqtt__src__main__clamp32
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson --> src__firmware__esp32_i2c_http_mqtt__src__main__addError
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson --> src__firmware__esp32_i2c_http_mqtt__src__main__serializeJson
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson --> src__firmware__esp32_i2c_http_mqtt__src__main__jsonString
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson --> src__firmware__esp32_i2c_http_mqtt__src__main__parseStepperUri
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson --> src__firmware__esp32_i2c_http_mqtt__src__main__jsonBool
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleHttpCall --> src__firmware__esp32_i2c_http_mqtt__src__main__sendCors
+    src__firmware__esp32_i2c_http_mqtt__src__main__handleHttpCall --> src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson
+    src__firmware__esp32_i2c_http_mqtt__src__main__htmlPage --> src__firmware__esp32_i2c_http_mqtt__src__main__F
+    src__firmware__esp32_i2c_http_mqtt__src__main__F --> src__firmware__esp32_i2c_http_mqtt__src__main__setupWiFi
+    src__firmware__esp32_i2c_http_mqtt__src__main__setupWiFi --> src__firmware__esp32_i2c_http_mqtt__src__main__htmlPage
+    src__firmware__esp32_i2c_http_mqtt__src__main__mqttCallback --> src__firmware__esp32_i2c_http_mqtt__src__main__t
+    src__firmware__esp32_i2c_http_mqtt__src__main__mqttCallback --> src__firmware__esp32_i2c_http_mqtt__src__main__base
+    src__firmware__esp32_i2c_http_mqtt__src__main__mqttCallback --> src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson
+    src__firmware__esp32_i2c_http_mqtt__src__main__t --> src__firmware__esp32_i2c_http_mqtt__src__main__ensureMqtt
+    src__firmware__esp32_i2c_http_mqtt__src__main__base --> src__firmware__esp32_i2c_http_mqtt__src__main__ensureMqtt
+    src__firmware__esp32_i2c_http_mqtt__src__main__setup --> src__firmware__esp32_i2c_http_mqtt__src__main__delay
+    src__firmware__esp32_i2c_http_mqtt__src__main__setup --> src__firmware__esp32_i2c_http_mqtt__src__main__setupWiFi
+    src__firmware__esp32_i2c_http_mqtt__src__main__setup --> src__firmware__esp32_i2c_http_mqtt__src__main__htmlPage
+    src__firmware__esp32_i2c_http_mqtt__src__main__setup --> src__firmware__esp32_i2c_http_mqtt__src__main__sendCors
+    src__firmware__esp32_i2c_http_mqtt__src__main__delay --> src__firmware__esp32_i2c_http_mqtt__src__main__htmlPage
+    src__firmware__esp32_i2c_http_mqtt__src__main__loop --> src__firmware__esp32_i2c_http_mqtt__src__main__ensureMqtt
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__daemon_task --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_lib_handle_events
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_lib_handle_events --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_event_cb
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_event_cb --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_device_close
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_event_cb --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_LOGW
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_device_close --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_LOGW --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__try_open_device
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__try_open_device --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_start
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_LOGI --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_ERROR_CHECK
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_client_handle_events
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__client_task --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__try_open_device
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ESP_ERROR_CHECK --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ctrl_cb
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_client_handle_events --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__tic_usb_start
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xTaskCreatePinnedToCore --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ctrl_cb
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__ctrl_cb --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreGive
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreGive --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreGive --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreTake
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__xSemaphoreGive
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_transfer_free
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__vSemaphoreDelete
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_transfer_free --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__usb_host_transfer_free --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__vSemaphoreDelete --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__vSemaphoreDelete --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__quick --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write7 --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__write32 --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__read_block --> src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control
+    src__web__app__baseReq --> src__web__app__setRequest
+    src__web__app__req --> src__web__app__show
+    src__web__app__txt --> src__web__app__show
+    src__web__app__connectMqtt --> src__web__app__mqttTopics
+    src__web__app__connectMqtt --> src__web__app__show
+    src__web__app__topics --> src__web__app__show
+    src__web__app__client --> src__web__app__show
+    src__firmware__esp32p4_usb_http_mqtt__main__main__json_print --> src__firmware__esp32p4_usb_http_mqtt__main__main__http_options
+    src__firmware__esp32p4_usb_http_mqtt__main__main__parse_stepper_uri --> src__firmware__esp32p4_usb_http_mqtt__main__main__snprintf
+    src__firmware__esp32p4_usb_http_mqtt__main__main__parse_stepper_uri --> src__firmware__esp32p4_usb_http_mqtt__main__main__strlcpy
+    src__firmware__esp32p4_usb_http_mqtt__main__main__snprintf --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_Delete
+    src__firmware__esp32p4_usb_http_mqtt__main__main__snprintf --> src__firmware__esp32p4_usb_http_mqtt__main__main__make_error
+    src__firmware__esp32p4_usb_http_mqtt__main__main__strlcpy --> src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__add_status
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddBoolToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddStringToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__get_int
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddNumberToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace --> src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_status --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddBoolToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__add_status --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddNumberToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddNumberToObject --> src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits
+    src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits --> src__firmware__esp32p4_usb_http_mqtt__main__main__get_int
+    src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits --> src__firmware__esp32p4_usb_http_mqtt__main__main__clamp64
+    src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits --> src__firmware__esp32p4_usb_http_mqtt__main__main__ESP_RETURN_ON_ERROR
+    src__firmware__esp32p4_usb_http_mqtt__main__main__apply_motion_limits --> src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_AddNumberToObject
+    src__firmware__esp32p4_usb_http_mqtt__main__main__cJSON_Delete --> src__firmware__esp32p4_usb_http_mqtt__main__main__http_options
+    src__firmware__esp32p4_usb_http_mqtt__main__main__make_error --> src__firmware__esp32p4_usb_http_mqtt__main__main__http_options
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_options --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_hdr
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_options --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_send
+    src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_hdr --> src__firmware__esp32p4_usb_http_mqtt__main__main__http_root
+    src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_send --> src__firmware__esp32p4_usb_http_mqtt__main__main__http_call
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_call --> src__firmware__esp32p4_usb_http_mqtt__main__main__free
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_call --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_hdr
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_call --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_type
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_call --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_sendstr
+    src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_type --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_http
+    src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_sendstr --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_http
+    src__firmware__esp32p4_usb_http_mqtt__main__main__free --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_mqtt
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_root --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_set_type
+    src__firmware__esp32p4_usb_http_mqtt__main__main__http_root --> src__firmware__esp32p4_usb_http_mqtt__main__main__httpd_resp_sendstr
+    src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__snprintf
+    src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__esp_mqtt_client_subscribe
+    src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__ESP_LOGI
+    src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__free
+    src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__esp_mqtt_client_publish
+    src__firmware__esp32p4_usb_http_mqtt__main__main__esp_mqtt_client_publish --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_mqtt
+    src__firmware__esp32p4_usb_http_mqtt__main__main__esp_mqtt_client_register_event --> src__firmware__esp32p4_usb_http_mqtt__main__main__app_main
+    src__firmware__esp32p4_usb_http_mqtt__main__main__esp_mqtt_client_start --> src__firmware__esp32p4_usb_http_mqtt__main__main__app_main
+    src__firmware__esp32p4_usb_http_mqtt__main__main__app_main --> src__firmware__esp32p4_usb_http_mqtt__main__main__ESP_ERROR_CHECK
+    src__firmware__esp32p4_usb_http_mqtt__main__main__app_main --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_http
+    src__firmware__esp32p4_usb_http_mqtt__main__main__app_main --> src__firmware__esp32p4_usb_http_mqtt__main__main__start_mqtt
+    esp32__src__main__server --> esp32__src__main__jsonBool
+    esp32__src__main__tic --> esp32__src__main__jsonBool
+    esp32__src__main__sendJson --> esp32__src__main__setupWiFi
+    esp32__src__main__serializeJson --> esp32__src__main__sendError
+    esp32__src__main__sendError --> esp32__src__main__setupWiFi
+    esp32__src__main__out --> esp32__src__main__sendJson
+    esp32__src__main__addTrace --> esp32__src__main__sendJson
+    esp32__src__main__handleUriCall --> esp32__src__main__in
+    esp32__src__main__handleUriCall --> esp32__src__main__sendError
+    esp32__src__main__handleUriCall --> esp32__src__main__jsonString
+    esp32__src__main__handleUriCall --> esp32__src__main__parseStepperUri
+    esp32__src__main__handleUriCall --> esp32__src__main__jsonBool
+    esp32__src__main__handleUriCall --> esp32__src__main__out
+    esp32__src__main__handleUriCall --> esp32__src__main__addTrace
+    esp32__src__main__in --> esp32__src__main__sendError
+    esp32__src__main__setup --> esp32__src__main__delay
+    esp32__src__main__setup --> esp32__src__main__setupWiFi
+    esp32__src__main__loop --> esp32__src__main__delay
+    src__host__cmd__uritic_host__main__main --> src__host__cmd__uritic_host__main__getenvDefault
+    src__host__cmd__uritic_host__main__main --> src__host__cmd__uritic_host__main__hostnameShort
+    src__host__cmd__uritic_host__main__main --> src__host__cmd__uritic_host__main__writeJSON
+    src__host__cmd__uritic_host__main__handleRoutes --> src__host__cmd__uritic_host__main__writeOptions
+    src__host__cmd__uritic_host__main__handleRoutes --> src__host__cmd__uritic_host__main__writeJSON
+    src__host__cmd__uritic_host__main__handleRoutes --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleRoutes --> src__host__cmd__uritic_host__main__getenvDefault
+    src__host__cmd__uritic_host__main__handleExamples --> src__host__cmd__uritic_host__main__writeOptions
+    src__host__cmd__uritic_host__main__handleExamples --> src__host__cmd__uritic_host__main__writeJSON
+    src__host__cmd__uritic_host__main__handleExamples --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleExamples --> src__host__cmd__uritic_host__main__exampleMoveCall
+    src__host__cmd__uritic_host__main__handleExamples --> src__host__cmd__uritic_host__main__getenvDefault
+    src__host__cmd__uritic_host__main__handleContract --> src__host__cmd__uritic_host__main__writeOptions
+    src__host__cmd__uritic_host__main__handleContract --> src__host__cmd__uritic_host__main__writeJSON
+    src__host__cmd__uritic_host__main__handleContract --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleContract --> src__host__cmd__uritic_host__main__getenvDefault
+    src__host__cmd__uritic_host__main__handleContract --> src__host__cmd__uritic_host__main__exampleMoveCall
+    src__host__cmd__uritic_host__main__handleCall --> src__host__cmd__uritic_host__main__writeJSON
+    src__host__cmd__uritic_host__main__handleCall --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleCall --> src__host__cmd__uritic_host__main__normalizeCallRequest
+    src__host__cmd__uritic_host__main__handleCall --> src__host__cmd__uritic_host__main__Dispatch
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__parseStepperURI
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__boolFrom
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__strFrom
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__runTiccmd
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__ticErr
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__parseCurrentPosition
+    src__host__cmd__uritic_host__main__Dispatch --> src__host__cmd__uritic_host__main__runCommandOrPlan
+    src__host__cmd__uritic_host__main__moveArgs --> src__host__cmd__uritic_host__main__intValue
+    src__host__cmd__uritic_host__main__moveArgs --> src__host__cmd__uritic_host__main__clamp64
+    src__host__cmd__uritic_host__main__runCommandOrPlan --> src__host__cmd__uritic_host__main__runTiccmd
+    src__host__cmd__uritic_host__main__runCommandOrPlan --> src__host__cmd__uritic_host__main__ticErr
+    src__host__cmd__uritic_host__main__RunForever --> src__host__cmd__uritic_host__main__run
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__mqttTCPAddr
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__connect
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__topicBases
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__subscribe
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__pingLoop
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__readMQTTPacket
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__decodePublish
+    src__host__cmd__uritic_host__main__run --> src__host__cmd__uritic_host__main__handlePublish
+    src__host__cmd__uritic_host__main__handlePublish --> src__host__cmd__uritic_host__main__topicBases
+    src__host__cmd__uritic_host__main__handlePublish --> src__host__cmd__uritic_host__main__handleRequestTopic
+    src__host__cmd__uritic_host__main__handlePublish --> src__host__cmd__uritic_host__main__handleLegacyCallTopic
+    src__host__cmd__uritic_host__main__handleRequestTopic --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleRequestTopic --> src__host__cmd__uritic_host__main__publishJSON
+    src__host__cmd__uritic_host__main__handleRequestTopic --> src__host__cmd__uritic_host__main__Dispatch
+    src__host__cmd__uritic_host__main__handleLegacyCallTopic --> src__host__cmd__uritic_host__main__errResp
+    src__host__cmd__uritic_host__main__handleLegacyCallTopic --> src__host__cmd__uritic_host__main__Dispatch
+    src__host__cmd__uritic_host__main__handleLegacyCallTopic --> src__host__cmd__uritic_host__main__publishJSON
+    src__host__cmd__uritic_host__main__publishJSON --> src__host__cmd__uritic_host__main__publish
+    src__host__cmd__uritic_host__main__connect --> src__host__cmd__uritic_host__main__writeMQTTString
+    src__host__cmd__uritic_host__main__connect --> src__host__cmd__uritic_host__main__writeMQTTPacket
+    src__host__cmd__uritic_host__main__connect --> src__host__cmd__uritic_host__main__readMQTTPacket
+    src__host__cmd__uritic_host__main__subscribe --> src__host__cmd__uritic_host__main__writeMQTTString
+    src__host__cmd__uritic_host__main__subscribe --> src__host__cmd__uritic_host__main__writeMQTTPacket
+    src__host__cmd__uritic_host__main__publish --> src__host__cmd__uritic_host__main__writeMQTTString
+    src__host__cmd__uritic_host__main__publish --> src__host__cmd__uritic_host__main__writeMQTTPacket
+    src__host__cmd__uritic_host__main__pingLoop --> src__host__cmd__uritic_host__main__writeMQTTPacket
+    scripts__generate_urisys_runtime__runtime_profiles --> scripts__generate_urisys_runtime__profile_transport
+    scripts__generate_urisys_runtime__build_resolver --> scripts__generate_urisys_runtime__mqtt_meta
+    scripts__generate_urisys_runtime__build_resolver --> scripts__generate_urisys_runtime__profile_transport
+    scripts__generate_urisys_runtime__build_resolver --> scripts__generate_urisys_runtime__runtime_profiles
+    scripts__generate_urisys_runtime__main --> scripts__generate_urisys_runtime__load_targets
+    scripts__generate_urisys_runtime__main --> scripts__generate_urisys_runtime__build_resolver
+    scripts__generate_urisys_runtime__main --> scripts__generate_urisys_runtime__render_header
+
+    classDef highCC fill:#ff6b6b,stroke:#c92a2a,color:#fff
+    classDef medCC fill:#ffd43b,stroke:#f08c00,color:#000
+    class host__cmd__uritic_host__main__dispatch,src__firmware__esp32_i2c_http_mqtt__src__main__handleUriCallJson,src__firmware__esp32p4_usb_http_mqtt__main__tic_usb__control,src__firmware__esp32p4_usb_http_mqtt__main__main__add_trace,esp32__src__main__handleUriCall,src__host__cmd__uritic_host__main__Dispatch,src__host__cmd__uritic_host__main__run,scripts__generate_urisys_runtime__profile_transport highCC
+    class host__cmd__uritic_host__main__handleCall,host__cmd__uritic_host__main__intValue,src__firmware__esp32_i2c_http_mqtt__src__main__parseStepperUri,src__firmware__esp32p4_usb_http_mqtt__main__main__mqtt_event,esp32__src__main__parseStepperUri,src__host__cmd__uritic_host__main__main,src__host__cmd__uritic_host__main__normalizeCallRequest,src__host__cmd__uritic_host__main__handleCall,src__host__cmd__uritic_host__main__intValue,scripts__generate_urisys_runtime__build_resolver medCC

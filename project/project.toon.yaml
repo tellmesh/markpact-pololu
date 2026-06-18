@@ -1,0 +1,52 @@
+# markpact-pololu | 224 func | 11f | 3983L | shell | 2026-06-18
+# generated in 0.00s
+
+HEALTH:
+  CC̄=3.5  critical=11 (limit:10)  dup=5  cycles=8
+
+ALERTS[20]:
+  !!! cc_exceeded      handleUriCall = 37 (limit:15)
+  !!! cc_exceeded      handleUriCallJson = 36 (limit:15)
+  !!! high_fan_out     handleUriCall = 33 (limit:10)
+  !!! cc_exceeded      Dispatch = 32 (limit:15)
+  !!! cc_exceeded      add_trace = 29 (limit:15)
+  !!! cc_exceeded      dispatch = 26 (limit:15)
+  !!! high_fan_out     handleUriCallJson = 25 (limit:10)
+  !!! high_fan_out     main = 25 (limit:10)
+  !!! high_fan_out     Dispatch = 20 (limit:10)
+  !!  cc_exceeded      profile_transport = 21 (limit:15)
+
+MODULES[51] (top by size):
+  M[src/host/cmd/uritic-host/main.go] 880L C:7 F:43 CC↑32 D:0 (go)
+  M[host/cmd/uritic-host/main.go] 359L C:5 F:18 CC↑26 D:0 (go)
+  M[src/firmware/esp32-i2c-http-mqtt/src/main.cpp] 295L C:0 F:23 CC↑36 D:0 (cpp)
+  M[esp32/src/main.cpp] 291L C:0 F:18 CC↑37 D:0 (cpp)
+  M[src/firmware/esp32p4-usb-http-mqtt/main/main.c] 258L C:0 F:35 CC↑29 D:0 (c)
+  M[scripts/integration-test.sh] 247L C:0 F:4 CC↑0 D:0 (shell)
+  M[scripts/generate-urisys-runtime.py] 205L C:0 F:7 CC↑21 D:0 (python)
+  M[src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c] 189L C:0 F:34 CC↑15 D:0 (c)
+  M[profiles/targets.yaml] 142L C:0 F:0 CC↑0 D:0 (yaml)
+  M[docker-compose.yml] 114L C:0 F:0 CC↑0 D:0 (yml)
+  M[src/web/mqtt-ws-mini.js] 85L C:1 F:28 CC↑7 D:0 (javascript)
+  M[src/web/app.js] 85L C:0 F:13 CC↑6 D:0 (javascript)
+  M[profiles/urisys.runtime.hybrid.yaml] 85L C:0 F:0 CC↑0 D:0 (yaml)
+  M[docker/pc/Dockerfile] 76L C:0 F:0 CC↑0 D:0 ()
+  M[project.sh] 63L C:0 F:0 CC↑0 D:0 (shell)
+  LANGS: shell:20/yaml:9/conf:4/yml:3/cpp:2/go:2/c:2/javascript:2/other:2/ini:2/txt:2/python:1
+
+HOTSPOTS[10]:
+  ★ handleUriCall fan=33  // Orchestrates 33 calls
+  ★ handleUriCallJson fan=25  // Orchestrates 25 calls
+  ★ main fan=25  // Orchestrates 25 calls
+  ★ Dispatch fan=20  // 20-way dispatch
+  ★ MiniMqttWs.connect fan=19  // Orchestrates 19 calls
+
+REFACTOR[15]:
+  [1] H/L Split dispatch (CC=26)
+  [2] H/L Split handleUriCallJson (CC=36)
+  [3] H/L Split add_trace (CC=29)
+  [4] H/L Split handleUriCall (CC=37)
+  [5] H/L Split Dispatch (CC=32)
+
+EVOLUTION:
+  2026-06-18 CC̄=3.5 crit=11 3983L // Automated analysis

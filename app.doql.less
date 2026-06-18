@@ -1,0 +1,77 @@
+// LESS format — define @variables here as needed
+
+app {
+  name: markpact-pololu;
+  version: 0.1.0;
+}
+
+integration[name="mqtt"] {
+  type: mqtt;
+}
+
+workflow[name="host"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/build-host.sh;
+}
+
+workflow[name="esp32"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/build-esp32.sh;
+}
+
+workflow[name="esp32p4"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/build-esp32p4-usb.sh;
+}
+
+workflow[name="smoke"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/smoke-host-mock.sh;
+}
+
+workflow[name="resolver"] {
+  trigger: manual;
+  step-1: run cmd=python3 scripts/generate-urisys-runtime.py;
+}
+
+workflow[name="resolver-check"] {
+  trigger: manual;
+  step-1: run cmd=python3 scripts/generate-urisys-runtime.py --check;
+}
+
+workflow[name="ci"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/ci-markpact.sh;
+}
+
+workflow[name="integration-test"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/integration-test.sh;
+}
+
+workflow[name="clean"] {
+  trigger: manual;
+  step-1: run cmd=rm -rf dist/* src/firmware/esp32-i2c-http-mqtt/.pio src/firmware/esp32p4-usb-http-mqtt/build;
+}
+
+workflow[name="package"] {
+  trigger: manual;
+  step-1: run cmd=./scripts/build-host.sh;
+  step-2: run cmd=zip -r markpact-pololu-tic-t249-src.zip README.md Makefile markpacts flows profiles mqtt scripts docs src dist;
+}
+
+env_vars {
+  keys: URITIC_IMAGE_TAG, URITIC_HTTP_PORT, URITIC_WEB_PORT, URITIC_MQTT_PORT, URITIC_MQTT_WS_PORT, URITIC_MQTT_BASE, URITIC_MQTT_LEGACY_BASE, URITIC_MQTT_CLIENT_ID, TIC_SERIAL, URITIC_USB_DEV, POLOLU_TIC_URL, USBIP_BUSID;
+}
+
+deploy {
+  target: docker-compose;
+  compose_file: docker-compose.yml;
+}
+
+environment[name="local"] {
+  runtime: docker-compose;
+  env_file: .env;
+  template_file: .env.example;
+  vars: POLOLU_TIC_URL, TIC_SERIAL, URITIC_HTTP_PORT, URITIC_IMAGE_TAG, URITIC_MQTT_BASE, URITIC_MQTT_CLIENT_ID, URITIC_MQTT_LEGACY_BASE, URITIC_MQTT_PORT, URITIC_MQTT_WS_PORT, URITIC_USB_DEV, URITIC_WEB_PORT, USBIP_BUSID;
+}

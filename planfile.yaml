@@ -1,0 +1,71 @@
+name: Code Quality Improvement
+project_name: ''
+project_type: prefactoring
+domain: dev-tools
+goal: Improve code quality using prefact
+goals:
+- Fix all prefact-detected issues
+- Improve code maintainability
+- Ensure consistent code style
+quality_gates:
+- metric: Prefact Issues
+  threshold: '0'
+sprints:
+- id: sprint-1
+  name: Code Quality Improvements
+  duration: 2 weeks
+  objectives:
+  - Fix code quality issues
+  task_patterns:
+  - id: ticket-e0911cb6
+    name: Fix string-concat issues
+    description: Resolve 1 string-concat issues in scripts/generate-urisys-runtime.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - scripts/generate-urisys-runtime.py
+    rule_id: string-concat
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-d836687f
+    name: Fix unused-imports issues
+    description: Resolve 2 unused-imports issues in scripts/generate-urisys-runtime.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - scripts/generate-urisys-runtime.py
+    rule_id: unused-imports
+    count: 2
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-763944fd
+    name: Fix magic-numbers issues
+    description: Resolve 5 magic-numbers issues in scripts/generate-urisys-runtime.py
+    task_type: prefactor
+    priority: medium
+    estimate: 2d
+    files:
+    - scripts/generate-urisys-runtime.py
+    rule_id: magic-numbers
+    count: 5
+    model_hints:
+      planning: balanced
+      implementation: balanced
+  - id: ticket-39f8918a
+    name: Fix ai-boilerplate issues
+    description: Resolve 1 ai-boilerplate issues in scripts/generate-urisys-runtime.py
+    task_type: prefactor
+    priority: medium
+    estimate: 1d
+    files:
+    - scripts/generate-urisys-runtime.py
+    rule_id: ai-boilerplate
+    count: 1
+    model_hints:
+      planning: balanced
+      implementation: balanced

@@ -1,0 +1,73 @@
+# code2llm/evolution | 212 func | 8f | 2026-06-18
+# generated in 0.00s
+
+NEXT[8] (ranked by impact):
+  [1] !! SPLIT           src/host/cmd/uritic-host/main.go
+      WHY: 880L, 7 classes, max CC=32
+      EFFORT: ~4h  IMPACT: 28160
+
+  [2] !! SPLIT-FUNC      handleUriCall  CC=37  fan=33
+      WHY: CC=37 exceeds 15
+      EFFORT: ~1h  IMPACT: 1221
+
+  [3] !! SPLIT-FUNC      handleUriCallJson  CC=36  fan=25
+      WHY: CC=36 exceeds 15
+      EFFORT: ~1h  IMPACT: 900
+
+  [4] !! SPLIT-FUNC      Dispatch  CC=32  fan=20
+      WHY: CC=32 exceeds 15
+      EFFORT: ~1h  IMPACT: 640
+
+  [5] !! SPLIT-FUNC      add_trace  CC=29  fan=17
+      WHY: CC=29 exceeds 15
+      EFFORT: ~1h  IMPACT: 493
+
+  [6] !! SPLIT-FUNC      dispatch  CC=26  fan=18
+      WHY: CC=26 exceeds 15
+      EFFORT: ~1h  IMPACT: 468
+
+  [7] !  SPLIT-FUNC      run  CC=17  fan=12
+      WHY: CC=17 exceeds 15
+      EFFORT: ~1h  IMPACT: 204
+
+  [8] !  SPLIT-FUNC      control  CC=15  fan=11
+      WHY: CC=15 exceeds 15
+      EFFORT: ~1h  IMPACT: 165
+
+
+RISKS[1]:
+  ⚠ Splitting src/host/cmd/uritic-host/main.go may break 43 import paths
+
+METRICS-TARGET:
+  CC̄:          3.4 → ≤2.4
+  max-CC:      37 → ≤18
+  god-modules: 1 → 0
+  high-CC(≥15): 7 → ≤3
+  hub-types:   0 → ≤0
+
+PATTERNS (language parser shared logic):
+  _extract_declarations() in base.py — unified extraction for:
+    - TypeScript: interfaces, types, classes, functions, arrow funcs
+    - PHP: namespaces, traits, classes, functions, includes
+    - Ruby: modules, classes, methods, requires
+    - C++: classes, structs, functions, #includes
+    - C#: classes, interfaces, methods, usings
+    - Java: classes, interfaces, methods, imports
+    - Go: packages, functions, structs
+    - Rust: modules, functions, traits, use statements
+
+  Shared regex patterns per language:
+    - import: language-specific import/require/using patterns
+    - class: class/struct/trait declarations with inheritance
+    - function: function/method signatures with visibility
+    - brace_tracking: for C-family languages ({ })
+    - end_keyword_tracking: for Ruby (module/class/def...end)
+
+  Benefits:
+    - Consistent extraction logic across all languages
+    - Reduced code duplication (~70% reduction in parser LOC)
+    - Easier maintenance: fix once, apply everywhere
+    - Standardized FunctionInfo/ClassInfo models
+
+HISTORY:
+  (first run — no previous data)

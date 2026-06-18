@@ -1,0 +1,44 @@
+# markpact-pololu | 27f 2288L | shell:20,go:2,javascript:2,less:1,python:1,css:1 | 2026-06-18
+# stats: 7 func | 0 cls | 27 mod | CC̄=6.9 | critical:1 | cycles:0
+# alerts[5]: CC profile_transport=21; CC build_resolver=9; CC main=6; CC runtime_profiles=4; CC load_targets=3
+# hotspots[5]: main fan=12; build_resolver fan=10; profile_transport fan=5; load_targets fan=4; runtime_profiles fan=4
+# evolution: baseline
+# Keys: M=modules, D=details, i=imports, e=exports, c=classes, f=functions, m=methods
+M[27]:
+  app.doql.less,78
+  host/cmd/uritic-host/main.go,360
+  project.sh,63
+  scripts/build-all.sh,15
+  scripts/build-esp32.sh,27
+  scripts/build-esp32p4-usb.sh,16
+  scripts/build-host.sh,32
+  scripts/ci-markpact.sh,25
+  scripts/docker-build.sh,5
+  scripts/docker-down.sh,5
+  scripts/docker-smoke-http.sh,11
+  scripts/docker-smoke-mqtt.sh,14
+  scripts/docker-smoke-routes.sh,5
+  scripts/docker-tic-list.sh,5
+  scripts/docker-up.sh,18
+  scripts/flash-esp32.sh,6
+  scripts/generate-urisys-runtime.py,206
+  scripts/integration-test.sh,248
+  scripts/run-linux-http-mqtt.sh,9
+  scripts/run-rpi3-http-mqtt.sh,9
+  scripts/run-urisys-flow.sh,38
+  scripts/smoke-host-mock.sh,19
+  src/host/cmd/uritic-host/main.go,881
+  src/web/app.js,86
+  src/web/mqtt-ws-mini.js,86
+  src/web/styles.css,19
+  tree.sh,2
+D:
+  scripts/generate-urisys-runtime.py:
+    e: load_targets,mqtt_meta,profile_transport,runtime_profiles,build_resolver,render_header,main
+    load_targets(path)
+    mqtt_meta(data)
+    profile_transport(profile;profile_name)
+    runtime_profiles(profiles;mqtt)
+    build_resolver(data;spec)
+    render_header(spec)
+    main()

@@ -1,0 +1,2315 @@
+project: /home/tom/github/tellmesh/markpact-pololu
+generated_from: code2llm call graph analysis
+stats:
+  total_nodes: 191
+  total_edges: 232
+  modules_count: 9
+nodes:
+  src.host.cmd.uritic-host.main.exampleMoveCall:
+    name: exampleMoveCall
+    module: src.host.cmd.uritic-host.main
+    line: 212
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 2
+  host.cmd.uritic-host.main.main:
+    name: main
+    module: host.cmd.uritic-host.main
+    line: 56
+    cyclomatic_complexity: 2
+    calls_out: 12
+    calls_in: 0
+  host.cmd.uritic-host.main.boolFrom:
+    name: boolFrom
+    module: host.cmd.uritic-host.main
+    line: 285
+    cyclomatic_complexity: 6
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson:
+    name: handleUriCallJson
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 98
+    cyclomatic_complexity: 36
+    calls_out: 25
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.mqtt:
+    name: mqtt
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 26
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.http_call:
+    name: http_call
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 186
+    cyclomatic_complexity: 3
+    calls_out: 7
+    calls_in: 1
+  src.host.cmd.uritic-host.main.mqttTCPAddr:
+    name: mqttTCPAddr
+    module: src.host.cmd.uritic-host.main
+    line: 600
+    cyclomatic_complexity: 7
+    calls_out: 4
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.app_main:
+    name: app_main
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 249
+    cyclomatic_complexity: 2
+    calls_out: 10
+    calls_in: 2
+  src.host.cmd.uritic-host.main.pingLoop:
+    name: pingLoop
+    module: src.host.cmd.uritic-host.main
+    line: 658
+    cyclomatic_complexity: 6
+    calls_out: 7
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_ERROR_CHECK:
+    name: ESP_ERROR_CHECK
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 254
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 1
+  src.web.mqtt-ws-mini.utf8:
+    name: utf8
+    module: src.web.mqtt-ws-mini
+    line: 4
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_start:
+    name: esp_mqtt_client_start
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 246
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32:
+    name: write32
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 154
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits:
+    name: apply_motion_limits
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 75
+    cyclomatic_complexity: 3
+    calls_out: 6
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_hdr:
+    name: httpd_resp_set_hdr
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 192
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_exit_safe_start:
+    name: tic_usb_exit_safe_start
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 158
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control:
+    name: control
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 118
+    cyclomatic_complexity: 15
+    calls_out: 11
+    calls_in: 7
+  src.web.app.topics:
+    name: topics
+    module: src.web.app
+    line: 78
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  esp32.src.main.setup:
+    name: setup
+    module: esp32.src.main
+    line: 273
+    cyclomatic_complexity: 1
+    calls_out: 7
+    calls_in: 0
+  src.host.cmd.uritic-host.main.main:
+    name: main
+    module: src.host.cmd.uritic-host.main
+    line: 66
+    cyclomatic_complexity: 9
+    calls_out: 25
+    calls_in: 0
+  host.cmd.uritic-host.main.parseStepperURI:
+    name: parseStepperURI
+    module: host.cmd.uritic-host.main
+    line: 241
+    cyclomatic_complexity: 7
+    calls_out: 5
+    calls_in: 1
+  src.host.cmd.uritic-host.main.hostnameShort:
+    name: hostnameShort
+    module: src.host.cmd.uritic-host.main
+    line: 850
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 1
+  host.cmd.uritic-host.main.handleCall:
+    name: handleCall
+    module: host.cmd.uritic-host.main
+    line: 75
+    cyclomatic_complexity: 9
+    calls_out: 10
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.http_root:
+    name: http_root
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 199
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 1
+  scripts.generate-urisys-runtime.profile_transport:
+    name: profile_transport
+    module: scripts.generate-urisys-runtime
+    line: 65
+    cyclomatic_complexity: 21
+    calls_out: 23
+    calls_in: 2
+  src.web.mqtt-ws-mini.MiniMqttWs.vh:
+    name: vh
+    module: src.web.mqtt-ws-mini
+    line: 44
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write7:
+    name: write7
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 153
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task:
+    name: client_task
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 87
+    cyclomatic_complexity: 2
+    calls_out: 5
+    calls_in: 2
+  src.web.app.baseReq:
+    name: baseReq
+    module: src.web.app
+    line: 17
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  esp32.src.main.serializeJson:
+    name: serializeJson
+    module: esp32.src.main
+    line: 43
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.web.mqtt-ws-mini.MiniMqttWs.id:
+    name: id
+    module: src.web.mqtt-ws-mini
+    line: 73
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.host.cmd.uritic-host.main.readMQTTPacket:
+    name: readMQTTPacket
+    module: src.host.cmd.uritic-host.main
+    line: 703
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 2
+  src.web.mqtt-ws-mini.concat:
+    name: concat
+    module: src.web.mqtt-ws-mini
+    line: 16
+    cyclomatic_complexity: 2
+    calls_out: 3
+    calls_in: 4
+  src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace:
+    name: add_trace
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 126
+    cyclomatic_complexity: 29
+    calls_out: 17
+    calls_in: 1
+  scripts.generate-urisys-runtime.load_targets:
+    name: load_targets
+    module: scripts.generate-urisys-runtime
+    line: 53
+    cyclomatic_complexity: 3
+    calls_out: 4
+    calls_in: 1
+  src.host.cmd.uritic-host.main.subscribe:
+    name: subscribe
+    module: src.host.cmd.uritic-host.main
+    line: 639
+    cyclomatic_complexity: 1
+    calls_out: 8
+    calls_in: 1
+  src.host.cmd.uritic-host.main.handleRoutes:
+    name: handleRoutes
+    module: src.host.cmd.uritic-host.main
+    line: 110
+    cyclomatic_complexity: 3
+    calls_out: 4
+    calls_in: 0
+  src.host.cmd.uritic-host.main.boolFrom:
+    name: boolFrom
+    module: src.host.cmd.uritic-host.main
+    line: 793
+    cyclomatic_complexity: 6
+    calls_out: 1
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.setState:
+    name: setState
+    module: src.web.mqtt-ws-mini
+    line: 37
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 4
+  src.firmware.esp32p4-usb-http-mqtt.main.main.strlcpy:
+    name: strlcpy
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 48
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  host.cmd.uritic-host.main.getenvDefault:
+    name: getenvDefault
+    module: host.cmd.uritic-host.main
+    line: 337
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 1
+  src.host.cmd.uritic-host.main.publish:
+    name: publish
+    module: src.host.cmd.uritic-host.main
+    line: 649
+    cyclomatic_complexity: 2
+    calls_out: 7
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.sendRaw:
+    name: sendRaw
+    module: src.web.mqtt-ws-mini
+    line: 71
+    cyclomatic_complexity: 3
+    calls_out: 1
+    calls_in: 8
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le32:
+    name: le32
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 45
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 1
+  src.web.app.show:
+    name: show
+    module: src.web.app
+    line: 6
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 5
+  host.cmd.uritic-host.main.runTiccmd:
+    name: runTiccmd
+    module: host.cmd.uritic-host.main
+    line: 219
+    cyclomatic_complexity: 5
+    calls_out: 10
+    calls_in: 2
+  src.web.mqtt-ws-mini.MiniMqttWs.subscribe:
+    name: subscribe
+    module: src.web.mqtt-ws-mini
+    line: 72
+    cyclomatic_complexity: 1
+    calls_out: 5
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGI:
+    name: ESP_LOGI
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 81
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  esp32.src.main.handleUriCall:
+    name: handleUriCall
+    module: esp32.src.main
+    line: 116
+    cyclomatic_complexity: 37
+    calls_out: 33
+    calls_in: 0
+  src.web.mqtt-ws-mini.packet:
+    name: packet
+    module: src.web.mqtt-ws-mini
+    line: 22
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 6
+  src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_register_event:
+    name: esp_mqtt_client_register_event
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 245
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  esp32.src.main.sendJson:
+    name: sendJson
+    module: esp32.src.main
+    line: 247
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 3
+  src.firmware.esp32-i2c-http-mqtt.src.main.clamp32:
+    name: clamp32
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 66
+    cyclomatic_complexity: 3
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.http_options:
+    name: http_options
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 178
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_energize:
+    name: tic_usb_energize
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 157
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.make_error:
+    name: make_error
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 173
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  esp32.src.main.parseStepperUri:
+    name: parseStepperUri
+    module: esp32.src.main
+    line: 69
+    cyclomatic_complexity: 8
+    calls_out: 4
+    calls_in: 1
+  src.host.cmd.uritic-host.main.Dispatch:
+    name: Dispatch
+    module: src.host.cmd.uritic-host.main
+    line: 268
+    cyclomatic_complexity: 32
+    calls_out: 20
+    calls_in: 3
+  host.cmd.uritic-host.main.errResp:
+    name: errResp
+    module: host.cmd.uritic-host.main
+    line: 277
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_speed:
+    name: tic_usb_set_max_speed
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 163
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.web.mqtt-ws-mini.MiniMqttWs.pl:
+    name: pl
+    module: src.web.mqtt-ws-mini
+    line: 45
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  src.host.cmd.uritic-host.main.connect:
+    name: connect
+    module: src.host.cmd.uritic-host.main
+    line: 617
+    cyclomatic_complexity: 6
+    calls_out: 11
+    calls_in: 1
+  src.host.cmd.uritic-host.main.strFrom:
+    name: strFrom
+    module: src.host.cmd.uritic-host.main
+    line: 809
+    cyclomatic_complexity: 3
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.memset:
+    name: memset
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 168
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 1
+  esp32.src.main.tic:
+    name: tic
+    module: esp32.src.main
+    line: 23
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 0
+  scripts.generate-urisys-runtime.mqtt_meta:
+    name: mqtt_meta
+    module: scripts.generate-urisys-runtime
+    line: 60
+    cyclomatic_complexity: 3
+    calls_out: 3
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback:
+    name: mqttCallback
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 252
+    cyclomatic_complexity: 3
+    calls_out: 9
+    calls_in: 0
+  src.web.mqtt-ws-mini.MiniMqttWs.proto:
+    name: proto
+    module: src.web.mqtt-ws-mini
+    line: 43
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK:
+    name: ESP_ERROR_CHECK
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 106
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  host.cmd.uritic-host.main.clamp64:
+    name: clamp64
+    module: host.cmd.uritic-host.main
+    line: 351
+    cyclomatic_complexity: 3
+    calls_out: 0
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.body:
+    name: body
+    module: src.web.mqtt-ws-mini
+    line: 79
+    cyclomatic_complexity: 2
+    calls_out: 5
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.get_int:
+    name: get_int
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 22
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 2
+  scripts.generate-urisys-runtime.runtime_profiles:
+    name: runtime_profiles
+    module: scripts.generate-urisys-runtime
+    line: 116
+    cyclomatic_complexity: 4
+    calls_out: 5
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf:
+    name: snprintf
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 108
+    cyclomatic_complexity: 3
+    calls_out: 3
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.handleHttpCall:
+    name: handleHttpCall
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 219
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 0
+  src.host.cmd.uritic-host.main.publishJSON:
+    name: publishJSON
+    module: src.host.cmd.uritic-host.main
+    line: 586
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.sendCors:
+    name: sendCors
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 220
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.main.parse_stepper_uri:
+    name: parse_stepper_uri
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 38
+    cyclomatic_complexity: 7
+    calls_out: 7
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.start_mqtt:
+    name: start_mqtt
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 256
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 3
+  esp32.src.main.sendError:
+    name: sendError
+    module: esp32.src.main
+    line: 242
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 3
+  src.host.cmd.uritic-host.main.writeMQTTString:
+    name: writeMQTTString
+    module: src.host.cmd.uritic-host.main
+    line: 673
+    cyclomatic_complexity: 1
+    calls_out: 4
+    calls_in: 3
+  src.host.cmd.uritic-host.main.run:
+    name: run
+    module: src.host.cmd.uritic-host.main
+    line: 486
+    cyclomatic_complexity: 17
+    calls_out: 12
+    calls_in: 1
+  src.host.cmd.uritic-host.main.moveArgs:
+    name: moveArgs
+    module: src.host.cmd.uritic-host.main
+    line: 368
+    cyclomatic_complexity: 5
+    calls_out: 5
+    calls_in: 1
+  src.web.app.txt:
+    name: txt
+    module: src.web.app
+    line: 41
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start:
+    name: tic_usb_start
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 100
+    cyclomatic_complexity: 1
+    calls_out: 4
+    calls_in: 2
+  src.host.cmd.uritic-host.main.topicBases:
+    name: topicBases
+    module: src.host.cmd.uritic-host.main
+    line: 439
+    cyclomatic_complexity: 4
+    calls_out: 3
+    calls_in: 2
+  src.web.mqtt-ws-mini.encString:
+    name: encString
+    module: src.web.mqtt-ws-mini
+    line: 5
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 3
+  host.cmd.uritic-host.main.intValue:
+    name: intValue
+    module: host.cmd.uritic-host.main
+    line: 315
+    cyclomatic_complexity: 10
+    calls_out: 5
+    calls_in: 2
+  host.cmd.uritic-host.main.runCommandOrPlan:
+    name: runCommandOrPlan
+    module: host.cmd.uritic-host.main
+    line: 201
+    cyclomatic_complexity: 5
+    calls_out: 4
+    calls_in: 1
+  src.web.app.req:
+    name: req
+    module: src.web.app
+    line: 79
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.host.cmd.uritic-host.main.runCommandOrPlan:
+    name: runCommandOrPlan
+    module: src.host.cmd.uritic-host.main
+    line: 387
+    cyclomatic_complexity: 5
+    calls_out: 4
+    calls_in: 1
+  src.host.cmd.uritic-host.main.handleCall:
+    name: handleCall
+    module: src.host.cmd.uritic-host.main
+    line: 241
+    cyclomatic_complexity: 8
+    calls_out: 12
+    calls_in: 0
+  esp32.src.main.addTrace:
+    name: addTrace
+    module: esp32.src.main
+    line: 157
+    cyclomatic_complexity: 4
+    calls_out: 9
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_halt_and_hold:
+    name: tic_usb_halt_and_hold
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 160
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.host.cmd.uritic-host.main.clamp64:
+    name: clamp64
+    module: src.host.cmd.uritic-host.main
+    line: 863
+    cyclomatic_complexity: 3
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.json_print:
+    name: json_print
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 175
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_device_close:
+    name: usb_host_device_close
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 84
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  esp32.src.main.out:
+    name: out
+    module: esp32.src.main
+    line: 149
+    cyclomatic_complexity: 4
+    calls_out: 9
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreTake:
+    name: xSemaphoreTake
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 124
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.host.cmd.uritic-host.main.handleRequestTopic:
+    name: handleRequestTopic
+    module: src.host.cmd.uritic-host.main
+    line: 545
+    cyclomatic_complexity: 5
+    calls_out: 10
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_RETURN_ON_ERROR:
+    name: ESP_RETURN_ON_ERROR
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 86
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  esp32.src.main.server:
+    name: server
+    module: esp32.src.main
+    line: 22
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_client_handle_events:
+    name: usb_host_client_handle_events
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 95
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddBoolToObject:
+    name: cJSON_AddBoolToObject
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 144
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 2
+  esp32.src.main.jsonBool:
+    name: jsonBool
+    module: esp32.src.main
+    line: 25
+    cyclomatic_complexity: 6
+    calls_out: 2
+    calls_in: 3
+  src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool:
+    name: jsonBool
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 29
+    cyclomatic_complexity: 6
+    calls_out: 2
+    calls_in: 4
+  src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event:
+    name: mqtt_event
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 222
+    cyclomatic_complexity: 8
+    calls_out: 10
+    calls_in: 0
+  src.host.cmd.uritic-host.main.writeMQTTPacket:
+    name: writeMQTTPacket
+    module: src.host.cmd.uritic-host.main
+    line: 678
+    cyclomatic_complexity: 7
+    calls_out: 3
+    calls_in: 4
+  src.web.mqtt-ws-mini.MiniMqttWs.publish:
+    name: publish
+    module: src.web.mqtt-ws-mini
+    line: 77
+    cyclomatic_complexity: 2
+    calls_out: 5
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.try_open_device:
+    name: try_open_device
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 96
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  scripts.generate-urisys-runtime.main:
+    name: main
+    module: scripts.generate-urisys-runtime
+    line: 181
+    cyclomatic_complexity: 6
+    calls_out: 15
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_go_home:
+    name: tic_usb_go_home
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 161
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_LOGI:
+    name: ESP_LOGI
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 227
+    cyclomatic_complexity: 2
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.clamp64:
+    name: clamp64
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 21
+    cyclomatic_complexity: 3
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_deenergize:
+    name: tic_usb_deenergize
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 159
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject:
+    name: cJSON_AddNumberToObject
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 162
+    cyclomatic_complexity: 6
+    calls_out: 4
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_accel:
+    name: tic_usb_set_max_accel
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 164
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.add_status:
+    name: add_status
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 63
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 1
+  scripts.generate-urisys-runtime.build_resolver:
+    name: build_resolver
+    module: scripts.generate-urisys-runtime
+    line: 127
+    cyclomatic_complexity: 9
+    calls_out: 15
+    calls_in: 1
+  src.web.app.setRequest:
+    name: setRequest
+    module: src.web.app
+    line: 15
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.read_block:
+    name: read_block
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 155
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.host.cmd.uritic-host.main.normalizeCallRequest:
+    name: normalizeCallRequest
+    module: src.host.cmd.uritic-host.main
+    line: 220
+    cyclomatic_complexity: 11
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.free:
+    name: free
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 237
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  src.web.mqtt-ws-mini.MiniMqttWs.connect:
+    name: connect
+    module: src.web.mqtt-ws-mini
+    line: 38
+    cyclomatic_complexity: 7
+    calls_out: 19
+    calls_in: 0
+  src.firmware.esp32-i2c-http-mqtt.src.main.applyMotionLimits:
+    name: applyMotionLimits
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 81
+    cyclomatic_complexity: 5
+    calls_out: 3
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.payload:
+    name: payload
+    module: src.web.mqtt-ws-mini
+    line: 65
+    cyclomatic_complexity: 3
+    calls_out: 2
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ctrl_cb:
+    name: ctrl_cb
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 112
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_type:
+    name: httpd_resp_set_type
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 201
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.addError:
+    name: addError
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 205
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  host.cmd.uritic-host.main.strFrom:
+    name: strFrom
+    module: host.cmd.uritic-host.main
+    line: 301
+    cyclomatic_complexity: 3
+    calls_out: 1
+    calls_in: 1
+  src.host.cmd.uritic-host.main.parseStepperURI:
+    name: parseStepperURI
+    module: src.host.cmd.uritic-host.main
+    line: 739
+    cyclomatic_complexity: 7
+    calls_out: 5
+    calls_in: 1
+  host.cmd.uritic-host.main.ticErr:
+    name: ticErr
+    module: host.cmd.uritic-host.main
+    line: 281
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_subscribe:
+    name: esp_mqtt_client_subscribe
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 226
+    cyclomatic_complexity: 2
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi:
+    name: setupWiFi
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 281
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 2
+  host.cmd.uritic-host.main.dispatch:
+    name: dispatch
+    module: host.cmd.uritic-host.main
+    line: 104
+    cyclomatic_complexity: 26
+    calls_out: 18
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_send:
+    name: httpd_resp_send
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 182
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.tic:
+    name: tic
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 27
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 0
+  esp32.src.main.delay:
+    name: delay
+    module: esp32.src.main
+    line: 290
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_Delete:
+    name: cJSON_Delete
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 171
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  host.cmd.uritic-host.main.moveArgs:
+    name: moveArgs
+    module: host.cmd.uritic-host.main
+    line: 182
+    cyclomatic_complexity: 5
+    calls_out: 5
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGW:
+    name: ESP_LOGW
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 66
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.F:
+    name: F
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 228
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.t:
+    name: t
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 253
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.delay:
+    name: delay
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 279
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_sendstr:
+    name: httpd_resp_sendstr
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 202
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_publish:
+    name: esp_mqtt_client_publish
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 236
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.loop:
+    name: loop
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 291
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  src.host.cmd.uritic-host.main.handleContract:
+    name: handleContract
+    module: src.host.cmd.uritic-host.main
+    line: 179
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 0
+  src.host.cmd.uritic-host.main.handleLegacyCallTopic:
+    name: handleLegacyCallTopic
+    module: src.host.cmd.uritic-host.main
+    line: 568
+    cyclomatic_complexity: 4
+    calls_out: 14
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.parseStepperUri:
+    name: parseStepperUri
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 48
+    cyclomatic_complexity: 9
+    calls_out: 5
+    calls_in: 2
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick:
+    name: quick
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 152
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 7
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_target_position:
+    name: tic_usb_set_target_position
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 162
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.web.app.connectMqtt:
+    name: connectMqtt
+    module: src.web.app
+    line: 54
+    cyclomatic_complexity: 6
+    calls_out: 10
+    calls_in: 0
+  esp32.src.main.in:
+    name: in
+    module: esp32.src.main
+    line: 122
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 1
+  host.cmd.uritic-host.main.writeJSON:
+    name: writeJSON
+    module: host.cmd.uritic-host.main
+    line: 271
+    cyclomatic_complexity: 1
+    calls_out: 5
+    calls_in: 2
+  src.host.cmd.uritic-host.main.ticErr:
+    name: ticErr
+    module: src.host.cmd.uritic-host.main
+    line: 789
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.serializeJson:
+    name: serializeJson
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 44
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.jsonString:
+    name: jsonString
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 40
+    cyclomatic_complexity: 3
+    calls_out: 3
+    calls_in: 1
+  src.host.cmd.uritic-host.main.intValue:
+    name: intValue
+    module: src.host.cmd.uritic-host.main
+    line: 822
+    cyclomatic_complexity: 10
+    calls_out: 5
+    calls_in: 2
+  src.host.cmd.uritic-host.main.handlePublish:
+    name: handlePublish
+    module: src.host.cmd.uritic-host.main
+    line: 530
+    cyclomatic_complexity: 4
+    calls_out: 5
+    calls_in: 1
+  esp32.src.main.jsonString:
+    name: jsonString
+    module: esp32.src.main
+    line: 36
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 1
+  src.host.cmd.uritic-host.main.getenvDefault:
+    name: getenvDefault
+    module: src.host.cmd.uritic-host.main
+    line: 844
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 4
+  esp32.src.main.setupWiFi:
+    name: setupWiFi
+    module: esp32.src.main
+    line: 278
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete:
+    name: vSemaphoreDelete
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 146
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 1
+  src.host.cmd.uritic-host.main.errResp:
+    name: errResp
+    module: src.host.cmd.uritic-host.main
+    line: 785
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 7
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le16:
+    name: le16
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 46
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive:
+    name: xSemaphoreGive
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 147
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.base:
+    name: base
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 254
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.bytes:
+    name: bytes
+    module: src.web.mqtt-ws-mini
+    line: 78
+    cyclomatic_complexity: 2
+    calls_out: 5
+    calls_in: 0
+  esp32.src.main.loop:
+    name: loop
+    module: esp32.src.main
+    line: 288
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 0
+  src.host.cmd.uritic-host.main.writeJSON:
+    name: writeJSON
+    module: src.host.cmd.uritic-host.main
+    line: 769
+    cyclomatic_complexity: 1
+    calls_out: 5
+    calls_in: 5
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_event_cb:
+    name: client_event_cb
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 55
+    cyclomatic_complexity: 5
+    calls_out: 2
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free:
+    name: usb_host_transfer_free
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 145
+    cyclomatic_complexity: 1
+    calls_out: 2
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.setup:
+    name: setup
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 277
+    cyclomatic_complexity: 1
+    calls_out: 9
+    calls_in: 0
+  src.host.cmd.uritic-host.main.handleExamples:
+    name: handleExamples
+    module: src.host.cmd.uritic-host.main
+    line: 145
+    cyclomatic_complexity: 3
+    calls_out: 5
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.daemon_task:
+    name: daemon_task
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 48
+    cyclomatic_complexity: 2
+    calls_out: 1
+    calls_in: 0
+  src.host.cmd.uritic-host.main.RunForever:
+    name: RunForever
+    module: src.host.cmd.uritic-host.main
+    line: 473
+    cyclomatic_complexity: 6
+    calls_out: 5
+    calls_in: 1
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xTaskCreatePinnedToCore:
+    name: xTaskCreatePinnedToCore
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 108
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.host.cmd.uritic-host.main.writeOptions:
+    name: writeOptions
+    module: src.host.cmd.uritic-host.main
+    line: 778
+    cyclomatic_complexity: 1
+    calls_out: 3
+    calls_in: 3
+  src.web.app.client:
+    name: client
+    module: src.web.app
+    line: 77
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 0
+  src.host.cmd.uritic-host.main.runTiccmd:
+    name: runTiccmd
+    module: src.host.cmd.uritic-host.main
+    line: 405
+    cyclomatic_complexity: 5
+    calls_out: 10
+    calls_in: 2
+  src.web.mqtt-ws-mini.encRemainingLength:
+    name: encRemainingLength
+    module: src.web.mqtt-ws-mini
+    line: 11
+    cyclomatic_complexity: 4
+    calls_out: 3
+    calls_in: 1
+  src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage:
+    name: htmlPage
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 227
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 3
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status:
+    name: tic_usb_get_status
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 166
+    cyclomatic_complexity: 5
+    calls_out: 5
+    calls_in: 0
+  src.firmware.esp32-i2c-http-mqtt.src.main.server:
+    name: server
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 24
+    cyclomatic_complexity: 6
+    calls_out: 3
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.main.start_http:
+    name: start_http
+    module: src.firmware.esp32p4-usb-http-mqtt.main.main
+    line: 255
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 3
+  src.web.mqtt-ws-mini.MiniMqttWs.off:
+    name: 'off'
+    module: src.web.mqtt-ws-mini
+    line: 64
+    cyclomatic_complexity: 3
+    calls_out: 2
+    calls_in: 0
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_lib_handle_events:
+    name: usb_host_lib_handle_events
+    module: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb
+    line: 51
+    cyclomatic_complexity: 1
+    calls_out: 1
+    calls_in: 1
+  src.web.app.mqttTopics:
+    name: mqttTopics
+    module: src.web.app
+    line: 48
+    cyclomatic_complexity: 2
+    calls_out: 5
+    calls_in: 1
+  src.web.mqtt-ws-mini.MiniMqttWs.disconnect:
+    name: disconnect
+    module: src.web.mqtt-ws-mini
+    line: 82
+    cyclomatic_complexity: 2
+    calls_out: 4
+    calls_in: 2
+  src.firmware.esp32-i2c-http-mqtt.src.main.ensureMqtt:
+    name: ensureMqtt
+    module: src.firmware.esp32-i2c-http-mqtt.src.main
+    line: 293
+    cyclomatic_complexity: 1
+    calls_out: 0
+    calls_in: 3
+edges:
+- caller: src.web.mqtt-ws-mini.encString
+  callee: src.web.mqtt-ws-mini.utf8
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.packet
+  callee: src.web.mqtt-ws-mini.concat
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.packet
+  callee: src.web.mqtt-ws-mini.encRemainingLength
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.connect
+  callee: src.web.mqtt-ws-mini.encString
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.connect
+  callee: src.web.mqtt-ws-mini.concat
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.connect
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.connect
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.setState
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.proto
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.setState
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.vh
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.setState
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.pl
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.setState
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.body
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.body
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.body
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.off
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.payload
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+  callee: src.web.mqtt-ws-mini.concat
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+  callee: src.web.mqtt-ws-mini.encString
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.id
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  callee: src.web.mqtt-ws-mini.utf8
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  callee: src.web.mqtt-ws-mini.concat
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  callee: src.web.mqtt-ws-mini.encString
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.publish
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.bytes
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.bytes
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.bytes
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  callee: src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  call_type: resolved
+- caller: src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  callee: src.web.mqtt-ws-mini.packet
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xTaskCreatePinnedToCore
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.memset
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.read_block
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le16
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le32
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_energize
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_exit_safe_start
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_deenergize
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_halt_and_hold
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_go_home
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write7
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_target_position
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_speed
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_accel
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.main
+  callee: host.cmd.uritic-host.main.getenvDefault
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.main
+  callee: host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.handleCall
+  callee: host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.handleCall
+  callee: host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.handleCall
+  callee: host.cmd.uritic-host.main.dispatch
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.parseStepperURI
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.boolFrom
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.strFrom
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.runTiccmd
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.dispatch
+  callee: host.cmd.uritic-host.main.ticErr
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.moveArgs
+  callee: host.cmd.uritic-host.main.intValue
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.moveArgs
+  callee: host.cmd.uritic-host.main.clamp64
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.runCommandOrPlan
+  callee: host.cmd.uritic-host.main.runTiccmd
+  call_type: resolved
+- caller: host.cmd.uritic-host.main.runCommandOrPlan
+  callee: host.cmd.uritic-host.main.ticErr
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.server
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.mqtt
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.tic
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.jsonString
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.serializeJson
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.serializeJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.parseStepperUri
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.addError
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.sendCors
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.applyMotionLimits
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.clamp32
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.addError
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.serializeJson
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.jsonString
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.parseStepperUri
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleHttpCall
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.sendCors
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.handleHttpCall
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.F
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.F
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.t
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.base
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.t
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.ensureMqtt
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.base
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.ensureMqtt
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.setup
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.delay
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.setup
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.setup
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.setup
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.sendCors
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.delay
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage
+  call_type: resolved
+- caller: src.firmware.esp32-i2c-http-mqtt.src.main.loop
+  callee: src.firmware.esp32-i2c-http-mqtt.src.main.ensureMqtt
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.daemon_task
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_lib_handle_events
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_lib_handle_events
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_event_cb
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_event_cb
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_device_close
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_event_cb
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGW
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_device_close
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGW
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.try_open_device
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.try_open_device
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGI
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_client_handle_events
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.try_open_device
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ctrl_cb
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_client_handle_events
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xTaskCreatePinnedToCore
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ctrl_cb
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ctrl_cb
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreTake
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write7
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.read_block
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  call_type: resolved
+- caller: src.web.app.baseReq
+  callee: src.web.app.setRequest
+  call_type: resolved
+- caller: src.web.app.req
+  callee: src.web.app.show
+  call_type: resolved
+- caller: src.web.app.txt
+  callee: src.web.app.show
+  call_type: resolved
+- caller: src.web.app.connectMqtt
+  callee: src.web.app.mqttTopics
+  call_type: resolved
+- caller: src.web.app.connectMqtt
+  callee: src.web.app.show
+  call_type: resolved
+- caller: src.web.app.topics
+  callee: src.web.app.show
+  call_type: resolved
+- caller: src.web.app.client
+  callee: src.web.app.show
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.json_print
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.parse_stepper_uri
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.parse_stepper_uri
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.strlcpy
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_Delete
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.make_error
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.strlcpy
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.add_status
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddBoolToObject
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.add_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddBoolToObject
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.add_status
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.get_int
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.clamp64
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_RETURN_ON_ERROR
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_Delete
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.make_error
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_hdr
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_send
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_hdr
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.http_root
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_send
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.free
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_hdr
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_type
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_sendstr
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_type
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_http
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_sendstr
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_http
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.free
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_mqtt
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_root
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_type
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.http_root
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_sendstr
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_subscribe
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_LOGI
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.free
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_publish
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_publish
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_mqtt
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_register_event
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_start
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_ERROR_CHECK
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_http
+  call_type: resolved
+- caller: src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  callee: src.firmware.esp32p4-usb-http-mqtt.main.main.start_mqtt
+  call_type: resolved
+- caller: esp32.src.main.server
+  callee: esp32.src.main.jsonBool
+  call_type: resolved
+- caller: esp32.src.main.tic
+  callee: esp32.src.main.jsonBool
+  call_type: resolved
+- caller: esp32.src.main.sendJson
+  callee: esp32.src.main.setupWiFi
+  call_type: resolved
+- caller: esp32.src.main.serializeJson
+  callee: esp32.src.main.sendError
+  call_type: resolved
+- caller: esp32.src.main.sendError
+  callee: esp32.src.main.setupWiFi
+  call_type: resolved
+- caller: esp32.src.main.out
+  callee: esp32.src.main.sendJson
+  call_type: resolved
+- caller: esp32.src.main.addTrace
+  callee: esp32.src.main.sendJson
+  call_type: resolved
+- caller: esp32.src.main.handleUriCall
+  callee: esp32.src.main.in
+  call_type: resolved
+- caller: esp32.src.main.handleUriCall
+  callee: esp32.src.main.sendError
+  call_type: resolved
+- caller: esp32.src.main.handleUriCall
+  callee: esp32.src.main.jsonString
+  call_type: resolved
+- caller: esp32.src.main.handleUriCall
+  callee: esp32.src.main.parseStepperUri
+  call_type: resolved
+- caller: esp32.src.main.in
+  callee: esp32.src.main.sendError
+  call_type: resolved
+- caller: esp32.src.main.setup
+  callee: esp32.src.main.delay
+  call_type: resolved
+- caller: esp32.src.main.setup
+  callee: esp32.src.main.setupWiFi
+  call_type: resolved
+- caller: esp32.src.main.loop
+  callee: esp32.src.main.delay
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.main
+  callee: src.host.cmd.uritic-host.main.getenvDefault
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.main
+  callee: src.host.cmd.uritic-host.main.hostnameShort
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRoutes
+  callee: src.host.cmd.uritic-host.main.writeOptions
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRoutes
+  callee: src.host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRoutes
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRoutes
+  callee: src.host.cmd.uritic-host.main.getenvDefault
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleExamples
+  callee: src.host.cmd.uritic-host.main.writeOptions
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleExamples
+  callee: src.host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleExamples
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleExamples
+  callee: src.host.cmd.uritic-host.main.exampleMoveCall
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleExamples
+  callee: src.host.cmd.uritic-host.main.getenvDefault
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleContract
+  callee: src.host.cmd.uritic-host.main.writeOptions
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleContract
+  callee: src.host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleContract
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleContract
+  callee: src.host.cmd.uritic-host.main.getenvDefault
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleContract
+  callee: src.host.cmd.uritic-host.main.exampleMoveCall
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleCall
+  callee: src.host.cmd.uritic-host.main.writeJSON
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleCall
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleCall
+  callee: src.host.cmd.uritic-host.main.normalizeCallRequest
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.Dispatch
+  callee: src.host.cmd.uritic-host.main.parseStepperURI
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.Dispatch
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.Dispatch
+  callee: src.host.cmd.uritic-host.main.boolFrom
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.Dispatch
+  callee: src.host.cmd.uritic-host.main.strFrom
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.moveArgs
+  callee: src.host.cmd.uritic-host.main.intValue
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.moveArgs
+  callee: src.host.cmd.uritic-host.main.clamp64
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.runCommandOrPlan
+  callee: src.host.cmd.uritic-host.main.runTiccmd
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.runCommandOrPlan
+  callee: src.host.cmd.uritic-host.main.ticErr
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.RunForever
+  callee: src.host.cmd.uritic-host.main.run
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.mqttTCPAddr
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.connect
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.topicBases
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.subscribe
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.pingLoop
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.run
+  callee: src.host.cmd.uritic-host.main.readMQTTPacket
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handlePublish
+  callee: src.host.cmd.uritic-host.main.topicBases
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handlePublish
+  callee: src.host.cmd.uritic-host.main.handleRequestTopic
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handlePublish
+  callee: src.host.cmd.uritic-host.main.handleLegacyCallTopic
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRequestTopic
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRequestTopic
+  callee: src.host.cmd.uritic-host.main.publishJSON
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleRequestTopic
+  callee: src.host.cmd.uritic-host.main.Dispatch
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.handleLegacyCallTopic
+  callee: src.host.cmd.uritic-host.main.errResp
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.publishJSON
+  callee: src.host.cmd.uritic-host.main.publish
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.connect
+  callee: src.host.cmd.uritic-host.main.writeMQTTString
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.connect
+  callee: src.host.cmd.uritic-host.main.writeMQTTPacket
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.connect
+  callee: src.host.cmd.uritic-host.main.readMQTTPacket
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.subscribe
+  callee: src.host.cmd.uritic-host.main.writeMQTTString
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.subscribe
+  callee: src.host.cmd.uritic-host.main.writeMQTTPacket
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.publish
+  callee: src.host.cmd.uritic-host.main.writeMQTTString
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.publish
+  callee: src.host.cmd.uritic-host.main.writeMQTTPacket
+  call_type: resolved
+- caller: src.host.cmd.uritic-host.main.pingLoop
+  callee: src.host.cmd.uritic-host.main.writeMQTTPacket
+  call_type: resolved
+- caller: scripts.generate-urisys-runtime.runtime_profiles
+  callee: scripts.generate-urisys-runtime.profile_transport
+  call_type: resolved
+- caller: scripts.generate-urisys-runtime.build_resolver
+  callee: scripts.generate-urisys-runtime.mqtt_meta
+  call_type: resolved
+- caller: scripts.generate-urisys-runtime.build_resolver
+  callee: scripts.generate-urisys-runtime.profile_transport
+  call_type: resolved
+- caller: scripts.generate-urisys-runtime.main
+  callee: scripts.generate-urisys-runtime.load_targets
+  call_type: resolved
+modules:
+  esp32.src.main:
+  - esp32.src.main.addTrace
+  - esp32.src.main.delay
+  - esp32.src.main.handleUriCall
+  - esp32.src.main.in
+  - esp32.src.main.jsonBool
+  - esp32.src.main.jsonString
+  - esp32.src.main.loop
+  - esp32.src.main.out
+  - esp32.src.main.parseStepperUri
+  - esp32.src.main.sendError
+  - esp32.src.main.sendJson
+  - esp32.src.main.serializeJson
+  - esp32.src.main.server
+  - esp32.src.main.setup
+  - esp32.src.main.setupWiFi
+  - esp32.src.main.tic
+  host.cmd.uritic-host.main:
+  - host.cmd.uritic-host.main.boolFrom
+  - host.cmd.uritic-host.main.clamp64
+  - host.cmd.uritic-host.main.dispatch
+  - host.cmd.uritic-host.main.errResp
+  - host.cmd.uritic-host.main.getenvDefault
+  - host.cmd.uritic-host.main.handleCall
+  - host.cmd.uritic-host.main.intValue
+  - host.cmd.uritic-host.main.main
+  - host.cmd.uritic-host.main.moveArgs
+  - host.cmd.uritic-host.main.parseStepperURI
+  - host.cmd.uritic-host.main.runCommandOrPlan
+  - host.cmd.uritic-host.main.runTiccmd
+  - host.cmd.uritic-host.main.strFrom
+  - host.cmd.uritic-host.main.ticErr
+  - host.cmd.uritic-host.main.writeJSON
+  scripts.generate-urisys-runtime:
+  - scripts.generate-urisys-runtime.build_resolver
+  - scripts.generate-urisys-runtime.load_targets
+  - scripts.generate-urisys-runtime.main
+  - scripts.generate-urisys-runtime.mqtt_meta
+  - scripts.generate-urisys-runtime.profile_transport
+  - scripts.generate-urisys-runtime.runtime_profiles
+  src.firmware.esp32-i2c-http-mqtt.src.main:
+  - src.firmware.esp32-i2c-http-mqtt.src.main.F
+  - src.firmware.esp32-i2c-http-mqtt.src.main.addError
+  - src.firmware.esp32-i2c-http-mqtt.src.main.applyMotionLimits
+  - src.firmware.esp32-i2c-http-mqtt.src.main.base
+  - src.firmware.esp32-i2c-http-mqtt.src.main.clamp32
+  - src.firmware.esp32-i2c-http-mqtt.src.main.delay
+  - src.firmware.esp32-i2c-http-mqtt.src.main.ensureMqtt
+  - src.firmware.esp32-i2c-http-mqtt.src.main.handleHttpCall
+  - src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+  - src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage
+  - src.firmware.esp32-i2c-http-mqtt.src.main.jsonBool
+  - src.firmware.esp32-i2c-http-mqtt.src.main.jsonString
+  - src.firmware.esp32-i2c-http-mqtt.src.main.loop
+  - src.firmware.esp32-i2c-http-mqtt.src.main.mqtt
+  - src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback
+  - src.firmware.esp32-i2c-http-mqtt.src.main.parseStepperUri
+  - src.firmware.esp32-i2c-http-mqtt.src.main.sendCors
+  - src.firmware.esp32-i2c-http-mqtt.src.main.serializeJson
+  - src.firmware.esp32-i2c-http-mqtt.src.main.server
+  - src.firmware.esp32-i2c-http-mqtt.src.main.setup
+  - src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+  - src.firmware.esp32-i2c-http-mqtt.src.main.t
+  - src.firmware.esp32-i2c-http-mqtt.src.main.tic
+  src.firmware.esp32p4-usb-http-mqtt.main.main:
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_ERROR_CHECK
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_LOGI
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.ESP_RETURN_ON_ERROR
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.add_status
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.app_main
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddBoolToObject
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_Delete
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.clamp64
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_publish
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_register_event
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_start
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_subscribe
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.free
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.get_int
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.http_call
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.http_options
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.http_root
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_send
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_sendstr
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_hdr
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_resp_set_type
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.json_print
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.make_error
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.parse_stepper_uri
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.snprintf
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.start_http
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.start_mqtt
+  - src.firmware.esp32p4-usb-http-mqtt.main.main.strlcpy
+  src.firmware.esp32p4-usb-http-mqtt.main.tic_usb:
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_ERROR_CHECK
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGI
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGW
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_event_cb
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.client_task
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ctrl_cb
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.daemon_task
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le16
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.le32
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.memset
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.read_block
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_deenergize
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_energize
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_exit_safe_start
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_go_home
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_halt_and_hold
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_accel
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_speed
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_target_position
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_start
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.try_open_device
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_client_handle_events
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_device_close
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_lib_handle_events
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write32
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.write7
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreTake
+  - src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xTaskCreatePinnedToCore
+  src.host.cmd.uritic-host.main:
+  - src.host.cmd.uritic-host.main.Dispatch
+  - src.host.cmd.uritic-host.main.RunForever
+  - src.host.cmd.uritic-host.main.boolFrom
+  - src.host.cmd.uritic-host.main.clamp64
+  - src.host.cmd.uritic-host.main.connect
+  - src.host.cmd.uritic-host.main.errResp
+  - src.host.cmd.uritic-host.main.exampleMoveCall
+  - src.host.cmd.uritic-host.main.getenvDefault
+  - src.host.cmd.uritic-host.main.handleCall
+  - src.host.cmd.uritic-host.main.handleContract
+  - src.host.cmd.uritic-host.main.handleExamples
+  - src.host.cmd.uritic-host.main.handleLegacyCallTopic
+  - src.host.cmd.uritic-host.main.handlePublish
+  - src.host.cmd.uritic-host.main.handleRequestTopic
+  - src.host.cmd.uritic-host.main.handleRoutes
+  - src.host.cmd.uritic-host.main.hostnameShort
+  - src.host.cmd.uritic-host.main.intValue
+  - src.host.cmd.uritic-host.main.main
+  - src.host.cmd.uritic-host.main.moveArgs
+  - src.host.cmd.uritic-host.main.mqttTCPAddr
+  - src.host.cmd.uritic-host.main.normalizeCallRequest
+  - src.host.cmd.uritic-host.main.parseStepperURI
+  - src.host.cmd.uritic-host.main.pingLoop
+  - src.host.cmd.uritic-host.main.publish
+  - src.host.cmd.uritic-host.main.publishJSON
+  - src.host.cmd.uritic-host.main.readMQTTPacket
+  - src.host.cmd.uritic-host.main.run
+  - src.host.cmd.uritic-host.main.runCommandOrPlan
+  - src.host.cmd.uritic-host.main.runTiccmd
+  - src.host.cmd.uritic-host.main.strFrom
+  - src.host.cmd.uritic-host.main.subscribe
+  - src.host.cmd.uritic-host.main.ticErr
+  - src.host.cmd.uritic-host.main.topicBases
+  - src.host.cmd.uritic-host.main.writeJSON
+  - src.host.cmd.uritic-host.main.writeMQTTPacket
+  - src.host.cmd.uritic-host.main.writeMQTTString
+  - src.host.cmd.uritic-host.main.writeOptions
+  src.web.app:
+  - src.web.app.baseReq
+  - src.web.app.client
+  - src.web.app.connectMqtt
+  - src.web.app.mqttTopics
+  - src.web.app.req
+  - src.web.app.setRequest
+  - src.web.app.show
+  - src.web.app.topics
+  - src.web.app.txt
+  src.web.mqtt-ws-mini:
+  - src.web.mqtt-ws-mini.MiniMqttWs.body
+  - src.web.mqtt-ws-mini.MiniMqttWs.bytes
+  - src.web.mqtt-ws-mini.MiniMqttWs.connect
+  - src.web.mqtt-ws-mini.MiniMqttWs.disconnect
+  - src.web.mqtt-ws-mini.MiniMqttWs.id
+  - src.web.mqtt-ws-mini.MiniMqttWs.off
+  - src.web.mqtt-ws-mini.MiniMqttWs.payload
+  - src.web.mqtt-ws-mini.MiniMqttWs.pl
+  - src.web.mqtt-ws-mini.MiniMqttWs.proto
+  - src.web.mqtt-ws-mini.MiniMqttWs.publish
+  - src.web.mqtt-ws-mini.MiniMqttWs.sendRaw
+  - src.web.mqtt-ws-mini.MiniMqttWs.setState
+  - src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+  - src.web.mqtt-ws-mini.MiniMqttWs.vh
+  - src.web.mqtt-ws-mini.concat
+  - src.web.mqtt-ws-mini.encRemainingLength
+  - src.web.mqtt-ws-mini.encString
+  - src.web.mqtt-ws-mini.packet
+  - src.web.mqtt-ws-mini.utf8
+entry_points:
+- esp32.src.main.clamp64
+- esp32.src.main.handleUriCall
+- esp32.src.main.loop
+- esp32.src.main.serializeJson
+- esp32.src.main.server
+- esp32.src.main.setup
+- esp32.src.main.tic
+- host.cmd.uritic-host.main.handleCall
+- host.cmd.uritic-host.main.main
+- scripts.build-host.build
+- scripts.generate-urisys-runtime.main
+- scripts.integration-test.cleanup
+- scripts.integration-test.json_ok
+- scripts.integration-test.load_resolver_into_runtime
+- scripts.integration-test.mqtt_roundtrip
+- src.firmware.esp32-i2c-http-mqtt.src.main.handleHttpCall
+- src.firmware.esp32-i2c-http-mqtt.src.main.loop
+- src.firmware.esp32-i2c-http-mqtt.src.main.mqtt
+- src.firmware.esp32-i2c-http-mqtt.src.main.mqttCallback
+- src.firmware.esp32-i2c-http-mqtt.src.main.server
+- src.firmware.esp32-i2c-http-mqtt.src.main.setup
+- src.firmware.esp32-i2c-http-mqtt.src.main.tic
+- src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_register_event
+- src.firmware.esp32p4-usb-http-mqtt.main.main.esp_mqtt_client_start
+- src.firmware.esp32p4-usb-http-mqtt.main.main.get_bool
+- src.firmware.esp32p4-usb-http-mqtt.main.main.httpd_register_uri_handler
+- src.firmware.esp32p4-usb-http-mqtt.main.main.json_print
+- src.firmware.esp32p4-usb-http-mqtt.main.main.mqtt_event
+- src.firmware.esp32p4-usb-http-mqtt.main.main.parse_stepper_uri
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.ESP_LOGI
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.daemon_task
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_deenergize
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_energize
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_exit_safe_start
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_get_status
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_go_home
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_halt_and_hold
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_accel
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_max_speed
+- src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.tic_usb_set_target_position
+- src.host.cmd.uritic-host.main.handleCall
+- src.host.cmd.uritic-host.main.handleContract
+- src.host.cmd.uritic-host.main.handleExamples
+- src.host.cmd.uritic-host.main.handleRoutes
+- src.host.cmd.uritic-host.main.main
+- src.web.app.baseReq
+- src.web.app.client
+- src.web.app.connectMqtt
+- src.web.app.getRequest
+- src.web.app.mqttClient
+- src.web.app.mqttConnected
+- src.web.app.req
+- src.web.app.res
+- src.web.app.topics
+- src.web.app.txt
+- src.web.mqtt-ws-mini.MiniMqttWs.body
+- src.web.mqtt-ws-mini.MiniMqttWs.buf
+- src.web.mqtt-ws-mini.MiniMqttWs.bytes
+- src.web.mqtt-ws-mini.MiniMqttWs.connect
+- src.web.mqtt-ws-mini.MiniMqttWs.id
+- src.web.mqtt-ws-mini.MiniMqttWs.mul
+- src.web.mqtt-ws-mini.MiniMqttWs.off
+- src.web.mqtt-ws-mini.MiniMqttWs.payload
+- src.web.mqtt-ws-mini.MiniMqttWs.pl
+- src.web.mqtt-ws-mini.MiniMqttWs.proto
+- src.web.mqtt-ws-mini.MiniMqttWs.subscribe
+- src.web.mqtt-ws-mini.MiniMqttWs.type
+- src.web.mqtt-ws-mini.MiniMqttWs.vh
+- src.web.mqtt-ws-mini.b
+- src.web.mqtt-ws-mini.len
+- src.web.mqtt-ws-mini.out
+- src.web.mqtt-ws-mini.start

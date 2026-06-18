@@ -1,0 +1,559 @@
+source: code2llm
+# generated in 0.03s
+schema: code2llm.planfile_tickets.v1
+project_root: /home/tom/github/tellmesh/markpact-pololu
+tickets:
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: esp32.src.main.handleUriCall (CC=37)'
+  description: 'code2llm reports `esp32.src.main.handleUriCall` at `esp32/src/main.cpp:116`
+    with cyclomatic complexity 37 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - esp32/src/main.cpp
+  dedupe_key: code2llm:cc:esp32/src/main.cpp:esp32.src.main.handleUriCall
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: host.cmd.uritic-host.main.dispatch (CC=26)'
+  description: 'code2llm reports `host.cmd.uritic-host.main.dispatch` at `host/cmd/uritic-host/main.go:104`
+    with cyclomatic complexity 26 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - host/cmd/uritic-host/main.go
+  dedupe_key: code2llm:cc:host/cmd/uritic-host/main.go:host.cmd.uritic-host.main.dispatch
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+    (CC=36)'
+  description: 'code2llm reports `src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson`
+    at `src/firmware/esp32-i2c-http-mqtt/src/main.cpp:98` with cyclomatic complexity
+    36 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - src/firmware/esp32-i2c-http-mqtt/src/main.cpp
+  dedupe_key: code2llm:cc:src/firmware/esp32-i2c-http-mqtt/src/main.cpp:src.firmware.esp32-i2c-http-mqtt.src.main.handleUriCallJson
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+    (CC=29)'
+  description: 'code2llm reports `src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace`
+    at `src/firmware/esp32p4-usb-http-mqtt/main/main.c:126` with cyclomatic complexity
+    29 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/main.c
+  dedupe_key: code2llm:cc:src/firmware/esp32p4-usb-http-mqtt/main/main.c:src.firmware.esp32p4-usb-http-mqtt.main.main.add_trace
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: src.host.cmd.uritic-host.main.Dispatch (CC=32)'
+  description: 'code2llm reports `src.host.cmd.uritic-host.main.Dispatch` at `src/host/cmd/uritic-host/main.go:268`
+    with cyclomatic complexity 32 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: code2llm:cc:src/host/cmd/uritic-host/main.go:src.host.cmd.uritic-host.main.Dispatch
+- signal: code2llm_god
+  title: 'Split god module: src/host/cmd/uritic-host/main.go'
+  description: 'code2llm reports `src/host/cmd/uritic-host/main.go` as a large module
+    (880 lines, 7 classes).
+
+
+    Split it by responsibility, keep public imports stable, and add focused tests
+    around the moved behavior.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - god-module
+  - refactor
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: code2llm:god:src/host/cmd/uritic-host/main.go
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32-i2c-http-mqtt.src.main.F
+    -> src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi -> src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32-i2c-http-mqtt.src.main.F
+    -> src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi -> src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage`
+    in `src/firmware/esp32-i2c-http-mqtt/src/main.cpp:228`.
+
+
+    Circular dependency detected: src.firmware.esp32-i2c-http-mqtt.src.main.F -> src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+    -> src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage. This indicates high coupling
+    and may lead to infinite recursion or initialization issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32-i2c-http-mqtt/src/main.cpp
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32-i2c-http-mqtt/src/main.cpp:228:Circular
+    Dependency: src.firmware.esp32-i2c-http-mqtt.src.main.F -> src.firmware.esp32-i2c-http-mqtt.src.main.setupWiFi
+    -> src.firmware.esp32-i2c-http-mqtt.src.main.htmlPage'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+    -> src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+    -> src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits` in `src/firmware/esp32p4-usb-http-mqtt/main/main.c:162`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+    -> src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits. This indicates
+    high coupling and may lead to infinite recursion or initialization issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/main.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/main.c:162:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.main.cJSON_AddNumberToObject
+    -> src.firmware.esp32p4-usb-http-mqtt.main.main.apply_motion_limits'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete` in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:118`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete. This indicates
+    high coupling and may lead to infinite recursion or initialization issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:118:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free`
+    in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free.
+    This indicates high coupling and may lead to infinite recursion or initialization
+    issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete`
+    in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete.
+    This indicates high coupling and may lead to infinite recursion or initialization
+    issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.vSemaphoreDelete'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive`
+    in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive.
+    This indicates high coupling and may lead to infinite recursion or initialization
+    issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:152:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.quick -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control` in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:145`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control. This indicates high
+    coupling and may lead to infinite recursion or initialization issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:145:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.usb_host_transfer_free
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control'
+- signal: code2llm_smell_circular_dependency
+  title: 'Address code smell: Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control'
+  description: 'code2llm reports `Circular Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control` in `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:147`.
+
+
+    Circular dependency detected: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive
+    -> src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control. This indicates high
+    coupling and may lead to infinite recursion or initialization issues.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: high
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - circular-dependency
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: 'code2llm:smell:circular_dependency:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:147:Circular
+    Dependency: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.xSemaphoreGive ->
+    src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control'
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: scripts.generate-urisys-runtime.profile_transport
+    (CC=21)'
+  description: 'code2llm reports `scripts.generate-urisys-runtime.profile_transport`
+    at `scripts/generate-urisys-runtime.py:65` with cyclomatic complexity 21 (limit
+    15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - scripts/generate-urisys-runtime.py
+  dedupe_key: code2llm:cc:scripts/generate-urisys-runtime.py:scripts.generate-urisys-runtime.profile_transport
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+    (CC=15)'
+  description: 'code2llm reports `src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control`
+    at `src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:118` with cyclomatic complexity
+    15 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c
+  dedupe_key: code2llm:cc:src/firmware/esp32p4-usb-http-mqtt/main/tic_usb.c:src.firmware.esp32p4-usb-http-mqtt.main.tic_usb.control
+- signal: code2llm_cc
+  title: 'Reduce cyclomatic complexity: src.host.cmd.uritic-host.main.run (CC=17)'
+  description: 'code2llm reports `src.host.cmd.uritic-host.main.run` at `src/host/cmd/uritic-host/main.go:486`
+    with cyclomatic complexity 17 (limit 15).
+
+
+    Extract smaller functions, flatten conditionals, or split strategy branches. Re-run
+    code2llm after the change and keep tests green.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - complexity
+  - refactor
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: code2llm:cc:src/host/cmd/uritic-host/main.go:src.host.cmd.uritic-host.main.run
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: build_resolver'
+  description: 'code2llm reports `God Function: build_resolver` in `scripts/generate-urisys-runtime.py:127`.
+
+
+    Function ''build_resolver'' is oversized: CC=9, fan-out=13, mutations=11.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - scripts/generate-urisys-runtime.py
+  dedupe_key: 'code2llm:smell:god_function:scripts/generate-urisys-runtime.py:127:God
+    Function: build_resolver'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: connect'
+  description: 'code2llm reports `God Function: connect` in `src/web/mqtt-ws-mini.js:38`.
+
+
+    Function ''connect'' is oversized: CC=7, fan-out=19, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/web/mqtt-ws-mini.js
+  dedupe_key: 'code2llm:smell:god_function:src/web/mqtt-ws-mini.js:38:God Function:
+    connect'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: connect'
+  description: 'code2llm reports `God Function: connect` in `src/host/cmd/uritic-host/main.go:617`.
+
+
+    Function ''connect'' is oversized: CC=6, fan-out=11, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:src/host/cmd/uritic-host/main.go:617:God
+    Function: connect'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: handleCall'
+  description: 'code2llm reports `God Function: handleCall` in `src/host/cmd/uritic-host/main.go:241`.
+
+
+    Function ''handleCall'' is oversized: CC=8, fan-out=12, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:src/host/cmd/uritic-host/main.go:241:God
+    Function: handleCall'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: handleLegacyCallTopic'
+  description: 'code2llm reports `God Function: handleLegacyCallTopic` in `src/host/cmd/uritic-host/main.go:568`.
+
+
+    Function ''handleLegacyCallTopic'' is oversized: CC=4, fan-out=14, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:src/host/cmd/uritic-host/main.go:568:God
+    Function: handleLegacyCallTopic'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: main'
+  description: 'code2llm reports `God Function: main` in `host/cmd/uritic-host/main.go:56`.
+
+
+    Function ''main'' is oversized: CC=2, fan-out=12, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:host/cmd/uritic-host/main.go:56:God Function:
+    main'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: main'
+  description: 'code2llm reports `God Function: main` in `src/host/cmd/uritic-host/main.go:66`.
+
+
+    Function ''main'' is oversized: CC=9, fan-out=25, mutations=0.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:src/host/cmd/uritic-host/main.go:66:God
+    Function: main'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Function: main'
+  description: 'code2llm reports `God Function: main` in `scripts/generate-urisys-runtime.py:181`.
+
+
+    Function ''main'' is oversized: CC=6, fan-out=12, mutations=11.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - scripts/generate-urisys-runtime.py
+  dedupe_key: 'code2llm:smell:god_function:scripts/generate-urisys-runtime.py:181:God
+    Function: main'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Module: src.firmware.esp32p4-usb-http-mqtt.main.main'
+  description: 'code2llm reports `God Module: src.firmware.esp32p4-usb-http-mqtt.main.main`
+    in `src/firmware/esp32p4-usb-http-mqtt/main/main.c:1`.
+
+
+    Module ''src.firmware.esp32p4-usb-http-mqtt.main.main'' is too large (96 functions,
+    0 classes). Consider splitting into sub-modules.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/firmware/esp32p4-usb-http-mqtt/main/main.c
+  dedupe_key: 'code2llm:smell:god_function:src/firmware/esp32p4-usb-http-mqtt/main/main.c:1:God
+    Module: src.firmware.esp32p4-usb-http-mqtt.main.main'
+- signal: code2llm_smell_god_function
+  title: 'Address code smell: God Module: src.host.cmd.uritic-host.main'
+  description: 'code2llm reports `God Module: src.host.cmd.uritic-host.main` in `src/host/cmd/uritic-host/main.go:1`.
+
+
+    Module ''src.host.cmd.uritic-host.main'' is too large (43 functions, 7 classes).
+    Consider splitting into sub-modules.
+
+
+    Make the smallest refactor that removes the smell and run local tests.'
+  priority: normal
+  labels:
+  - llm-ready
+  - code2llm
+  - code-smell
+  - god-function
+  files:
+  - src/host/cmd/uritic-host/main.go
+  dedupe_key: 'code2llm:smell:god_function:src/host/cmd/uritic-host/main.go:1:God
+    Module: src.host.cmd.uritic-host.main'
+applied: []
+skipped: []
