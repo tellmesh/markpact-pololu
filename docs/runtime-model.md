@@ -1,21 +1,7 @@
 # Runtime model
 
-The flow layer only calls URIs.
-
-```text
-stepper://tic-t249/axis/x/command/move-relative
-```
-
-A runtime resolver maps `stepper://tic-t249` to one of the generated artifacts:
-
-```text
-ESP32     -> HTTP /uri/call -> firmware -> I2C -> Tic T249
-RPi3      -> HTTP /uri/call -> Go binary -> ticcmd -> USB -> Tic T249
-Linux PC  -> HTTP /uri/call -> Go binary -> ticcmd -> USB -> Tic T249
-Windows   -> HTTP /uri/call -> Go binary -> ticcmd.exe -> USB -> Tic T249
-```
-
-The common envelope remains:
+Flow i Markpact nie wiedzą, czy runtime to ESP32, ESP32-P4, RPi3, Windows czy Linux.
+Wspólny kontrakt to URI call envelope:
 
 ```json
 {
@@ -25,4 +11,18 @@ The common envelope remains:
 }
 ```
 
-This means the same flow can be executed across platforms while keeping the transport and implementation language outside the process definition.
+Materializacja:
+
+```text
+src/web
+  HTML/JS -> HTTP fetch albo MQTT over WebSocket
+
+src/firmware/esp32-i2c-http-mqtt
+  HTTP/MQTT -> Pololu Tic Arduino library -> I²C -> Tic T249
+
+src/firmware/esp32p4-usb-http-mqtt
+  HTTP/MQTT -> ESP-IDF USB Host -> USB control transfers -> Tic T249
+
+src/host
+  HTTP/MQTT -> Go binary -> ticcmd -> USB -> Tic T249
+```

@@ -1,0 +1,18 @@
+:root { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #172033; background: #f4f6fb; }
+body { margin: 0; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+header { margin-bottom: 18px; }
+h1 { margin: 0 0 8px; }
+.card { background: white; border: 1px solid #e2e7f0; border-radius: 14px; padding: 18px; margin: 16px 0; box-shadow: 0 2px 12px rgba(20, 30, 60, .04); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 650; }
+input, select, textarea { width: 100%; box-sizing: border-box; border: 1px solid #cfd7e6; border-radius: 10px; padding: 10px 12px; font: inherit; background: #fff; }
+textarea { min-height: 230px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.45; }
+pre { min-height: 160px; overflow: auto; background: #101828; color: #e6edf6; border-radius: 10px; padding: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+button { border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; background: #1f6feb; color: white; }
+button:hover { filter: brightness(.96); }
+button.danger { background: #d1242f; }
+.note { color: #334155; }
+code { background: #eef2ff; border-radius: 6px; padding: 2px 5px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } main { padding: 14px; } }

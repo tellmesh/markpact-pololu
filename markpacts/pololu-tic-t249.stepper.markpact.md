@@ -1,20 +1,26 @@
 # UriPack: pololu-tic-t249-stepper
 
-Cienki, procesowy kontrakt URI dla Pololu Tic T249. Kontrakt opisuje wspólne URI i flow, a runtime może być różny:
+Cienki, procesowy kontrakt URI dla Pololu Tic T249. Kod źródłowy runtime znajduje się w `src/`.
 
-- ESP32 firmware: I²C do Tic T249, HTTP `/uri/call` do firmware.
-- RPi3/Linux/Windows host: USB do Tic T249 przez `ticcmd`, HTTP `/uri/call` do binarki `uritic-host`.
+Runtime może być różny:
+
+- ESP32: HTTP/MQTT -> firmware -> I²C -> Tic T249.
+- ESP32-P4: HTTP/MQTT -> firmware ESP-IDF -> native USB Host -> Tic T249.
+- RPi3/Linux/Windows: HTTP/MQTT -> `uritic-host` -> `ticcmd` -> USB -> Tic T249.
+- Web UI: statyczny HTML/JS -> HTTP lub MQTT over WebSocket.
 
 ```yaml markpact:pack
 apiVersion: urisys.io/v1
 kind: UriPack
 metadata:
   id: pololu-tic-t249-stepper
-  version: 0.1.0
+  version: 0.2.0
   language: external
+
 description: Platform-independent URI contract for Pololu Tic T249 stepper control.
 schemes:
   - stepper
+
 capabilities:
   - id: stepper-status
     uri: stepper://{device}/axis/{axis}/query/status
@@ -81,12 +87,17 @@ policy:
 
 runtime:
   default_environment: mock
+  source_root: src
   supports:
     - mock
-    - esp32-i2c-http
-    - rpi3-linux-usb-ticcmd
-    - pc-linux-usb-ticcmd
-    - pc-windows-usb-ticcmd
+    - esp32-i2c-http-mqtt
+    - esp32p4-usb-http-mqtt
+    - rpi3-linux-usb-http-mqtt-ticcmd
+    - pc-linux-usb-http-mqtt-ticcmd
+    - pc-windows-usb-http-mqtt-ticcmd
+  transports:
+    - http
+    - mqtt
   expose:
     - pack
     - service
@@ -115,6 +126,8 @@ uses:
   - uristepper
 adapter:
   call: POST /uri/call
+  mqtt_call_topic: uritic/tic-t249/call/{request_id}
+  mqtt_response_topic: uritic/tic-t249/response/{request_id}
   events: GET /events
 ```
 
@@ -135,7 +148,7 @@ do:
 ```yaml markpact:flow id=tic-t249-safe-relative-move
 flow:
   id: tic-t249-safe-relative-move
-  description: Safe relative move using the same URI sequence on ESP32, RPi3, Windows and Linux.
+  description: Safe relative move using the same URI sequence on ESP32, ESP32-P4, RPi3, Windows and Linux.
 defaults:
   approved: true
   dry_run: true
@@ -213,23 +226,23 @@ tests:
 ```markdown markpact:docs
 ## Meaning
 
-This is not a Python-pack runtime contract. It is a URI/process contract.
+This is a URI/process contract, not a language-specific runtime contract.
 
-The same call envelope is accepted by:
+Same call envelope:
 
-    ESP32 HTTP firmware -> I²C -> Tic T249
-    RPi3 Go binary     -> ticcmd -> USB -> Tic T249
-    Linux Go binary    -> ticcmd -> USB -> Tic T249
-    Windows Go binary  -> ticcmd.exe -> USB -> Tic T249
-
-Example:
-
-    POST /uri/call
     {
       "uri":"stepper://tic-t249/axis/x/command/move-relative",
       "payload":{"steps":100,"speed_sps":200},
       "context":{"approved":true,"dry_run":true,"environment":"mock"}
     }
+
+Accepted by:
+
+    ESP32 HTTP/MQTT firmware      -> I²C -> Tic T249
+    ESP32-P4 HTTP/MQTT firmware   -> USB Host control transfers -> Tic T249
+    RPi3 Go host bridge           -> ticcmd -> USB -> Tic T249
+    Linux/Windows Go host bridge  -> ticcmd -> USB -> Tic T249
+    Web UI                        -> HTTP or MQTT-over-WebSocket -> runtime target
 
 `steps` are Tic microsteps. The resolver decides where `stepper://tic-t249` is located.
 ```

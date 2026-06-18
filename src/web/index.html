@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UriTic T249 Stepper Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>UriTic T249 Stepper Panel</h1>
+      <p>Jedna koperta URI, różne runtime: ESP32 I²C, ESP32-P4 USB, RPi3 USB, PC Linux/Windows USB.</p>
+    </header>
+
+    <section class="card grid2">
+      <label>Target HTTP
+        <select id="httpPreset">
+          <option value="http://192.168.4.1:8791/uri/call">ESP32 AP / I²C: http://192.168.4.1:8791</option>
+          <option value="http://esp32-tic.local:8791/uri/call">ESP32 mDNS / I²C: http://esp32-tic.local:8791</option>
+          <option value="http://esp32p4-tic.local:8791/uri/call">ESP32-P4 / USB: http://esp32p4-tic.local:8791</option>
+          <option value="http://rpi3.local:8791/uri/call">RPi3 / USB: http://rpi3.local:8791</option>
+          <option value="http://127.0.0.1:8791/uri/call">PC localhost / USB</option>
+        </select>
+      </label>
+      <label>HTTP endpoint
+        <input id="httpEndpoint" value="http://192.168.4.1:8791/uri/call" />
+      </label>
+    </section>
+
+    <section class="card grid2">
+      <label>MQTT WebSocket broker dla przeglądarki
+        <input id="mqttWs" value="ws://127.0.0.1:9001/mqtt" />
+      </label>
+      <label>MQTT base topic
+        <input id="mqttBase" value="uritic/tic-t249" />
+      </label>
+      <label>MQTT request id
+        <input id="mqttRequestId" value="browser" />
+      </label>
+      <label>MQTT status
+        <input id="mqttStatus" readonly value="disconnected" />
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>URI call JSON</h2>
+      <textarea id="request" spellcheck="false">{
+  "uri": "stepper://tic-t249/axis/x/command/move-relative",
+  "payload": {"steps": 100, "speed_sps": 200},
+  "context": {"approved": true, "dry_run": true, "environment": "mock"}
+}</textarea>
+      <div class="buttons">
+        <button id="btnStatus">Status</button>
+        <button id="btnEnable">Enable</button>
+        <button id="btnDryRun">Dry-run move</button>
+        <button id="btnRealMove" class="danger">REAL move</button>
+        <button id="btnStop">Stop</button>
+      </div>
+      <div class="buttons">
+        <button id="btnHttp">Send HTTP</button>
+        <button id="btnMqttConnect">Connect MQTT</button>
+        <button id="btnMqtt">Send MQTT</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Response</h2>
+      <pre id="response">{}</pre>
+    </section>
+
+    <section class="card note">
+      <h2>MQTT topics</h2>
+      <p>Panel publikuje JSON na <code>&lt;base&gt;/call/&lt;request-id&gt;</code> i subskrybuje <code>&lt;base&gt;/response/&lt;request-id&gt;</code>.</p>
+      <p>Przeglądarka używa MQTT over WebSocket. ESP32, ESP32-P4 i RPi3/PC host używają natywnego MQTT/TCP do brokera.</p>
+    </section>
+  </main>
+  <script src="mqtt-ws-mini.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Dist = Join-Path $Root "dist"
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
-Push-Location (Join-Path $Root "host")
+Push-Location (Join-Path $Root "src\host")
 try {
   $env:CGO_ENABLED="0"
   $env:GOOS="windows"; $env:GOARCH="amd64"

@@ -1,0 +1,20 @@
+menu "UriTic ESP32-P4 USB"
+config URITIC_HTTP_PORT
+    int "HTTP port"
+    default 8791
+config URITIC_MQTT_BROKER
+    string "MQTT broker URI"
+    default ""
+config URITIC_MQTT_BASE
+    string "MQTT topic base"
+    default "uritic/tic-t249"
+config URITIC_TIC_VENDOR_ID
+    hex "Pololu USB vendor ID"
+    default 0x1FFB
+config URITIC_TIC_PRODUCT_ID
+    hex "Tic USB product ID, or 0 to accept any Pololu Tic"
+    default 0x0000
+config URITIC_MOCK_USB
+    bool "Mock USB transport"
+    default n
+endmenu

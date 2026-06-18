@@ -1,13 +1,19 @@
 # Markpact Pololu Tic T249 Stepper Runtime Example
 
-Kompletny przykład pokazujący, jak jeden kontrakt URI/Markpact może sterować tym samym procesem na różnych platformach:
+Kompletny przykład pokazujący, jak jeden kontrakt URI/Markpact steruje tym samym procesem na różnych platformach i transportach.
 
-- **ESP32**: firmware Arduino/PlatformIO, transport HTTP `/uri/call`, fizycznie steruje Tic T249 przez I²C.
-- **RPi3**: binarka Go `uritic-host` na Linux ARM, transport HTTP `/uri/call`, fizycznie steruje Tic T249 po USB przez `ticcmd`.
-- **PC Linux**: binarka Go Linux amd64, USB przez `ticcmd`.
-- **PC Windows**: binarka Go Windows amd64, USB przez `ticcmd.exe`.
+Kod źródłowy jest w `src/`:
 
-Warstwa flow nie zna transportu ani języka. Każdy runtime dostaje ten sam envelope:
+```text
+src/
+├── host/                                  # Go host bridge: RPi3/Linux/Windows, USB przez ticcmd
+├── web/                                   # statyczny panel HTML/JS
+└── firmware/
+    ├── esp32-i2c-http-mqtt/               # ESP32: HTTP/MQTT -> I²C -> Tic T249
+    └── esp32p4-usb-http-mqtt/             # ESP32-P4: HTTP/MQTT -> USB Host -> Tic T249
+```
+
+Ten sam envelope działa przez HTTP i MQTT:
 
 ```json
 {
@@ -17,9 +23,16 @@ Warstwa flow nie zna transportu ani języka. Każdy runtime dostaje ten sam enve
 }
 ```
 
-## Kontrakt
+## Platformy
 
-Główny kontrakt:
+- **ESP32**: firmware Arduino/PlatformIO, HTTP `/uri/call`, MQTT/TCP, sterowanie Tic T249 przez I²C.
+- **ESP32-P4**: firmware ESP-IDF, HTTP `/uri/call`, MQTT/TCP, sterowanie Tic T249 przez natywny USB Host.
+- **RPi3**: binarka Go `uritic-host-rpi3-armv7` lub `arm64`, HTTP/MQTT, USB przez `ticcmd`.
+- **PC Linux**: binarka Go Linux amd64, HTTP/MQTT, USB przez `ticcmd`.
+- **PC Windows**: binarka Go Windows amd64, HTTP/MQTT, USB przez `ticcmd.exe`.
+- **Web UI**: `src/web`, bez backendu JS; wysyła bezpośrednio `fetch()` albo MQTT over WebSocket.
+
+## Kontrakt
 
 ```text
 markpacts/pololu-tic-t249.stepper.markpact.md
@@ -37,9 +50,7 @@ stepper://{device}/axis/{axis}/command/move-relative
 stepper://{device}/axis/{axis}/command/move-absolute
 ```
 
-## Budowanie binarek hosta
-
-Wymaga Go 1.22+.
+## Budowanie hosta RPi3/Linux/Windows
 
 ```bash
 ./scripts/build-host.sh
@@ -54,114 +65,91 @@ dist/uritic-host-rpi3-arm64
 dist/uritic-host-windows-amd64.exe
 ```
 
-## Budowanie firmware ESP32
+## Uruchomienie RPi3/Linux/Windows HTTP + MQTT
 
-Wymaga PlatformIO.
+Broker z WebSocket dla przeglądarki:
 
 ```bash
-./scripts/build-esp32.sh
+mosquitto -c mqtt/mosquitto-websocket.conf
 ```
 
-Wyniki:
+RPi3:
+
+```bash
+./scripts/run-rpi3-http-mqtt.sh
+```
+
+Linux PC:
+
+```bash
+./scripts/run-linux-http-mqtt.sh
+```
+
+Windows:
+
+```powershell
+.\scripts\run-windows-http-mqtt.ps1
+```
+
+Panel:
 
 ```text
-dist/uritic-esp32-firmware.bin
-dist/uritic-esp32-bootloader.bin
-dist/uritic-esp32-partitions.bin
+http://rpi3.local:8791/
+http://127.0.0.1:8791/
+```
+
+## Budowanie ESP32 I²C
+
+```bash
+cp src/firmware/esp32-i2c-http-mqtt/include/secrets.example.h    src/firmware/esp32-i2c-http-mqtt/include/secrets.h
+# edytuj Wi-Fi/MQTT w secrets.h
+./scripts/build-esp32.sh
 ```
 
 Flash:
 
 ```bash
-cd esp32
-pio run -t upload
+./scripts/flash-esp32.sh
 ```
 
-## Uruchomienie hosta USB
-
-Najpierw zainstaluj Pololu Tic software, żeby dostępne było `ticcmd`.
-
-Linux/RPi:
+## Budowanie ESP32-P4 USB
 
 ```bash
-export TIC_SERIAL=00123456   # opcjonalnie, gdy podłączonych jest kilka Tic
-./dist/uritic-host-linux-amd64 --listen :8791
+. $HOME/esp/esp-idf/export.sh
+idf.py --version
+./scripts/build-esp32p4-usb.sh
 ```
 
-Windows PowerShell:
+ESP32-P4 example używa `protocol_examples_common`; ustaw sieć w `idf.py menuconfig` zależnie od boardu, zwykle Ethernet albo zewnętrzny moduł Wi-Fi.
 
-```powershell
-$env:TIC_SERIAL="00123456"
-.\dist\uritic-host-windows-amd64.exe --listen :8791
-```
-
-Status:
+## Wywołanie HTTP
 
 ```bash
-curl -s http://127.0.0.1:8791/uri/call \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "uri":"stepper://tic-t249/axis/x/query/status",
-    "payload":{},
-    "context":{"environment":"real"}
-  }' | jq .
-```
-
-Dry-run ruchu:
-
-```bash
-curl -s http://127.0.0.1:8791/uri/call \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl -s http://127.0.0.1:8791/uri/call   -H 'Content-Type: application/json'   -d '{
     "uri":"stepper://tic-t249/axis/x/command/move-relative",
     "payload":{"steps":100,"speed_sps":200},
-    "context":{"approved":true,"dry_run":true,"environment":"real"}
+    "context":{"approved":true,"dry_run":true,"environment":"mock"}
   }' | jq .
 ```
 
-Realny ruch:
+## Wywołanie MQTT
 
-```bash
-curl -s http://127.0.0.1:8791/uri/call \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "uri":"stepper://tic-t249/axis/x/command/move-relative",
-    "payload":{"steps":100,"speed_sps":200},
-    "context":{"approved":true,"dry_run":false,"environment":"real"}
-  }' | jq .
-```
-
-## ESP32 po I²C
-
-Połączenia minimalne:
+Panel publikuje na:
 
 ```text
-ESP32 GND  -> Tic GND
-ESP32 SDA  -> Tic SDA/AN
-ESP32 SCL  -> Tic SCL
+uritic/tic-t249/call/browser
 ```
 
-Domyślnie przykład używa:
+a runtime odpowiada na:
 
 ```text
-SDA = GPIO 21
-SCL = GPIO 22
-I²C address = 14
+uritic/tic-t249/response/browser
 ```
 
-Skonfiguruj Tic Control Center:
-
-```text
-Control mode: Serial / I²C / USB
-Device number: 14
-```
-
-W `esp32/include/secrets.h` wpisz Wi-Fi albo zostaw puste, wtedy firmware tworzy AP `uritic-esp32`.
-
-## Ważne bezpieczeństwo
+## Bezpieczeństwo
 
 - Komendy mutujące wymagają `context.approved: true`.
 - `dry_run: true` nigdy nie wysyła komend ruchu do silnika.
-- `steps` są traktowane jako mikro-kroki Tic, bo Tic operuje na pozycjach w mikro-krokach.
+- `steps` są mikro-krokami Tic.
 - Host USB używa `exec.Command` z listą argumentów, bez shella.
 - Nie ustawiaj prądu większego niż pozwala silnik i chłodzenie.

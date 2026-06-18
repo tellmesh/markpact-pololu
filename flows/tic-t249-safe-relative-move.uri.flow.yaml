@@ -1,6 +1,6 @@
 flow:
   id: tic-t249-safe-relative-move
-  description: One URI flow, multiple runtimes: ESP32 I2C, RPi3 USB, PC Windows USB, PC Linux USB.
+  description: One URI flow, multiple runtimes: ESP32 I2C, ESP32-P4 USB, RPi3 USB, PC Windows USB, PC Linux USB.
 
 defaults:
   approved: true

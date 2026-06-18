@@ -1,5 +1,5 @@
-# Example runtime resolver targets. The flow does not import this directly;
-# urisys/marksync can materialize platform-specific runtime files from it.
+# Runtime resolver targets. Flow nie importuje tego bezpośrednio;
+# urisys/marksync może z tego materializować profile dla platform.
 
 targets:
   tic-t249:
@@ -7,11 +7,23 @@ targets:
     axis: x
     logical_device: tic-t249
 
+mqtt:
+  base: uritic/tic-t249
+  browser_websocket: ws://rpi3.local:9001/mqtt
+  native_broker: tcp://rpi3.local:1883
+  call_topic: uritic/tic-t249/call/{request_id}
+  response_topic: uritic/tic-t249/response/{request_id}
+
 profiles:
-  esp32-i2c-http:
+  esp32-i2c-http-mqtt:
     authority: tic-t249
-    transport: http
-    endpoint: http://192.168.4.1:8791/uri/call
+    transports:
+      http:
+        endpoint: http://esp32-tic.local:8791/uri/call
+      mqtt:
+        broker: tcp://rpi3.local:1883
+        base: uritic/tic-t249
+    source: src/firmware/esp32-i2c-http-mqtt
     physical:
       controller: pololu-tic-t249
       interface: i2c
@@ -19,33 +31,65 @@ profiles:
       sda_gpio: 21
       scl_gpio: 22
 
-  rpi3-linux-usb-ticcmd:
+  esp32p4-usb-http-mqtt:
     authority: tic-t249
-    transport: http
-    endpoint: http://rpi3.local:8791/uri/call
-    binary: uritic-host-rpi3-armv7
+    transports:
+      http:
+        endpoint: http://esp32p4-tic.local:8791/uri/call
+      mqtt:
+        broker: tcp://rpi3.local:1883
+        base: uritic/tic-t249
+    source: src/firmware/esp32p4-usb-http-mqtt
+    physical:
+      controller: pololu-tic-t249
+      interface: usb-host-control-transfer
+      usb_note: product_id can be configured; default accepts any Pololu Tic vendor match.
+
+  rpi3-linux-usb-http-mqtt-ticcmd:
+    authority: tic-t249
+    transports:
+      http:
+        endpoint: http://rpi3.local:8791/uri/call
+      mqtt:
+        broker: tcp://127.0.0.1:1883
+        base: uritic/tic-t249
+    binary: dist/uritic-host-rpi3-armv7
+    source: src/host
+    web: src/web
     physical:
       controller: pololu-tic-t249
       interface: usb
       dependency: ticcmd
       serial_env: TIC_SERIAL
 
-  pc-linux-usb-ticcmd:
+  pc-linux-usb-http-mqtt-ticcmd:
     authority: tic-t249
-    transport: http
-    endpoint: http://127.0.0.1:8791/uri/call
-    binary: uritic-host-linux-amd64
+    transports:
+      http:
+        endpoint: http://127.0.0.1:8791/uri/call
+      mqtt:
+        broker: tcp://127.0.0.1:1883
+        base: uritic/tic-t249
+    binary: dist/uritic-host-linux-amd64
+    source: src/host
+    web: src/web
     physical:
       controller: pololu-tic-t249
       interface: usb
       dependency: ticcmd
       serial_env: TIC_SERIAL
 
-  pc-windows-usb-ticcmd:
+  pc-windows-usb-http-mqtt-ticcmd:
     authority: tic-t249
-    transport: http
-    endpoint: http://127.0.0.1:8791/uri/call
-    binary: uritic-host-windows-amd64.exe
+    transports:
+      http:
+        endpoint: http://127.0.0.1:8791/uri/call
+      mqtt:
+        broker: tcp://127.0.0.1:1883
+        base: uritic/tic-t249
+    binary: dist/uritic-host-windows-amd64.exe
+    source: src/host
+    web: src/web
     physical:
       controller: pololu-tic-t249
       interface: usb
