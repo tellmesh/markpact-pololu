@@ -54,9 +54,18 @@ Spec transportów: [`markpact-contracts/.../uri-transport-binding.stepper.yaml`]
 | Tabela | Źródło w tym repo | Loader |
 |--------|-------------------|--------|
 | **Routes** | `markpacts/pololu-tic-t249.stepper.markpact.md` | urisys manifest |
-| **Targets** | `profiles/urisys.runtime.*.yaml` | `URISYS_RESOLVER_CONFIG` |
+| **Targets** | `profiles/urisys.runtime.*.yaml` | `URISYS_RESOLVER_CONFIG` / `edge.config.yaml` |
 | **Policy** | Markpact `policy` + `runtime.device_profile` | `Runtime.call` |
 | **Transports** | binding spec + `adapter` w Markpact | `uri_control.transport` |
+
+Wybór profilu runtime bez zmiany authority URI:
+
+```yaml
+context:
+  runtime_profile: esp32-i2c-http-mqtt
+```
+
+Resolver `tic-t249.profiles` (w hybrid) + `runtime_profile` w `uricore/resolver.py`.
 
 `profiles/targets.yaml` opisuje **deployment** (profile sprzętowe, piny, Docker).  
 `profiles/urisys.runtime.*.yaml` to **resolver uricore** — generuj z targets:

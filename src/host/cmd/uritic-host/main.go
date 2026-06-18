@@ -24,9 +24,13 @@ import (
 )
 
 type CallRequest struct {
-	URI     string         `json:"uri"`
-	Payload map[string]any `json:"payload"`
-	Context map[string]any `json:"context"`
+	URI        string         `json:"uri"`
+	Payload    map[string]any `json:"payload"`
+	Context    map[string]any `json:"context"`
+	RequestID  string         `json:"request_id,omitempty"`
+	ReplyTo    string         `json:"reply_to,omitempty"`
+	TraceID    string         `json:"trace_id,omitempty"`
+	DeadlineMs int64          `json:"deadline_ms,omitempty"`
 }
 
 type ErrorObject struct {
@@ -213,6 +217,27 @@ func exampleMoveCall() map[string]any {
 	}
 }
 
+func normalizeCallRequest(req *CallRequest) {
+	if req.Payload == nil {
+		req.Payload = map[string]any{}
+	}
+	if req.Context == nil {
+		req.Context = map[string]any{}
+	}
+	if req.RequestID != "" && req.Context["request_id"] == nil {
+		req.Context["request_id"] = req.RequestID
+	}
+	if req.ReplyTo != "" && req.Context["reply_to"] == nil {
+		req.Context["reply_to"] = req.ReplyTo
+	}
+	if req.TraceID != "" && req.Context["trace_id"] == nil {
+		req.Context["trace_id"] = req.TraceID
+	}
+	if req.DeadlineMs > 0 && req.Context["deadline_ms"] == nil {
+		req.Context["deadline_ms"] = req.DeadlineMs
+	}
+}
+
 func (s *Server) handleCall(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodOptions {
 		w.WriteHeader(http.StatusNoContent)
@@ -231,6 +256,7 @@ func (s *Server) handleCall(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusBadRequest, errResp("bad_json", err.Error(), nil))
 		return
 	}
+	normalizeCallRequest(&req)
 	resp := s.Dispatch(r.Context(), req)
 	status := http.StatusOK
 	if !resp.OK && resp.Error != nil && resp.Error.Code == "bad_uri" {
@@ -258,7 +284,19 @@ func (s *Server) Dispatch(ctx context.Context, req CallRequest) CallResponse {
 	dryRun := boolFrom(req.Context, "dry_run") || strings.EqualFold(strFrom(req.Context, "environment"), "mock") || s.MockOnly
 	approved := boolFrom(req.Context, "approved")
 
-	trace := map[string]any{"device": p.Device, "axis": p.Axis, "kind": p.Kind, "action": p.Action, "dry_run": dryRun, "driver": "tic-t249", "runtime": "host-usb-ticcmd"}
+	trace := map[string]any{
+		"device": p.Device, "axis": p.Axis, "kind": p.Kind, "action": p.Action,
+		"dry_run": dryRun, "driver": "tic-t249", "runtime": "host-usb-ticcmd",
+	}
+	if v := strFrom(req.Context, "trace_id"); v != "" {
+		trace["trace_id"] = v
+	}
+	if v := strFrom(req.Context, "request_id"); v != "" {
+		trace["request_id"] = v
+	}
+	if v, ok := req.Context["deadline_ms"]; ok {
+		trace["deadline_ms"] = v
+	}
 
 	if p.Kind == "command" && !approved {
 		return CallResponse{OK: false, Operation: op, Error: &ErrorObject{Code: "approval_required", Message: "mutating stepper commands require context.approved=true"}, Trace: trace}

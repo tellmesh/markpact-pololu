@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import sys
 from pathlib import Path
 
@@ -21,11 +22,19 @@ PROFILE_MAP = {
         "file": "urisys.runtime.pc-only.yaml",
         "environment": "pc-linux",
         "authorities": {"tic-t249": "pc-linux-usb-http-mqtt-ticcmd"},
+        "transport": "http",
     },
     "esp32-i2c-http-mqtt": {
         "file": "urisys.runtime.esp32-only.yaml",
         "environment": "esp32",
         "authorities": {"tic-t249": "esp32-i2c-http-mqtt"},
+        "transport": "http",
+    },
+    "mqtt-pc": {
+        "file": "urisys.runtime.mqtt-pc.yaml",
+        "environment": "pc-linux-mqtt",
+        "authorities": {"tic-t249": "pc-linux-usb-http-mqtt-ticcmd"},
+        "transport": "mqtt",
     },
     "hybrid": {
         "file": "urisys.runtime.hybrid.yaml",
@@ -35,6 +44,8 @@ PROFILE_MAP = {
             "tic-t249-pc": "pc-linux-usb-http-mqtt-ticcmd",
             "tic-t249-esp32": "esp32-i2c-http-mqtt",
         },
+        "transport": "http",
+        "include_runtime_profiles": True,
     },
 }
 
@@ -46,13 +57,45 @@ def load_targets(path: Path) -> dict:
     return data
 
 
-def profile_transport(profile: dict, profile_name: str, prefer: str = "http") -> dict | None:
+def mqtt_meta(data: dict) -> dict:
+    block = data.get("mqtt") or {}
+    return dict(block) if isinstance(block, dict) else {}
+
+
+def profile_transport(
+    profile: dict,
+    profile_name: str,
+    *,
+    prefer: str,
+    mqtt: dict,
+) -> dict | None:
     transports = profile.get("transports") or {}
     if not isinstance(transports, dict):
         return None
-    block = transports.get(prefer)
+    platform = "esp32" if "esp32" in profile_name else "pc-linux"
+
+    if prefer == "mqtt":
+        block = transports.get("mqtt") if isinstance(transports.get("mqtt"), dict) else {}
+        broker = str(block.get("broker") or mqtt.get("native_broker") or "tcp://127.0.0.1:1883")
+        base = str(block.get("base") or mqtt.get("base") or "tellmesh/tic-t249")
+        endpoint = str(mqtt.get("call_topic") or f"{base}/call/{{request_id}}")
+        return {
+            "platform": platform,
+            "transport": "mqtt",
+            "endpoint": endpoint,
+            "adapter": "external",
+            "options": {
+                "broker": broker,
+                "response_topic": str(mqtt.get("response_topic") or f"{base}/response/{{request_id}}"),
+                "timeout_ms": 15000,
+            },
+        }
+
+    block = transports.get("http")
     if not isinstance(block, dict):
-        for value in transports.values():
+        for key, value in transports.items():
+            if key == "mqtt":
+                continue
             if isinstance(value, dict) and value.get("endpoint"):
                 block = value
                 break
@@ -61,32 +104,47 @@ def profile_transport(profile: dict, profile_name: str, prefer: str = "http") ->
     endpoint = str(block.get("endpoint") or "").strip()
     if not endpoint:
         return None
-    platform = "esp32" if "esp32" in profile_name else "pc-linux"
     return {
         "platform": platform,
-        "transport": prefer,
+        "transport": "http",
         "endpoint": endpoint,
         "adapter": "external",
         "options": {"timeout_ms": 15000 if platform == "esp32" else 10000},
     }
 
 
+def runtime_profiles(profiles: dict, mqtt: dict) -> dict:
+    out: dict = {}
+    for name, profile in profiles.items():
+        if not isinstance(profile, dict):
+            continue
+        mapped = profile_transport(profile, str(name), prefer="http", mqtt=mqtt)
+        if mapped:
+            out[str(name)] = mapped
+    return out
+
+
 def build_resolver(data: dict, spec: dict) -> dict:
     profiles = data.get("profiles") or {}
+    mqtt = mqtt_meta(data)
+    prefer = str(spec.get("transport") or "http")
     targets_out: dict = {}
+
     for authority, profile_name in spec["authorities"].items():
         profile = profiles.get(profile_name)
         if not isinstance(profile, dict):
             raise KeyError(f"profile {profile_name!r} missing in targets.yaml")
-        mapped = profile_transport(profile, profile_name)
+        mapped = profile_transport(profile, profile_name, prefer=prefer, mqtt=mqtt)
         if not mapped:
-            raise ValueError(f"no http endpoint for profile {profile_name!r}")
-        targets_out[authority] = mapped
+            raise ValueError(f"no {prefer} mapping for profile {profile_name!r}")
+        entry = copy.deepcopy(mapped)
+        if spec.get("include_runtime_profiles") and authority == "tic-t249":
+            nested = runtime_profiles(profiles, mqtt)
+            if nested:
+                entry["profiles"] = nested
+        targets_out[authority] = entry
 
-    runtime = data.get("runtime") or {}
-    if not isinstance(runtime, dict):
-        runtime = {}
-    safety = ((runtime.get("device_profile") or {}).get("safety") or {}).get("x") or {}
+    safety = {}
     return {
         "environment": spec["environment"],
         "targets": targets_out,
@@ -107,13 +165,15 @@ def build_resolver(data: dict, spec: dict) -> dict:
 
 
 def render_header(spec: dict) -> str:
+    transport = spec.get("transport") or "http"
     return (
         "# AUTO-GENERATED by scripts/generate-urisys-runtime.py — do not edit by hand.\n"
         "# Source: profiles/targets.yaml\n"
         f"# Profile map: {spec['authorities']}\n"
+        f"# Transport: {transport}\n"
         "# Regenerate: make resolver\n"
         "#\n"
-        "# MQTT on edge runtimes is native (uritic-host/firmware), not urisys mqtt-bridge.\n"
+        "# MQTT native delegation requires paho-mqtt in urisys/uricore (pip install uricore[mqtt]).\n"
         "\n"
     )
 

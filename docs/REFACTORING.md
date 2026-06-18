@@ -8,86 +8,79 @@ Jeden logiczny **UriRouter** (semantyka URI + policy + resolver), wiele adapter�
 
 ## Fazy
 
-### Faza 0 — Fundament (✅ zrobione)
+### Faza 0 — Fundament (✅)
+
+| Zadanie | Artefakt |
+|---------|----------|
+| Kontrakt Markpact external `runtime://resolver` | `markpacts/pololu-tic-t249.stepper.markpact.md` |
+| Resolver uricore (HTTP delegate) | `profiles/urisys.runtime.*.yaml` |
+| Hybrid flow PC + ESP32 | `tic-t249-hybrid-pc-esp32` |
+| machine-cycle → Pololu resolver | `markpact-contracts/.../urisys.runtime.machine-cycle-pololu.yaml` |
+| Docker registry labels | `docker-compose.yml` |
+| Dokumentacja UriRouter | `docs/URI-ROUTER.md` |
+
+### Faza 1 — Spójność schematów (✅)
+
+| Zadanie | Artefakt |
+|---------|----------|
+| targets → resolver generator | `scripts/generate-urisys-runtime.py` + `make resolver` |
+| `resolver_path` względem config | `urisys/managers/markpact_run.py` |
+| Bez fałszywego MQTT bridge w resolverze | generated HTTP-only dla urisys |
+| Payload schema stepper | `profiles/stepper.payload.schema.yaml` |
+| UriTransportBinding | `markpact-contracts/.../uri-transport-binding.stepper.yaml` |
+| CI drift + smoke | `.github/workflows/ci.yml`, `make ci` |
+
+### Faza 2 — Transporty (🔄 w toku)
 
 | Zadanie | Status | Artefakt |
 |---------|--------|----------|
-| Kontrakt Markpact external `runtime://resolver` | ✅ | `markpacts/pololu-tic-t249.stepper.markpact.md` |
-| Resolver uricore (HTTP delegate) | ✅ | `profiles/urisys.runtime.*.yaml` |
-| Hybrid flow PC + ESP32 | ✅ | `tic-t249-hybrid-pc-esp32` |
-| machine-cycle → Pololu resolver | ✅ | `markpact-contracts/.../urisys.runtime.machine-cycle-pololu.yaml` |
-| Docker registry labels | ✅ | `docker-compose.yml` `org.markpact.*` |
-| Dokumentacja UriRouter | ✅ | `docs/URI-ROUTER.md` |
+| MQTT canonical `tellmesh/…` | ✅ | `targets.yaml`, `uritic-host` dual-base |
+| Natywny MQTT w `uri_control.transport` | ✅ | `uricore` (broker + paho-mqtt) |
+| Resolver MQTT PC | ✅ | `urisys.runtime.mqtt-pc.yaml` (generated) |
+| `request_id` / `trace_id` / `deadline_ms` | ✅ | `uri_control/envelope.py`, `uritic-host` |
+| NATS / Zenoh / serial | 📋 | Faza 3+ |
 
-### Faza 1 — Spójność schematów (🔄 w toku)
+### Faza 3 — Router docelowy (🔄 częściowo)
 
-| Zadanie | Status | Akcja |
-|---------|--------|-------|
-| Jeden source of truth targets → resolver | 🔄 | `scripts/generate-urisys-runtime.py` + `make resolver` |
-| `resolver_path` względem pliku config | 🔄 | patch `urisys/managers/markpact_run.py` |
-| Usunąć fałszywy MQTT bridge w hybrid resolver | 🔄 | tylko `transport: http` w urisys; MQTT natywny na edge |
-| Payload schema `stepper.move_*` | 🔄 | `profiles/stepper.payload.schema.yaml` |
-| Dokument UriTransportBinding | 🔄 | `markpact-contracts/.../uri-transport-binding.stepper.yaml` |
+| Zadanie | Status | Artefakt |
+|---------|--------|----------|
+| `targets.profiles` + `context.runtime_profile` | ✅ | `uricore/resolver.py`, hybrid resolver |
+| Centralna `policy.operations` | 📋 | nadal w handlerach + device_profile |
+| `urirouter-embedded` / `uri_routes.h` | 📋 | marksync |
+| Cloud registry + audit | 📋 | urisys-node |
 
-### Faza 2 — Transporty (📋 plan)
-
-| Zadanie | Priorytet | Uwagi |
-|---------|-----------|-------|
-| MQTT canonical `tellmesh/{target}/…` | P1 | default; legacy `uritic/…` w edge |
-| Natywny MQTT w `uri_control.transport` | P1 | dziś tylko HTTP bridge w urisys |
-| `request_id` / `reply_to` w HTTP kopercie | P2 | jak w uritic-host MQTT |
-| `trace_id`, `deadline_ms` | P2 | propagacja w context |
-| NATS request/reply adapter | P3 | cloud ↔ edge |
-| Zenoh query adapter | P3 | robotics / constrained |
-| serial/USB framed RPC | P3 | MCU bez IP |
-
-### Faza 3 — Router docelowy (📋 plan)
+### Faza 4 — Kontrakty cross-pack (📋)
 
 | Zadanie | Opis |
 |---------|------|
-| `targets.<id>.profiles.<name>` | wybór profilu przez `context.runtime_profile` |
-| Centralna tabela `policy.operations` | max_steps, max_speed poza handlerami |
-| `urirouter-embedded` | marksync → `uri_routes.h` na ESP32 |
-| Cloud registry + audit | poza tym repo; urisys-node + marksync |
+| Payload `direction` vs `accel_sps2` | schema gotowa; normalizacja w handlerach — TODO |
+| machine-cycle bez zmian flow | resolver `machine-cycle-pololu` ✅ |
+| CI docker-smoke z hardware | opcjonalny job z USB — TODO |
 
-### Faza 4 — Kontrakty cross-pack (📋 plan)
-
-| Zadanie | Opis |
-|---------|------|
-| Ujednolicić `stepper.move_relative` payload | `direction` vs `accel_sps2` — schema wspólna |
-| `machine-cycle-process` bez zmian flow | tylko resolver + payload alias |
-| CI: `urisys markpact test` + docker-smoke | pipeline w GitHub Actions |
-
-## Zasady refaktoryzacji
-
-1. **Nie łamać wire ABI** — `POST /uri/call` bez zmian; nowe pola opcjonalne.
-2. **Legacy MQTT** — subskrypcja `uritic/tic-t249` do wycofania w 0.4.0; canonical `tellmesh/tic-t249`.
-3. **Dwa pliki profiles** — `targets.yaml` (ops) vs `urisys.runtime.*.yaml` (urisys); generator łączy.
-4. **Markpact na MCU** — tylko generated tables, nie pełny parser Markdown.
-
-## Komendy wdrożeniowe
+## Komendy
 
 ```bash
-# Regeneruj resolvery z targets.yaml
-make resolver
+make resolver          # generuj urisys.runtime.*.yaml
+make resolver-check    # CI drift guard
+make ci                # pełny lokalny CI
 
-# Walidacja kontraktu
 export TELLMESH_ROOT=~/github/tellmesh
-cd ~/github/tellmesh/urisys && source .venv/bin/activate
-urisys markpact validate markpacts/pololu-tic-t249.stepper.markpact.md
-urisys markpact test markpacts/pololu-tic-t249.stepper.markpact.md
-
-# Flow z resolverem (ścieżka względem profiles/edge.config.yaml)
-cd ~/github/tellmesh/markpact-pololu
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
+
+# MQTT delegate (wymaga działającego brokera + uritic-host)
+export URISYS_RESOLVER_CONFIG=$PWD/profiles/urisys.runtime.mqtt-pc.yaml
+urisys markpact run markpacts/pololu-tic-t249.stepper.markpact.md#tic-t249-smoke \
+  --config profiles/edge.config.yaml --approve --dry-run --force
+
+# runtime_profile overlay (bez zmiany authority URI)
+# context: { "runtime_profile": "esp32-i2c-http-mqtt", ... }
 ```
 
-## Metryki „gotowości”
+## Metryki
 
-| Metryka | Teraz | Cel Faza 2 |
-|---------|-------|------------|
-| Formatów resolvera | 2 | 1 (+ generator) |
-| Transportów w urisys delegate | http, mqtt-bridge | + mqtt-native |
-| Topic MQTT | dual (legacy+canonical) | canonical only |
-| Payload schema stepper | ad hoc | 1 YAML schema |
-| Dokument binding | draft | tellmesh.io/v1 |
+| Metryka | Stan |
+|---------|------|
+| Formatów resolvera | 1 źródło (`targets.yaml`) + generator |
+| Transportów urisys | http, mqtt-native, mqtt-bridge |
+| Topic MQTT | canonical + legacy |
+| CI | GitHub Actions + `make ci` |
