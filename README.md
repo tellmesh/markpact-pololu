@@ -212,3 +212,20 @@ Przykłady w `markpact-contracts/packs/examples/`: `uri-transport-binding.steppe
 - `steps` są mikro-krokami Tic.
 - Host USB używa `exec.Command` z listą argumentów, bez shella.
 - Nie ustawiaj prądu większego niż pozwala silnik i chłodzenie.
+
+## Ekosystem TellMesh
+
+Orchestrator: **[urisys](https://github.com/tellmesh/urisys)** · Mapa: **[MESH.md](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md)** · Model: **[ECOSYSTEM.md](https://github.com/tellmesh/urisys/blob/main/../docs/ECOSYSTEM.md)**
+
+| Pole | Wartość |
+|------|---------|
+| **Warstwa** | Device reference (Pololu Tic T249) |
+| **Scheme** | `stepper://` |
+| **Orchestrator** | [urisys](https://github.com/tellmesh/urisys) |
+| **Router** | [urirouter](https://github.com/tellmesh/urirouter) + `profiles/urisys.runtime.*.yaml` |
+| **Runtime** | `uritic-host` (Go), ESP32 firmware |
+
+Runtime edge: **`uri_control.edge`** w pakiecie **`uricore`** (legacy `urisysedge` usunięty 2026-06).
+Router intencji: **`urirouter`** (`uri_router`) — resolve + HTTP/MQTT delegate.
+
+<!-- end-ecosystem -->
