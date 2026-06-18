@@ -176,6 +176,29 @@ a runtime odpowiada na:
 uritic/tic-t249/response/browser
 ```
 
+## Orchestracja urisys (PC + ESP32)
+
+Resolvery zgodne z `uricore` (nie mylić z `profiles/targets.yaml`, który opisuje deployment):
+
+```text
+profiles/urisys.runtime.hybrid.yaml      # PC + ESP32 w jednym flow
+profiles/urisys.runtime.pc-only.yaml
+profiles/urisys.runtime.esp32-only.yaml
+```
+
+```bash
+export TELLMESH_ROOT=~/github/tellmesh
+export URISYS_RESOLVER_CONFIG=$PWD/profiles/urisys.runtime.hybrid.yaml
+
+./scripts/run-urisys-flow.sh tic-t249-safe-relative-move
+./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
+```
+
+Przykłady resolverów w `markpact-contracts/packs/examples/`:
+
+- `urisys.runtime.pololu-hybrid.yaml`
+- `urisys.runtime.machine-cycle-pololu.yaml` — `machine-cycle-process` → uritic-host
+
 ## Bezpieczeństwo
 
 - Komendy mutujące wymagają `context.approved: true`.

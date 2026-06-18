@@ -1,0 +1,16 @@
+# urisys resolver — tylko PC (Docker lub natywny uritic-host)
+
+environment: pc-linux
+
+targets:
+  tic-t249:
+    platform: pc-linux
+    transport: http
+    endpoint: http://127.0.0.1:8791/uri/call
+    adapter: external
+    options:
+      timeout_ms: 10000
+
+runtime:
+  default_environment: mock
+  dry_run: true

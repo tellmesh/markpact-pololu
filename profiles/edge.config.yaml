@@ -1,0 +1,8 @@
+# Konfiguracja urisys CLI — domyślne flagi flow.
+# Resolver ustaw przez env (ścieżka absolutna):
+#   export URISYS_RESOLVER_CONFIG=/home/tom/github/tellmesh/markpact-pololu/profiles/urisys.runtime.hybrid.yaml
+
+defaults:
+  approved: true
+  dry_run: true
+  environment: mock

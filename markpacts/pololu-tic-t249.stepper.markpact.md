@@ -124,6 +124,7 @@ flow:
   ids:
     - tic-t249-smoke
     - tic-t249-safe-relative-move
+    - tic-t249-hybrid-pc-esp32
 uses:
   - uristepper
 adapter:
@@ -184,6 +185,51 @@ do:
     uri: stepper://tic-t249/axis/x/command/stop
     payload: {}
     after: after
+```
+
+```yaml markpact:flow id=tic-t249-hybrid-pc-esp32
+flow:
+  id: tic-t249-hybrid-pc-esp32
+  description: >
+    Hybrid lab flow — status on PC and ESP32, move on PC authority.
+    Requires profiles/urisys.runtime.hybrid.yaml (URISYS_RESOLVER_CONFIG).
+defaults:
+  approved: true
+  dry_run: true
+  environment: mock
+do:
+  - id: pc_before
+    uri: stepper://tic-t249-pc/axis/x/query/status
+
+  - id: esp32_before
+    uri: stepper://tic-t249-esp32/axis/x/query/status
+    after: pc_before
+
+  - id: enable_pc
+    uri: stepper://tic-t249-pc/axis/x/command/enable
+    payload: {}
+    after: esp32_before
+
+  - id: move_pc
+    uri: stepper://tic-t249-pc/axis/x/command/move-relative
+    payload:
+      steps: 100
+      speed_sps: 200
+      accel_sps2: 100
+    after: enable_pc
+
+  - id: pc_after
+    uri: stepper://tic-t249-pc/axis/x/query/status
+    after: move_pc
+
+  - id: esp32_after
+    uri: stepper://tic-t249-esp32/axis/x/query/status
+    after: pc_after
+
+  - id: stop_pc
+    uri: stepper://tic-t249-pc/axis/x/command/stop
+    payload: {}
+    after: esp32_after
 ```
 
 ```yaml markpact:tests

@@ -1,0 +1,16 @@
+# urisys resolver — tylko ESP32 (HTTP)
+
+environment: esp32
+
+targets:
+  tic-t249:
+    platform: esp32
+    transport: http
+    endpoint: http://esp32-tic.local:8791/uri/call
+    adapter: external
+    options:
+      timeout_ms: 15000
+
+runtime:
+  default_environment: mock
+  dry_run: true
