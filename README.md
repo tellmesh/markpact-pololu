@@ -176,6 +176,35 @@ a runtime odpowiada na:
 uritic/tic-t249/response/browser
 ```
 
+## Orchestracja urisys (PC + ESP32)
+
+Dokumentacja: [`docs/URI-ROUTER.md`](docs/URI-ROUTER.md) · plan: [`docs/REFACTORING.md`](docs/REFACTORING.md) · mesh: [`urisys/docs/MESH.md`](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md).
+
+```bash
+make resolver   # profiles/targets.yaml → profiles/urisys.runtime.*.yaml
+```
+
+Resolvery ładowane przez [`urirouter`](https://github.com/tellmesh/urirouter) (`uri_router`), orchestracja przez [`urisys`](https://github.com/tellmesh/urisys):
+
+```text
+profiles/urisys.runtime.hybrid.yaml
+profiles/urisys.runtime.pc-only.yaml
+profiles/urisys.runtime.esp32-only.yaml
+profiles/edge.config.yaml          # resolver_path względem profiles/
+```
+
+```bash
+export TELLMESH_ROOT=~/github/tellmesh
+pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
+./scripts/run-urisys-flow.sh tic-t249-safe-relative-move
+./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
+make integration-test
+```
+
+MQTT canonical: `tellmesh/tic-t249` (legacy `uritic/tic-t249` nadal obsługiwany przez `uritic-host`).
+
+Przykłady w `markpact-contracts/packs/examples/`: `uri-transport-binding.stepper.yaml`, `urisys.runtime.pololu-hybrid.yaml`.
+
 ## Bezpieczeństwo
 
 - Komendy mutujące wymagają `context.approved: true`.

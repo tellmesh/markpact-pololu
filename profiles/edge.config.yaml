@@ -1,0 +1,7 @@
+# Konfiguracja urisys CLI — resolver względem tego pliku (profiles/).
+resolver_path: urisys.runtime.hybrid.yaml
+
+defaults:
+  approved: true
+  dry_run: true
+  environment: mock

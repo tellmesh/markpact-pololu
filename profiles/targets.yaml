@@ -8,11 +8,13 @@ targets:
     logical_device: tic-t249
 
 mqtt:
-  base: uritic/tic-t249
+  base: tellmesh/tic-t249
+  legacy_base: uritic/tic-t249
   browser_websocket: ws://rpi3.local:9001/mqtt
   native_broker: tcp://rpi3.local:1883
-  call_topic: uritic/tic-t249/call/{request_id}
-  response_topic: uritic/tic-t249/response/{request_id}
+  call_topic: tellmesh/tic-t249/call/{request_id}
+  response_topic: tellmesh/tic-t249/response/{request_id}
+  request_topic: tellmesh/tic-t249/request
 
 profiles:
   esp32-i2c-http-mqtt:
@@ -22,7 +24,8 @@ profiles:
         endpoint: http://esp32-tic.local:8791/uri/call
       mqtt:
         broker: tcp://rpi3.local:1883
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     source: src/firmware/esp32-i2c-http-mqtt
     physical:
       controller: pololu-tic-t249
@@ -38,7 +41,8 @@ profiles:
         endpoint: http://esp32p4-tic.local:8791/uri/call
       mqtt:
         broker: tcp://rpi3.local:1883
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     source: src/firmware/esp32p4-usb-http-mqtt
     physical:
       controller: pololu-tic-t249
@@ -52,7 +56,8 @@ profiles:
         endpoint: http://rpi3.local:8791/uri/call
       mqtt:
         broker: tcp://127.0.0.1:1883
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     binary: dist/uritic-host-rpi3-armv7
     source: src/host
     web: src/web
@@ -69,7 +74,8 @@ profiles:
         endpoint: http://127.0.0.1:8791/uri/call
       mqtt:
         broker: tcp://127.0.0.1:1883
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     binary: dist/uritic-host-linux-amd64
     source: src/host
     web: src/web
@@ -86,7 +92,8 @@ profiles:
         endpoint: http://127.0.0.1:8791/uri/call
       mqtt:
         broker: tcp://127.0.0.1:1883
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     binary: dist/uritic-host-windows-amd64.exe
     source: src/host
     web: src/web
@@ -110,7 +117,8 @@ profiles:
       mqtt:
         broker: tcp://127.0.0.1:1883
         websocket: ws://127.0.0.1:9001/mqtt
-        base: uritic/tic-t249
+        base: tellmesh/tic-t249
+        legacy_base: uritic/tic-t249
     docker:
       compose: docker-compose.yml
       image: markpact/uritic-pc:0.1.0

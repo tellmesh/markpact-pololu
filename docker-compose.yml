@@ -6,8 +6,10 @@ x-uri-contract: &uri_contract
   org.markpact.uri.scheme: stepper
   org.markpact.uri.http.call: POST /uri/call
   org.markpact.uri.http.routes: GET /uri/routes
-  org.markpact.uri.mqtt.call: uritic/tic-t249/call/{request_id}
-  org.markpact.uri.mqtt.response: uritic/tic-t249/response/{request_id}
+  org.markpact.uri.mqtt.call: tellmesh/tic-t249/call/{request_id}
+  org.markpact.uri.mqtt.response: tellmesh/tic-t249/response/{request_id}
+  org.markpact.uri.mqtt.request: tellmesh/tic-t249/request
+  org.markpact.uri.mqtt.legacy_base: uritic/tic-t249
   org.markpact.uri.example: >-
     {"uri":"stepper://tic-t249/axis/x/command/move-relative","payload":{"steps":100,"speed_sps":200},"context":{"approved":true,"dry_run":true,"environment":"mock"}}
 
@@ -33,7 +35,8 @@ services:
       URITIC_RUNTIME_PROFILE: docker-pc-usb-ticcmd
       URITIC_IMAGE: markpact/uritic-pc:${URITIC_IMAGE_TAG:-0.1.0}
       URITIC_MQTT_BROKER: tcp://mqtt:1883
-      URITIC_MQTT_BASE: ${URITIC_MQTT_BASE:-uritic/tic-t249}
+      URITIC_MQTT_BASE: ${URITIC_MQTT_BASE:-tellmesh/tic-t249}
+      URITIC_MQTT_LEGACY_BASE: ${URITIC_MQTT_LEGACY_BASE:-uritic/tic-t249}
       URITIC_MQTT_CLIENT_ID: ${URITIC_MQTT_CLIENT_ID:-uritic-docker-pc}
       URITIC_WEB_DIR: /app/web
     # Native Linux Docker Engine USB mapping for Pololu Tic devices.
