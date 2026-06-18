@@ -1,0 +1,111 @@
+name: uritic-t249-docker-pc
+
+x-uri-contract: &uri_contract
+  org.markpact.pack.id: pololu-tic-t249-stepper
+  org.markpact.runtime.profile: docker-pc-usb-ticcmd
+  org.markpact.uri.scheme: stepper
+  org.markpact.uri.http.call: POST /uri/call
+  org.markpact.uri.http.routes: GET /uri/routes
+  org.markpact.uri.mqtt.call: uritic/tic-t249/call/{request_id}
+  org.markpact.uri.mqtt.response: uritic/tic-t249/response/{request_id}
+  org.markpact.uri.example: >-
+    {"uri":"stepper://tic-t249/axis/x/command/move-relative","payload":{"steps":100,"speed_sps":200},"context":{"approved":true,"dry_run":true,"environment":"mock"}}
+
+services:
+  uritic-pc:
+    build:
+      context: .
+      dockerfile: docker/pc/Dockerfile
+      args:
+        # Linux PC/x86 build. For Raspberry Pi Docker, use the RPi Pololu archive.
+        POLOLU_TIC_URL: ${POLOLU_TIC_URL:-https://www.pololu.com/file/0J1348/pololu-tic-1.8.1-linux-x86.tar.xz}
+    image: markpact/uritic-pc:${URITIC_IMAGE_TAG:-0.1.0}
+    container_name: uritic-pc
+    restart: unless-stopped
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    ports:
+      - "${URITIC_HTTP_PORT:-8791}:8791"
+    environment:
+      TICCMD: /usr/local/bin/ticcmd
+      TIC_SERIAL: ${TIC_SERIAL:-}
+      URITIC_RUNTIME_PROFILE: docker-pc-usb-ticcmd
+      URITIC_IMAGE: markpact/uritic-pc:${URITIC_IMAGE_TAG:-0.1.0}
+      URITIC_MQTT_BROKER: tcp://mqtt:1883
+      URITIC_MQTT_BASE: ${URITIC_MQTT_BASE:-uritic/tic-t249}
+      URITIC_MQTT_CLIENT_ID: ${URITIC_MQTT_CLIENT_ID:-uritic-docker-pc}
+      URITIC_WEB_DIR: /app/web
+    # Native Linux Docker Engine USB mapping for Pololu Tic devices.
+    # Pololu Linux troubleshooting docs identify vendor id 1ffb; USB bus device nodes use char major 189.
+    devices:
+      - "${URITIC_USB_DEV:-/dev/bus/usb}:/dev/bus/usb"
+    device_cgroup_rules:
+      - 'c 189:* rmw'
+    volumes:
+      - ./markpacts:/app/markpacts:ro
+      - ./flows:/app/flows:ro
+      - ./profiles:/app/profiles:ro
+    labels: *uri_contract
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8791/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - uritic
+
+  web:
+    image: nginx:1.27-alpine
+    container_name: uritic-web
+    restart: unless-stopped
+    depends_on:
+      uritic-pc:
+        condition: service_healthy
+    ports:
+      - "${URITIC_WEB_PORT:-8080}:80"
+    volumes:
+      - ./src/web:/usr/share/nginx/html:ro
+      - ./docker/web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    labels:
+      <<: *uri_contract
+      org.markpact.service.role: http-website
+      org.markpact.website.url: http://localhost:${URITIC_WEB_PORT:-8080}/
+      org.markpact.website.same_origin_uri_call: http://localhost:${URITIC_WEB_PORT:-8080}/uri/call
+      org.markpact.website.mqtt_ws: ws://localhost:${URITIC_MQTT_WS_PORT:-9001}/mqtt
+    networks:
+      - uritic
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: uritic-mqtt
+    restart: unless-stopped
+    ports:
+      - "${URITIC_MQTT_PORT:-1883}:1883"
+      - "${URITIC_MQTT_WS_PORT:-9001}:9001"
+    volumes:
+      - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    labels:
+      <<: *uri_contract
+      org.markpact.service.role: mqtt-broker
+      org.markpact.mqtt.tcp: mqtt://localhost:${URITIC_MQTT_PORT:-1883}
+      org.markpact.mqtt.websocket: ws://localhost:${URITIC_MQTT_WS_PORT:-9001}/mqtt
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h 127.0.0.1 -p 1883 -t '$$SYS/broker/version' -C 1 -W 3 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - uritic
+
+networks:
+  uritic:
+    name: uritic-t249
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:

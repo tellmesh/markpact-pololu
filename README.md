@@ -6,7 +6,7 @@ Kod źródłowy jest w `src/`:
 
 ```text
 src/
-├── host/                                  # Go host bridge: RPi3/Linux/Windows, USB przez ticcmd
+├── host/                                  # Go host bridge: Docker/RPi3/Linux/Windows, USB przez ticcmd
 ├── web/                                   # statyczny panel HTML/JS
 └── firmware/
     ├── esp32-i2c-http-mqtt/               # ESP32: HTTP/MQTT -> I²C -> Tic T249
@@ -29,6 +29,7 @@ Ten sam envelope działa przez HTTP i MQTT:
 - **ESP32-P4**: firmware ESP-IDF, HTTP `/uri/call`, MQTT/TCP, sterowanie Tic T249 przez natywny USB Host.
 - **RPi3**: binarka Go `uritic-host-rpi3-armv7` lub `arm64`, HTTP/MQTT, USB przez `ticcmd`.
 - **PC Linux**: binarka Go Linux amd64, HTTP/MQTT, USB przez `ticcmd`.
+- **Docker PC**: `docker-compose.yml`: `uritic-pc` + `web` + `mqtt`, USB przez `/dev/bus/usb` + `ticcmd`.
 - **PC Windows**: binarka Go Windows amd64, HTTP/MQTT, USB przez `ticcmd.exe`.
 - **Web UI**: `src/web`, bez backendu JS; wysyła bezpośrednio `fetch()` albo MQTT over WebSocket.
 
@@ -49,6 +50,35 @@ stepper://{device}/axis/{axis}/command/home
 stepper://{device}/axis/{axis}/command/move-relative
 stepper://{device}/axis/{axis}/command/move-absolute
 ```
+
+
+## Docker PC runtime: website + HTTP URI + MQTT WS + USB Tic
+
+```bash
+cp .env.example .env
+./scripts/docker-up.sh
+```
+
+Po starcie:
+
+```text
+Website:      http://127.0.0.1:8080/
+HTTP URI:     http://127.0.0.1:8791/uri/call
+Routes:       http://127.0.0.1:8791/uri/routes
+Contract:     http://127.0.0.1:8791/.well-known/markpact
+MQTT TCP:     mqtt://127.0.0.1:1883
+MQTT WS:      ws://127.0.0.1:9001/mqtt
+```
+
+Smoke testy:
+
+```bash
+./scripts/docker-smoke-http.sh
+./scripts/docker-smoke-mqtt.sh
+./scripts/docker-tic-list.sh
+```
+
+Compose dokumentuje kontrakt URI przez `x-uri-contract` oraz labelki `org.markpact.*`. Dockerfile też ma labelki `org.markpact.uri.*`, więc obraz sam niesie informację, jakie URI obsługuje. Szczegóły: `docs/docker-pc-usb-runtime.md`.
 
 ## Budowanie hosta RPi3/Linux/Windows
 

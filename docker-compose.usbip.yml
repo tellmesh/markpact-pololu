@@ -1,0 +1,21 @@
+# Optional Docker Desktop USB/IP helper template.
+# Use only when direct /dev/bus/usb mapping is unavailable.
+# See docs/docker-pc-usb-runtime.md before enabling.
+services:
+  usbip-keeper:
+    image: alpine:3.20
+    container_name: uritic-usbip-keeper
+    privileged: true
+    pid: host
+    profiles: ["usbip"]
+    entrypoint: ["/bin/sh", "-lc"]
+    command: |
+      set -e
+      apk add --no-cache usbutils usbip util-linux || true
+      echo "USB/IP helper placeholder. Attach Tic on the Docker Desktop VM manually:"
+      echo "  nsenter -t 1 -m -- usbip list -r host.docker.internal"
+      echo "  nsenter -t 1 -m -- usbip attach -r host.docker.internal -d ${USBIP_BUSID:-<busid>}"
+      echo "Keep this container running while using USB/IP."
+      sleep infinity
+    networks:
+      - uritic

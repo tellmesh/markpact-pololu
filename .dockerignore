@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+node_modules
+.DS_Store
+*.zip
+
+# Generated host/firmware binaries are not needed for Docker image build.
+dist/*
+!dist/FIRMWARE_NOT_BUILT_IN_SANDBOX.txt
+
+# Keep source, Markpact, flows, profiles and Docker configs.

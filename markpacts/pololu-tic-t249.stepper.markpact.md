@@ -7,6 +7,7 @@ Runtime może być różny:
 - ESP32: HTTP/MQTT -> firmware -> I²C -> Tic T249.
 - ESP32-P4: HTTP/MQTT -> firmware ESP-IDF -> native USB Host -> Tic T249.
 - RPi3/Linux/Windows: HTTP/MQTT -> `uritic-host` -> `ticcmd` -> USB -> Tic T249.
+- Docker PC: website + MQTT WebSocket + HTTP URI bridge -> `ticcmd` -> USB -> Tic T249.
 - Web UI: statyczny HTML/JS -> HTTP lub MQTT over WebSocket.
 
 ```yaml markpact:pack
@@ -14,7 +15,7 @@ apiVersion: urisys.io/v1
 kind: UriPack
 metadata:
   id: pololu-tic-t249-stepper
-  version: 0.2.0
+  version: 0.3.0
   language: external
 
 description: Platform-independent URI contract for Pololu Tic T249 stepper control.
@@ -95,6 +96,7 @@ runtime:
     - rpi3-linux-usb-http-mqtt-ticcmd
     - pc-linux-usb-http-mqtt-ticcmd
     - pc-windows-usb-http-mqtt-ticcmd
+    - docker-pc-usb-http-mqtt-ws-ticcmd
   transports:
     - http
     - mqtt
@@ -128,6 +130,10 @@ adapter:
   call: POST /uri/call
   mqtt_call_topic: uritic/tic-t249/call/{request_id}
   mqtt_response_topic: uritic/tic-t249/response/{request_id}
+  docker_compose: docker-compose.yml
+  website: http://localhost:8080/
+  routes: GET /uri/routes
+  contract: GET /.well-known/markpact
   events: GET /events
 ```
 
@@ -242,7 +248,15 @@ Accepted by:
     ESP32-P4 HTTP/MQTT firmware   -> USB Host control transfers -> Tic T249
     RPi3 Go host bridge           -> ticcmd -> USB -> Tic T249
     Linux/Windows Go host bridge  -> ticcmd -> USB -> Tic T249
+    Docker PC runtime             -> website + MQTT WS + HTTP bridge -> ticcmd -> USB -> Tic T249
     Web UI                        -> HTTP or MQTT-over-WebSocket -> runtime target
+
+Docker Compose documents the URI surface with labels under `org.markpact.*` and mounts this Markpact under `/app/markpacts`. The running container also exposes:
+
+    GET  /uri/routes
+    GET  /uri/examples
+    GET  /.well-known/markpact
+    POST /uri/call
 
 `steps` are Tic microsteps. The resolver decides where `stepper://tic-t249` is located.
 ```

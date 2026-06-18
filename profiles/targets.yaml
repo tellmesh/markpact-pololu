@@ -95,3 +95,40 @@ profiles:
       interface: usb
       dependency: ticcmd.exe
       serial_env: TIC_SERIAL
+
+  docker-pc-usb-http-mqtt-ws-ticcmd:
+    authority: tic-t249
+    role: containerized_pc_runtime
+    transports:
+      http:
+        endpoint: http://127.0.0.1:8791/uri/call
+        routes: http://127.0.0.1:8791/uri/routes
+        contract: http://127.0.0.1:8791/.well-known/markpact
+      website:
+        endpoint: http://127.0.0.1:8080/
+        same_origin_call: http://127.0.0.1:8080/uri/call
+      mqtt:
+        broker: tcp://127.0.0.1:1883
+        websocket: ws://127.0.0.1:9001/mqtt
+        base: uritic/tic-t249
+    docker:
+      compose: docker-compose.yml
+      image: markpact/uritic-pc:0.1.0
+      dockerfile: docker/pc/Dockerfile
+      services:
+        - uritic-pc
+        - web
+        - mqtt
+      usb:
+        native_linux_device: /dev/bus/usb
+        cgroup_rule: 'c 189:* rmw'
+        vendor_id: 1ffb
+    source:
+      host: src/host
+      web: src/web
+      markpact: markpacts/pololu-tic-t249.stepper.markpact.md
+    physical:
+      controller: pololu-tic-t249
+      interface: usb
+      dependency: ticcmd
+      serial_env: TIC_SERIAL

@@ -10,12 +10,14 @@
   <main>
     <header>
       <h1>UriTic T249 Stepper Panel</h1>
-      <p>Jedna koperta URI, różne runtime: ESP32 I²C, ESP32-P4 USB, RPi3 USB, PC Linux/Windows USB.</p>
+      <p>Jedna koperta URI, różne runtime: Docker PC USB, ESP32 I²C, ESP32-P4 USB, RPi3 USB, PC Linux/Windows USB.</p>
     </header>
 
     <section class="card grid2">
       <label>Target HTTP
         <select id="httpPreset">
+          <option value="http://127.0.0.1:8080/uri/call">Docker PC website proxy: http://127.0.0.1:8080</option>
+          <option value="http://127.0.0.1:8791/uri/call">Docker PC host bridge: http://127.0.0.1:8791</option>
           <option value="http://192.168.4.1:8791/uri/call">ESP32 AP / I²C: http://192.168.4.1:8791</option>
           <option value="http://esp32-tic.local:8791/uri/call">ESP32 mDNS / I²C: http://esp32-tic.local:8791</option>
           <option value="http://esp32p4-tic.local:8791/uri/call">ESP32-P4 / USB: http://esp32p4-tic.local:8791</option>
@@ -24,7 +26,7 @@
         </select>
       </label>
       <label>HTTP endpoint
-        <input id="httpEndpoint" value="http://192.168.4.1:8791/uri/call" />
+        <input id="httpEndpoint" value="http://127.0.0.1:8080/uri/call" />
       </label>
     </section>
 

@@ -91,3 +91,34 @@ To wariant najbliższy RPi3, bo fizycznie steruje Tic T249 przez USB, ale używa
 ## Browser note
 
 Browser nie otwiera surowego MQTT/TCP. MQTT z HTML/JS wymaga listenera WebSocket w brokerze, np. Mosquitto `listener 9001` + `protocol websockets`.
+
+## Docker PC profile
+
+Docker PC adds a complete local infrastructure around the same web panel:
+
+```text
+web     -> nginx static website on http://127.0.0.1:8080/
+uritic  -> HTTP URI bridge on http://127.0.0.1:8791/uri/call
+mqtt    -> MQTT/TCP :1883 + MQTT WebSocket :9001
+usb     -> /dev/bus/usb mounted into uritic-pc for ticcmd
+```
+
+Run:
+
+```bash
+cp .env.example .env
+./scripts/docker-up.sh
+```
+
+The website can call either:
+
+```text
+http://127.0.0.1:8080/uri/call  # same-origin nginx proxy
+http://127.0.0.1:8791/uri/call  # direct backend
+```
+
+or MQTT over WebSocket:
+
+```text
+ws://127.0.0.1:9001/mqtt
+```

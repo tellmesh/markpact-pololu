@@ -75,9 +75,13 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "service": "uritic-host", "driver": "pololu-tic-t249", "transport": "usb-ticcmd", "mqtt_enabled": *mqttBroker != ""})
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "service": "uritic-host", "driver": "pololu-tic-t249", "transport": "usb-ticcmd", "mqtt_enabled": *mqttBroker != "", "uri_endpoint": "/uri/call", "routes_endpoint": "/uri/routes"})
 	})
 	mux.HandleFunc("/uri/call", s.handleCall)
+	mux.HandleFunc("/uri/routes", handleRoutes)
+	mux.HandleFunc("/uri/examples", handleExamples)
+	mux.HandleFunc("/uri/contract", handleContract)
+	mux.HandleFunc("/.well-known/markpact", handleContract)
 	if *webDir != "" {
 		if info, err := os.Stat(*webDir); err == nil && info.IsDir() {
 			mux.Handle("/", http.FileServer(http.Dir(*webDir)))
@@ -96,6 +100,115 @@ func main() {
 
 	log.Printf("uritic-host listening on %s, ticcmd=%q, serial=%q, mock=%v", *listen, *ticcmd, *serial, *mock)
 	log.Fatal(http.ListenAndServe(*listen, corsMiddleware(mux)))
+}
+
+func handleRoutes(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodOptions {
+		writeOptions(w)
+		return
+	}
+	if r.Method != http.MethodGet {
+		writeJSON(w, http.StatusMethodNotAllowed, errResp("method_not_allowed", "GET required", nil))
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":              true,
+		"scheme":          "stepper",
+		"pack":            "pololu-tic-t249-stepper",
+		"runtime_profile": getenvDefault("URITIC_RUNTIME_PROFILE", "docker-pc-usb-ticcmd"),
+		"http":            map[string]any{"call": "POST /uri/call", "routes": "GET /uri/routes", "contract": "GET /.well-known/markpact"},
+		"mqtt": map[string]any{
+			"broker":          getenvDefault("URITIC_MQTT_BROKER", "tcp://mqtt:1883"),
+			"base":            getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249"),
+			"legacy_call":     "<base>/call/<request-id>",
+			"legacy_response": "<base>/response/<request-id>",
+			"request":         "<base>/request with {request_id, reply_to, uri, payload, context}",
+		},
+		"capabilities": []map[string]any{
+			{"id": "stepper.status", "uri": "stepper://{device}/axis/{axis}/query/status", "kind": "query", "side_effects": false, "approval": "not_required"},
+			{"id": "stepper.enable", "uri": "stepper://{device}/axis/{axis}/command/enable", "kind": "command", "side_effects": true, "approval": "required"},
+			{"id": "stepper.disable", "uri": "stepper://{device}/axis/{axis}/command/disable", "kind": "command", "side_effects": true, "approval": "required"},
+			{"id": "stepper.stop", "uri": "stepper://{device}/axis/{axis}/command/stop", "kind": "command", "side_effects": true, "approval": "required"},
+			{"id": "stepper.home", "uri": "stepper://{device}/axis/{axis}/command/home", "kind": "command", "side_effects": true, "approval": "required"},
+			{"id": "stepper.move_relative", "uri": "stepper://{device}/axis/{axis}/command/move-relative", "kind": "command", "side_effects": true, "approval": "required"},
+			{"id": "stepper.move_absolute", "uri": "stepper://{device}/axis/{axis}/command/move-absolute", "kind": "command", "side_effects": true, "approval": "required"},
+		},
+	})
+}
+
+func handleExamples(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodOptions {
+		writeOptions(w)
+		return
+	}
+	if r.Method != http.MethodGet {
+		writeJSON(w, http.StatusMethodNotAllowed, errResp("method_not_allowed", "GET required", nil))
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok": true,
+		"http_example": map[string]any{
+			"method": "POST",
+			"path":   "/uri/call",
+			"body":   exampleMoveCall(),
+		},
+		"mqtt_legacy_example": map[string]any{
+			"publish_topic":   getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249") + "/call/browser",
+			"subscribe_topic": getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249") + "/response/browser",
+			"body":            exampleMoveCall(),
+		},
+		"mqtt_request_reply_example": map[string]any{
+			"publish_topic": getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249") + "/request",
+			"body": map[string]any{
+				"request_id": "browser",
+				"reply_to":   getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249") + "/response/browser",
+				"uri":        exampleMoveCall()["uri"],
+				"payload":    exampleMoveCall()["payload"],
+				"context":    exampleMoveCall()["context"],
+			},
+		},
+	})
+}
+
+func handleContract(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodOptions {
+		writeOptions(w)
+		return
+	}
+	if r.Method != http.MethodGet {
+		writeJSON(w, http.StatusMethodNotAllowed, errResp("method_not_allowed", "GET required", nil))
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":         true,
+		"apiVersion": "urisys.io/v1",
+		"kind":       "UriPackRuntime",
+		"metadata": map[string]any{
+			"id":      "pololu-tic-t249-stepper",
+			"runtime": getenvDefault("URITIC_RUNTIME_PROFILE", "docker-pc-usb-ticcmd"),
+			"image":   getenvDefault("URITIC_IMAGE", "markpact/uritic-pc:0.1.0"),
+		},
+		"uri": map[string]any{
+			"scheme":               "stepper",
+			"default_example":      exampleMoveCall(),
+			"http_call":            "POST /uri/call",
+			"mqtt_ws_for_browser":  "ws://<host>:9001/mqtt",
+			"mqtt_tcp_for_runtime": getenvDefault("URITIC_MQTT_BROKER", "tcp://mqtt:1883"),
+		},
+		"safety": map[string]any{
+			"mutating_commands_require_context_approved":                             true,
+			"dry_run_prevents_ticcmd_execution":                                      true,
+			"real_usb_execution_requires_context_environment_real_and_dry_run_false": true,
+		},
+	})
+}
+
+func exampleMoveCall() map[string]any {
+	return map[string]any{
+		"uri":     "stepper://tic-t249/axis/x/command/move-relative",
+		"payload": map[string]any{"steps": 100, "speed_sps": 200},
+		"context": map[string]any{"approved": true, "dry_run": true, "environment": "mock"},
+	}
 }
 
 func (s *Server) handleCall(w http.ResponseWriter, r *http.Request) {
