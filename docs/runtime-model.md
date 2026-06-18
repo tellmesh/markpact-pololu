@@ -3,6 +3,8 @@
 Flow i Markpact nie wiedzą, czy runtime to ESP32, ESP32-P4, RPi3, Windows czy Linux.
 Wspólny kontrakt to URI call envelope — patrz [`URI-ROUTER.md`](URI-ROUTER.md).
 
+Mapa paczek (centrum [`urisys`](https://github.com/tellmesh/urisys)): [`urisys/docs/MESH.md`](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md).
+
 ```json
 {
   "uri": "stepper://tic-t249/axis/x/command/move-relative",
@@ -13,15 +15,26 @@ Wspólny kontrakt to URI call envelope — patrz [`URI-ROUTER.md`](URI-ROUTER.md
 
 ## Warstwy
 
-```text
-Markpact (CO)  →  UriRouter / resolver (GDZIE)  →  transport  →  runtime  →  driver
+```mermaid
+flowchart LR
+  MP[Markpact]
+  US[urisys]
+  UR[urirouter]
+  TR[transport]
+  RT[runtime]
+  DR[driver]
+
+  MP --> US --> UR --> TR --> RT --> DR
 ```
 
-| Plik | Rola |
-|------|------|
+| Plik / paczka | Rola |
+|---------------|------|
 | `markpacts/*.markpact.md` | capability, policy, flow |
+| [`urisys`](https://github.com/tellmesh/urisys) | orchestracja, flow runner |
+| [`urirouter`](https://github.com/tellmesh/urirouter) | resolver YAML, delegate HTTP/MQTT |
+| [`uricore`](https://github.com/tellmesh/uricore) | local dispatch gdy transport=local |
 | `profiles/targets.yaml` | deployment profiles (ops) |
-| `profiles/urisys.runtime.*.yaml` | resolver uricore (`make resolver`) |
+| `profiles/urisys.runtime.*.yaml` | resolver (`make resolver`) |
 | `profiles/stepper.payload.schema.yaml` | wspólny payload stepper |
 
 ## Materializacja kodu
@@ -44,6 +57,7 @@ src/host (uritic-host)
 
 ```bash
 export TELLMESH_ROOT=~/github/tellmesh
+pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 ```
 

@@ -1,4 +1,4 @@
-.PHONY: host esp32 esp32p4 all smoke clean package resolver resolver-check ci
+.PHONY: host esp32 esp32p4 all smoke clean package resolver resolver-check ci integration-test
 
 host:
 	./scripts/build-host.sh
@@ -23,6 +23,9 @@ resolver-check:
 
 ci:
 	./scripts/ci-markpact.sh
+
+integration-test:
+	./scripts/integration-test.sh
 
 clean:
 	rm -rf dist/* src/firmware/esp32-i2c-http-mqtt/.pio src/firmware/esp32p4-usb-http-mqtt/build

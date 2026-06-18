@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BASE="${URITIC_MQTT_BASE:-uritic/tic-t249}"
+BASE="${URITIC_MQTT_BASE:-tellmesh/tic-t249}"
 REQ_ID="smoke"
 BODY='{"uri":"stepper://tic-t249/axis/x/command/move-relative","payload":{"steps":100,"speed_sps":200},"context":{"approved":true,"dry_run":true,"environment":"mock"}}'
 

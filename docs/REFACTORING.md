@@ -1,10 +1,13 @@
 # Plan refaktoryzacji — URI Router / markpact-pololu
 
-Status na 2026-06-18. Powiązany model: [`URI-ROUTER.md`](URI-ROUTER.md).
+Status na 2026-06-18. Powiązany model: [`URI-ROUTER.md`](URI-ROUTER.md).  
+Mapa mesh (centrum urisys): [`urisys/docs/MESH.md`](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md).
 
 ## Cel
 
-Jeden logiczny **UriRouter** (semantyka URI + policy + resolver), wiele adapterów transportowych i runtime'ów (ESP32 → cloud), bez jednego „Traefika dla wszystkiego”.
+Jeden logiczny **UriRouter** (semantyka URI + resolver + transport), wiele adapterów i runtime'ów (ESP32 → cloud), bez jednego „Traefika dla wszystkiego”.
+
+Implementacja: pakiet **[`urirouter`](https://github.com/tellmesh/urirouter)** (`uri_router`), orchestracja przez **[`urisys`](https://github.com/tellmesh/urisys)**.
 
 ## Fazy
 
@@ -13,7 +16,7 @@ Jeden logiczny **UriRouter** (semantyka URI + policy + resolver), wiele adapter�
 | Zadanie | Artefakt |
 |---------|----------|
 | Kontrakt Markpact external `runtime://resolver` | `markpacts/pololu-tic-t249.stepper.markpact.md` |
-| Resolver uricore (HTTP delegate) | `profiles/urisys.runtime.*.yaml` |
+| Resolver (HTTP delegate) | `profiles/urisys.runtime.*.yaml` |
 | Hybrid flow PC + ESP32 | `tic-t249-hybrid-pc-esp32` |
 | machine-cycle → Pololu resolver | `markpact-contracts/.../urisys.runtime.machine-cycle-pololu.yaml` |
 | Docker registry labels | `docker-compose.yml` |
@@ -30,22 +33,28 @@ Jeden logiczny **UriRouter** (semantyka URI + policy + resolver), wiele adapter�
 | UriTransportBinding | `markpact-contracts/.../uri-transport-binding.stepper.yaml` |
 | CI drift + smoke | `.github/workflows/ci.yml`, `make ci` |
 
-### Faza 2 — Transporty (🔄 w toku)
+### Faza 2 — Transporty (✅)
 
 | Zadanie | Status | Artefakt |
 |---------|--------|----------|
 | MQTT canonical `tellmesh/…` | ✅ | `targets.yaml`, `uritic-host` dual-base |
-| Natywny MQTT w `uri_control.transport` | ✅ | `uricore` (broker + paho-mqtt) |
+| Natywny MQTT | ✅ | `uri_router.transport` (paho-mqtt) |
 | Resolver MQTT PC | ✅ | `urisys.runtime.mqtt-pc.yaml` (generated) |
-| `request_id` / `trace_id` / `deadline_ms` | ✅ | `uri_control/envelope.py`, `uritic-host` |
-| NATS / Zenoh / serial | 📋 | Faza 3+ |
+| `request_id` / `trace_id` / `deadline_ms` | ✅ | `uri_router.envelope`, `uritic-host` |
+| Integration test HTTP+MQTT+urisys | ✅ | `scripts/integration-test.sh` |
+| NATS / Zenoh / serial | 📋 | Faza 4+ |
 
-### Faza 3 — Router docelowy (🔄 częściowo)
+### Faza 3 — Router docelowy (🔄 w toku)
 
 | Zadanie | Status | Artefakt |
 |---------|--------|----------|
-| `targets.profiles` + `context.runtime_profile` | ✅ | `uricore/resolver.py`, hybrid resolver |
-| Centralna `policy.operations` | 📋 | nadal w handlerach + device_profile |
+| Pakiet `urirouter` wyodrębniony z `uricore` | ✅ | `tellmesh/urirouter` |
+| Shimy `uri_control.*` w `uricore` | ✅ | re-export z `uri_router` |
+| `urisys` → `uri_router` bezpośrednio | ✅ | `markpact_run.py`, `pyproject.toml` |
+| Dokumentacja mesh + diagramy | ✅ | `urisys/docs/MESH.md` |
+| `targets.profiles` + `context.runtime_profile` | ✅ | `uri_router.resolver`, hybrid resolver |
+| PyPI publish `urirouter` | 📋 | CI release |
+| Centralna `policy.operations` | 📋 | handlerach + device_profile |
 | `urirouter-embedded` / `uri_routes.h` | 📋 | marksync |
 | Cloud registry + audit | 📋 | urisys-node |
 
@@ -62,25 +71,25 @@ Jeden logiczny **UriRouter** (semantyka URI + policy + resolver), wiele adapter�
 ```bash
 make resolver          # generuj urisys.runtime.*.yaml
 make resolver-check    # CI drift guard
-make ci                # pełny lokalny CI
+make ci                # walidacja + smoke
+make integration-test  # HTTP/MQTT/urisys/uri_router delegate
 
 export TELLMESH_ROOT=~/github/tellmesh
+pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 
-# MQTT delegate (wymaga działającego brokera + uritic-host)
+# MQTT delegate (broker + uritic-host)
 export URISYS_RESOLVER_CONFIG=$PWD/profiles/urisys.runtime.mqtt-pc.yaml
 urisys markpact run markpacts/pololu-tic-t249.stepper.markpact.md#tic-t249-smoke \
   --config profiles/edge.config.yaml --approve --dry-run --force
-
-# runtime_profile overlay (bez zmiany authority URI)
-# context: { "runtime_profile": "esp32-i2c-http-mqtt", ... }
 ```
 
 ## Metryki
 
 | Metryka | Stan |
 |---------|------|
+| Pakiet routera | `urirouter` 0.1.0 (osobne repo) |
 | Formatów resolvera | 1 źródło (`targets.yaml`) + generator |
-| Transportów urisys | http, mqtt-native, mqtt-bridge |
-| Topic MQTT | canonical + legacy |
-| CI | GitHub Actions + `make ci` |
+| Transportów | http, mqtt-native, mqtt-bridge |
+| Topic MQTT | canonical `tellmesh/` + legacy `uritic/` |
+| CI | GitHub Actions + `make ci` + integration-test |
