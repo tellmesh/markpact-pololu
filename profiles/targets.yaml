@@ -1,0 +1,53 @@
+# Example runtime resolver targets. The flow does not import this directly;
+# urisys/marksync can materialize platform-specific runtime files from it.
+
+targets:
+  tic-t249:
+    scheme: stepper
+    axis: x
+    logical_device: tic-t249
+
+profiles:
+  esp32-i2c-http:
+    authority: tic-t249
+    transport: http
+    endpoint: http://192.168.4.1:8791/uri/call
+    physical:
+      controller: pololu-tic-t249
+      interface: i2c
+      i2c_address: 14
+      sda_gpio: 21
+      scl_gpio: 22
+
+  rpi3-linux-usb-ticcmd:
+    authority: tic-t249
+    transport: http
+    endpoint: http://rpi3.local:8791/uri/call
+    binary: uritic-host-rpi3-armv7
+    physical:
+      controller: pololu-tic-t249
+      interface: usb
+      dependency: ticcmd
+      serial_env: TIC_SERIAL
+
+  pc-linux-usb-ticcmd:
+    authority: tic-t249
+    transport: http
+    endpoint: http://127.0.0.1:8791/uri/call
+    binary: uritic-host-linux-amd64
+    physical:
+      controller: pololu-tic-t249
+      interface: usb
+      dependency: ticcmd
+      serial_env: TIC_SERIAL
+
+  pc-windows-usb-ticcmd:
+    authority: tic-t249
+    transport: http
+    endpoint: http://127.0.0.1:8791/uri/call
+    binary: uritic-host-windows-amd64.exe
+    physical:
+      controller: pololu-tic-t249
+      interface: usb
+      dependency: ticcmd.exe
+      serial_env: TIC_SERIAL

@@ -1,0 +1,16 @@
+# Local credentials (use secrets.example.h as template)
+esp32/include/secrets.h
+
+# PlatformIO / ESP32 build artifacts
+.pio/
+
+# Host binaries (build with ./scripts/build-host.sh)
+dist/uritic-host-*
+
+# ESP32 firmware binaries (build with ./scripts/build-esp32.sh)
+dist/*.bin
+dist/*.elf
+
+# Editor
+.idea/
+.vscode/

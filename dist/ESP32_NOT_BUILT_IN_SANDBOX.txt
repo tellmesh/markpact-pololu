@@ -1,0 +1,6 @@
+ESP32 firmware binary is generated with:
+
+    ./scripts/build-esp32.sh
+
+This ChatGPT sandbox does not include PlatformIO, so the .bin/.elf files were not built here.
+The source and build script are included in esp32/ and scripts/build-esp32.sh.
