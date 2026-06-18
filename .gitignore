@@ -14,6 +14,7 @@ dist/*.elf
 # Editor
 .idea/
 .vscode/
+.markpact/
 .idea
 __pycache__/
 *.py[cod]

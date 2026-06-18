@@ -178,26 +178,30 @@ uritic/tic-t249/response/browser
 
 ## Orchestracja urisys (PC + ESP32)
 
-Resolvery zgodne z `uricore` (nie mylić z `profiles/targets.yaml`, który opisuje deployment):
+Dokumentacja: [`docs/URI-ROUTER.md`](docs/URI-ROUTER.md) · plan: [`docs/REFACTORING.md`](docs/REFACTORING.md).
+
+```bash
+make resolver   # profiles/targets.yaml → profiles/urisys.runtime.*.yaml
+```
+
+Resolvery zgodne z `uricore`:
 
 ```text
-profiles/urisys.runtime.hybrid.yaml      # PC + ESP32 w jednym flow
+profiles/urisys.runtime.hybrid.yaml
 profiles/urisys.runtime.pc-only.yaml
 profiles/urisys.runtime.esp32-only.yaml
+profiles/edge.config.yaml          # resolver_path względem profiles/
 ```
 
 ```bash
 export TELLMESH_ROOT=~/github/tellmesh
-export URISYS_RESOLVER_CONFIG=$PWD/profiles/urisys.runtime.hybrid.yaml
-
 ./scripts/run-urisys-flow.sh tic-t249-safe-relative-move
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 ```
 
-Przykłady resolverów w `markpact-contracts/packs/examples/`:
+MQTT canonical: `tellmesh/tic-t249` (legacy `uritic/tic-t249` nadal obsługiwany przez `uritic-host`).
 
-- `urisys.runtime.pololu-hybrid.yaml`
-- `urisys.runtime.machine-cycle-pololu.yaml` — `machine-cycle-process` → uritic-host
+Przykłady w `markpact-contracts/packs/examples/`: `uri-transport-binding.stepper.yaml`, `urisys.runtime.pololu-hybrid.yaml`.
 
 ## Bezpieczeństwo
 

@@ -1,4 +1,4 @@
-.PHONY: host esp32 esp32p4 all smoke clean package
+.PHONY: host esp32 esp32p4 all smoke clean package resolver resolver-check
 
 host:
 	./scripts/build-host.sh
@@ -14,6 +14,12 @@ all:
 
 smoke:
 	./scripts/smoke-host-mock.sh
+
+resolver:
+	python3 scripts/generate-urisys-runtime.py
+
+resolver-check:
+	python3 scripts/generate-urisys-runtime.py --check
 
 clean:
 	rm -rf dist/* src/firmware/esp32-i2c-http-mqtt/.pio src/firmware/esp32p4-usb-http-mqtt/build

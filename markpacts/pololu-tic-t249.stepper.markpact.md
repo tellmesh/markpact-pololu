@@ -129,8 +129,10 @@ uses:
   - uristepper
 adapter:
   call: POST /uri/call
-  mqtt_call_topic: uritic/tic-t249/call/{request_id}
-  mqtt_response_topic: uritic/tic-t249/response/{request_id}
+  mqtt_call_topic: tellmesh/tic-t249/call/{request_id}
+  mqtt_response_topic: tellmesh/tic-t249/response/{request_id}
+  mqtt_request_topic: tellmesh/tic-t249/request
+  mqtt_legacy_base: uritic/tic-t249
   docker_compose: docker-compose.yml
   website: http://localhost:8080/
   routes: GET /uri/routes

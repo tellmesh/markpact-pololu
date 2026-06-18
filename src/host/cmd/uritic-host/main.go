@@ -67,7 +67,8 @@ func main() {
 	maxSteps := flag.Int64("max-steps", 100000, "safety limit for absolute relative step delta")
 	webDir := flag.String("web-dir", getenvDefault("URITIC_WEB_DIR", "src/web"), "directory containing index.html; empty disables static UI")
 	mqttBroker := flag.String("mqtt-broker", os.Getenv("URITIC_MQTT_BROKER"), "optional MQTT broker, e.g. tcp://127.0.0.1:1883")
-	mqttBase := flag.String("mqtt-base", getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249"), "MQTT topic base; supports <base>/request + reply_to and legacy <base>/call/<id>")
+	mqttBase := flag.String("mqtt-base", getenvDefault("URITIC_MQTT_BASE", "tellmesh/tic-t249"), "MQTT topic base (canonical tellmesh/…)")
+	mqttLegacyBase := flag.String("mqtt-legacy-base", getenvDefault("URITIC_MQTT_LEGACY_BASE", "uritic/tic-t249"), "optional legacy MQTT base subscribed for backward compatibility")
 	mqttClientID := flag.String("mqtt-client-id", getenvDefault("URITIC_MQTT_CLIENT_ID", "uritic-host-"+hostnameShort()), "MQTT client id")
 	flag.Parse()
 
@@ -93,7 +94,7 @@ func main() {
 
 	if *mqttBroker != "" {
 		go func() {
-			mc := NewMinimalMQTTClient(*mqttBroker, *mqttClientID, *mqttBase, s)
+			mc := NewMinimalMQTTClient(*mqttBroker, *mqttClientID, *mqttBase, *mqttLegacyBase, s)
 			mc.RunForever(context.Background())
 		}()
 	}
@@ -119,7 +120,8 @@ func handleRoutes(w http.ResponseWriter, r *http.Request) {
 		"http":            map[string]any{"call": "POST /uri/call", "routes": "GET /uri/routes", "contract": "GET /.well-known/markpact"},
 		"mqtt": map[string]any{
 			"broker":          getenvDefault("URITIC_MQTT_BROKER", "tcp://mqtt:1883"),
-			"base":            getenvDefault("URITIC_MQTT_BASE", "uritic/tic-t249"),
+			"base":            getenvDefault("URITIC_MQTT_BASE", "tellmesh/tic-t249"),
+			"legacy_base":     getenvDefault("URITIC_MQTT_LEGACY_BASE", "uritic/tic-t249"),
 			"legacy_call":     "<base>/call/<request-id>",
 			"legacy_response": "<base>/response/<request-id>",
 			"request":         "<base>/request with {request_id, reply_to, uri, payload, context}",
@@ -387,12 +389,29 @@ func (s *Server) runTiccmd(parent context.Context, args ...string) (stdout strin
 // Minimal MQTT 3.1.1 client, QoS0 only. It is deliberately stdlib-only so the
 // RPi3/Windows/Linux binary can be cross-compiled without external modules.
 type MinimalMQTTClient struct {
-	Broker   string
-	ClientID string
-	Base     string
-	Server   *Server
-	conn     net.Conn
-	mu       sync.Mutex
+	Broker     string
+	ClientID   string
+	Base       string
+	LegacyBase string
+	Server     *Server
+	conn       net.Conn
+	mu         sync.Mutex
+}
+
+func (m *MinimalMQTTClient) topicBases() []string {
+	seen := map[string]struct{}{}
+	var out []string
+	for _, base := range []string{strings.Trim(m.Base, "/"), strings.Trim(m.LegacyBase, "/")} {
+		if base == "" {
+			continue
+		}
+		if _, ok := seen[base]; ok {
+			continue
+		}
+		seen[base] = struct{}{}
+		out = append(out, base)
+	}
+	return out
 }
 
 type MQTTCallEnvelope struct {
@@ -403,8 +422,14 @@ type MQTTCallEnvelope struct {
 	Context   map[string]any `json:"context"`
 }
 
-func NewMinimalMQTTClient(broker, clientID, base string, server *Server) *MinimalMQTTClient {
-	return &MinimalMQTTClient{Broker: broker, ClientID: clientID, Base: strings.Trim(base, "/"), Server: server}
+func NewMinimalMQTTClient(broker, clientID, base, legacyBase string, server *Server) *MinimalMQTTClient {
+	return &MinimalMQTTClient{
+		Broker:     broker,
+		ClientID:   clientID,
+		Base:       strings.Trim(base, "/"),
+		LegacyBase: strings.Trim(legacyBase, "/"),
+		Server:     server,
+	}
 }
 
 func (m *MinimalMQTTClient) RunForever(ctx context.Context) {
@@ -434,15 +459,15 @@ func (m *MinimalMQTTClient) run(ctx context.Context) error {
 	if err := m.connect(); err != nil {
 		return err
 	}
-	callTopic := m.Base + "/call/#"
-	requestTopic := m.Base + "/request"
-	if err := m.subscribe(callTopic); err != nil {
-		return err
+	for _, base := range m.topicBases() {
+		if err := m.subscribe(base + "/call/#"); err != nil {
+			return err
+		}
+		if err := m.subscribe(base + "/request"); err != nil {
+			return err
+		}
 	}
-	if err := m.subscribe(requestTopic); err != nil {
-		return err
-	}
-	log.Printf("mqtt connected broker=%s subscribe=%s,%s response=%s/response or reply_to", addr, callTopic, requestTopic, m.Base)
+	log.Printf("mqtt connected broker=%s bases=%v response=<base>/response or reply_to", addr, m.topicBases())
 	go m.pingLoop(ctx)
 	for {
 		pt, payload, err := readMQTTPacket(conn)
@@ -465,36 +490,44 @@ func (m *MinimalMQTTClient) run(ctx context.Context) error {
 }
 
 func (m *MinimalMQTTClient) handlePublish(topic string, body []byte) {
-	requestTopic := m.Base + "/request"
-	if topic == requestTopic {
-		var env MQTTCallEnvelope
-		dec := json.NewDecoder(bytes.NewReader(body))
-		dec.UseNumber()
-		if err := dec.Decode(&env); err != nil {
-			resp := errResp("bad_json", err.Error(), map[string]any{"mqtt_topic": topic})
-			m.publishJSON(m.Base+"/response", resp, "")
+	for _, base := range m.topicBases() {
+		requestTopic := base + "/request"
+		if topic == requestTopic {
+			m.handleRequestTopic(topic, body)
 			return
 		}
-		if env.Payload == nil {
-			env.Payload = map[string]any{}
+		prefix := base + "/call/"
+		if strings.HasPrefix(topic, prefix) {
+			m.handleLegacyCallTopic(topic, body, prefix)
+			return
 		}
-		if env.Context == nil {
-			env.Context = map[string]any{}
-		}
-		resp := m.Server.Dispatch(context.Background(), CallRequest{URI: env.URI, Payload: env.Payload, Context: env.Context})
-		replyTo := env.ReplyTo
-		if replyTo == "" {
-			replyTo = m.Base + "/response"
-		}
-		m.publishJSON(replyTo, resp, env.RequestID)
-		return
 	}
+}
 
-	// Legacy topic shape: <base>/call/<id>. Body is the raw URI call envelope.
-	prefix := m.Base + "/call/"
-	if !strings.HasPrefix(topic, prefix) {
+func (m *MinimalMQTTClient) handleRequestTopic(topic string, body []byte) {
+	var env MQTTCallEnvelope
+	dec := json.NewDecoder(bytes.NewReader(body))
+	dec.UseNumber()
+	if err := dec.Decode(&env); err != nil {
+		resp := errResp("bad_json", err.Error(), map[string]any{"mqtt_topic": topic})
+		m.publishJSON(m.Base+"/response", resp, "")
 		return
 	}
+	if env.Payload == nil {
+		env.Payload = map[string]any{}
+	}
+	if env.Context == nil {
+		env.Context = map[string]any{}
+	}
+	resp := m.Server.Dispatch(context.Background(), CallRequest{URI: env.URI, Payload: env.Payload, Context: env.Context})
+	replyTo := env.ReplyTo
+	if replyTo == "" {
+		replyTo = m.Base + "/response"
+	}
+	m.publishJSON(replyTo, resp, env.RequestID)
+}
+
+func (m *MinimalMQTTClient) handleLegacyCallTopic(topic string, body []byte, prefix string) {
 	id := strings.Trim(strings.TrimPrefix(topic, prefix), "/")
 	if id == "" || strings.Contains(id, "/") {
 		id = "default"
@@ -508,7 +541,8 @@ func (m *MinimalMQTTClient) handlePublish(topic string, body []byte) {
 	} else {
 		resp = m.Server.Dispatch(context.Background(), req)
 	}
-	m.publishJSON(m.Base+"/response/"+id, resp, id)
+	base := strings.TrimSuffix(prefix, "/call/")
+	m.publishJSON(base+"/response/"+id, resp, id)
 }
 
 func (m *MinimalMQTTClient) publishJSON(topic string, resp CallResponse, requestID string) {

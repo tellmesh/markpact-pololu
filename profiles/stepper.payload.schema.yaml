@@ -1,0 +1,34 @@
+# Shared payload hints for stepper:// URIs (Pololu Tic + uristepper interop).
+# Validators may treat unknown keys as opaque. See REFACTORING.md Faza 4.
+
+apiVersion: tellmesh.io/v1
+kind: UriPayloadSchema
+metadata:
+  scheme: stepper
+  version: 0.1.0
+
+operations:
+  stepper.status:
+  stepper.enable:
+  stepper.disable:
+  stepper.stop:
+  stepper.home:
+
+  stepper.move_relative:
+    payload:
+      steps: {type: integer, required: true, description: Tic microsteps}
+      speed_sps: {type: number, default: 200}
+      accel_sps2: {type: number, optional: true, description: Pololu Tic profile}
+      direction: {type: string, enum: [cw, ccw], optional: true, description: uristepper / machine-cycle compat}
+
+  stepper.move_absolute:
+    payload:
+      position: {type: integer, required: true}
+      speed_sps: {type: number, default: 200}
+      accel_sps2: {type: number, optional: true}
+
+context:
+  approved: {type: boolean, required_for: [command]}
+  dry_run: {type: boolean, default: true}
+  environment: {type: string, enum: [mock, real, esp32, edge-linux]}
+  runtime_profile: {type: string, optional: true, description: future targets.profiles selector}

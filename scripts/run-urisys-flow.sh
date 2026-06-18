@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 URISYS_ROOT="${TELLMESH_ROOT:-$HOME/github/tellmesh}/urisys"
 MARKPACT="$ROOT/markpacts/pololu-tic-t249.stepper.markpact.md"
 FLOW="${1:-tic-t249-safe-relative-move}"
-RESOLVER="${URISYS_RESOLVER_CONFIG:-$ROOT/profiles/urisys.runtime.hybrid.yaml}"
+RESOLVER="${URISYS_RESOLVER_CONFIG:-}"
 CONFIG="${URISYS_EDGE_CONFIG:-$ROOT/profiles/edge.config.yaml}"
 
 if [[ ! -d "$URISYS_ROOT/.venv" ]]; then
@@ -17,7 +17,9 @@ fi
 # shellcheck disable=SC1091
 source "$URISYS_ROOT/.venv/bin/activate"
 export TELLMESH_ROOT="${TELLMESH_ROOT:-$HOME/github/tellmesh}"
-export URISYS_RESOLVER_CONFIG="$RESOLVER"
+if [[ -n "$RESOLVER" ]]; then
+  export URISYS_RESOLVER_CONFIG="$RESOLVER"
+fi
 
 EXTRA=()
 if [[ "${2:-}" == "--real" ]]; then
