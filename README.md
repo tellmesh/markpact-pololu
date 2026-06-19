@@ -184,7 +184,7 @@ Dokumentacja: [`docs/URI-ROUTER.md`](docs/URI-ROUTER.md) · plan: [`docs/REFACTO
 make resolver   # profiles/targets.yaml → profiles/urisys.runtime.*.yaml
 ```
 
-Resolvery ładowane przez [`urirouter`](https://github.com/tellmesh/urirouter) (`uri_router`), orchestracja przez [`urisys`](https://github.com/tellmesh/urisys):
+Resolvery ładowane przez [`uriresolver`](https://github.com/tellmesh/uriresolver) (`uri_resolver`), orchestracja przez [`urisys`](https://github.com/tellmesh/urisys):
 
 ```text
 profiles/urisys.runtime.hybrid.yaml
@@ -195,7 +195,7 @@ profiles/edge.config.yaml          # resolver_path względem profiles/
 
 ```bash
 export TELLMESH_ROOT=~/github/tellmesh
-pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
+pip install -e $TELLMESH_ROOT/uriresolver -e $TELLMESH_ROOT/uricore
 ./scripts/run-urisys-flow.sh tic-t249-safe-relative-move
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 make integration-test
@@ -215,17 +215,17 @@ Przykłady w `markpact-contracts/packs/examples/`: `uri-transport-binding.steppe
 
 ## Ekosystem TellMesh
 
-Orchestrator: **[urisys](https://github.com/tellmesh/urisys)** · Mapa: **[MESH.md](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md)** · Model: **[ECOSYSTEM.md](https://github.com/tellmesh/urisys/blob/main/../docs/ECOSYSTEM.md)**
+Orchestrator: **[urisys](https://github.com/tellmesh/urisys)** · Mapa: **[MESH.md](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md)** · Model: **[ECOSYSTEM.md](https://github.com/tellmesh/urisys/blob/main/docs/ECOSYSTEM.md)**
 
 | Pole | Wartość |
 |------|---------|
 | **Warstwa** | Device reference (Pololu Tic T249) |
 | **Scheme** | `stepper://` |
 | **Orchestrator** | [urisys](https://github.com/tellmesh/urisys) |
-| **Router** | [urirouter](https://github.com/tellmesh/urirouter) + `profiles/urisys.runtime.*.yaml` |
+| **Router** | [uriresolver](https://github.com/tellmesh/uriresolver) + `profiles/urisys.runtime.*.yaml` |
 | **Runtime** | `uritic-host` (Go), ESP32 firmware |
 
-Runtime edge: **`uri_control.edge`** w pakiecie **`uricore`** (legacy `urisysedge` usunięty 2026-06).
-Router intencji: **`urirouter`** (`uri_router`) — resolve + HTTP/MQTT delegate.
+Runtime edge: **`uri_control.edge`** w pakiecie **`uricontrol`** (legacy PyPI `uricore` / `urisysedge` usunięty 2026-06).
+Resolver intencji: **`uriresolver`** (`uri_resolver`) + transport w **`uritransport`**; policy gate: **`uriguard`** (`uri_guard`).
 
 <!-- end-ecosystem -->

@@ -2,7 +2,7 @@
 
 Ten dokument opisuje **logiczny router URI** (UriRouter) używany w `markpact-pololu` i orchestrowany przez [`urisys`](https://github.com/tellmesh/urisys).
 
-**Implementacja Python:** pakiet [`urirouter`](https://github.com/tellmesh/urirouter) (`import uri_router`).  
+**Implementacja Python:** pakiet [`uriresolver`](https://github.com/tellmesh/uriresolver) (`import uri_resolver`).  
 **Mapa całego mesh:** [`urisys/docs/MESH.md`](https://github.com/tellmesh/urisys/blob/main/docs/MESH.md).
 
 ## Zasada
@@ -20,7 +20,7 @@ Intencja = `operation` z capability URI, np. `stepper.move_relative`, `screen.fr
 flowchart LR
   MP[Markpact CO]
   US[urisys orchestration]
-  UR[urirouter GDZIE+JAK]
+  UR[uriresolver GDZIE+JAK]
   TR[Transport HTTP MQTT]
   RT[Runtime host ESP32]
   DR[Driver ticcmd I²C]
@@ -32,8 +32,8 @@ flowchart LR
 |---------|---------------|------|
 | Markpact | `markpacts/*.markpact.md` | CO — capability, flow, policy |
 | urisys | [tellmesh/urisys](https://github.com/tellmesh/urisys) | wykonanie, approval, flow runner |
-| UriRouter | [tellmesh/urirouter](https://github.com/tellmesh/urirouter) | resolve → target → transport |
-| uricore | [tellmesh/uricore](https://github.com/tellmesh/uricore) | registry, policy, local dispatch |
+| UriRouter | [tellmesh/uriresolver](https://github.com/tellmesh/uriresolver) | resolve → target → transport |
+| uricore | [tellmesh/uricontrol](https://github.com/tellmesh/uricontrol) | registry, policy, local dispatch |
 | Transport | binding spec + host | HTTP, MQTT, (NATS, Zenoh…) |
 | Runtime | `uritic-host`, ESP32 | `/uri/call` edge |
 | Ingress (opcja) | nginx / Traefik | TLS, reverse proxy — **nie** semantyka URI |
@@ -63,7 +63,7 @@ Traefik/Envoy **nie** zastępują UriRouter.
 | `request_id`, `reply_to` | opcjonalne | zalecane | ✅ MQTT |
 | `trace_id`, `deadline_ms` | opcjonalne | opcjonalne | ✅ |
 
-Normalizacja koperty: `uri_router.envelope.normalize_call_envelope`  
+Normalizacja koperty: `uri_resolver.envelope.normalize_call_envelope`  
 Spec transportów: [`markpact-contracts/.../uri-transport-binding.stepper.yaml`](https://github.com/tellmesh/markpact-contracts/blob/main/packs/examples/uri-transport-binding.stepper.yaml)
 
 ## Cztery tabele routera
@@ -73,7 +73,7 @@ Spec transportów: [`markpact-contracts/.../uri-transport-binding.stepper.yaml`]
 | **Routes** | `markpacts/pololu-tic-t249.stepper.markpact.md` | urisys manifest |
 | **Targets** | `profiles/urisys.runtime.*.yaml` | `URISYS_RESOLVER_CONFIG` / `edge.config.yaml` |
 | **Policy** | Markpact `policy` + `runtime.device_profile` | `uri_control` Runtime |
-| **Transports** | binding spec + `adapter` w Markpact | `uri_router.transport` |
+| **Transports** | binding spec + `adapter` w Markpact | `uri_resolver.transport` |
 
 Wybór profilu runtime bez zmiany authority URI:
 
@@ -82,7 +82,7 @@ context:
   runtime_profile: esp32-i2c-http-mqtt
 ```
 
-Resolver `tic-t249.profiles` (hybrid) + `runtime_profile` w `uri_router.resolver`.
+Resolver `tic-t249.profiles` (hybrid) + `runtime_profile` w `uri_resolver.resolver`.
 
 `profiles/targets.yaml` — deployment (profile sprzętowe, piny, Docker).  
 `profiles/urisys.runtime.*.yaml` — resolver — generuj z targets:
@@ -97,7 +97,7 @@ make resolver   # → profiles/urisys.runtime.{pc-only,esp32-only,hybrid,mqtt-pc
 sequenceDiagram
   participant F as flow / CLI / HTTP
   participant U as urisys
-  participant R as uri_router
+  participant R as uri_resolver
   participant H as uritic-host
 
   F->>U: POST /uri/call envelope
@@ -112,10 +112,10 @@ sequenceDiagram
   end
 ```
 
-## API (urirouter)
+## API (uriresolver)
 
 ```python
-from uri_router import UriRouter
+from uri_resolver import UriRouter
 
 router = UriRouter()
 router.load("profiles/urisys.runtime.hybrid.yaml")
@@ -126,7 +126,7 @@ router.delegate(
 )
 ```
 
-Kompatybilność wsteczna w `uricore`: `uri_control.resolver`, `uri_control.transport`, `uri_control.envelope` re-eksportują `uri_router`.
+Kompatybilność wsteczna w `uricore`: `uri_control.resolver`, `uri_control.transport`, `uri_control.envelope` re-eksportują `uri_resolver`.
 
 ## Skala
 

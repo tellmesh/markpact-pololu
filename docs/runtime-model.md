@@ -19,7 +19,7 @@ Mapa paczek (centrum [`urisys`](https://github.com/tellmesh/urisys)): [`urisys/d
 flowchart LR
   MP[Markpact]
   US[urisys]
-  UR[urirouter]
+  UR[uriresolver]
   TR[transport]
   RT[runtime]
   DR[driver]
@@ -31,8 +31,8 @@ flowchart LR
 |---------------|------|
 | `markpacts/*.markpact.md` | capability, policy, flow |
 | [`urisys`](https://github.com/tellmesh/urisys) | orchestracja, flow runner |
-| [`urirouter`](https://github.com/tellmesh/urirouter) | resolver YAML, delegate HTTP/MQTT |
-| [`uricore`](https://github.com/tellmesh/uricore) | local dispatch gdy transport=local |
+| [`uriresolver`](https://github.com/tellmesh/uriresolver) | resolver YAML, delegate HTTP/MQTT |
+| [`uricore`](https://github.com/tellmesh/uricontrol) | local dispatch gdy transport=local |
 | `profiles/targets.yaml` | deployment profiles (ops) |
 | `profiles/urisys.runtime.*.yaml` | resolver (`make resolver`) |
 | `profiles/stepper.payload.schema.yaml` | wspólny payload stepper |
@@ -57,7 +57,7 @@ src/host (uritic-host)
 
 ```bash
 export TELLMESH_ROOT=~/github/tellmesh
-pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
+pip install -e $TELLMESH_ROOT/uriresolver -e $TELLMESH_ROOT/uricore
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 ```
 

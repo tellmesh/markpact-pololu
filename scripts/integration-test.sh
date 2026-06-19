@@ -179,7 +179,7 @@ targets:
     transport: http
     endpoint: http://127.0.0.1:$PORT/uri/call
 YAML
-  PYTHONPATH="${TELLMESH_ROOT}/urirouter/src:${TELLMESH_ROOT}/uricore/core/python:${PYTHONPATH:-}" python3 - <<'PY'
+  PYTHONPATH="${TELLMESH_ROOT}/uriresolver/src:${TELLMESH_ROOT}/uricore/core/python:${PYTHONPATH:-}" python3 - <<'PY'
 import json
 from uri_control.edge.runtime import Runtime
 from uri_control.resolver import load_resolver_into_runtime
@@ -216,7 +216,7 @@ targets:
       broker: tcp://127.0.0.1:$MQTT_PORT
       timeout_ms: 8000
 YAML
-  PYTHONPATH="${TELLMESH_ROOT:-$HOME/github/tellmesh}/urirouter/src:${TELLMESH_ROOT:-$HOME/github/tellmesh}/uricore/core/python:${PYTHONPATH:-}" python3 - <<'PY'
+  PYTHONPATH="${TELLMESH_ROOT:-$HOME/github/tellmesh}/uriresolver/src:${TELLMESH_ROOT:-$HOME/github/tellmesh}/uricore/core/python:${PYTHONPATH:-}" python3 - <<'PY'
 import json, os
 from uri_control.edge.runtime import Runtime
 from uri_control.resolver import load_resolver_into_runtime

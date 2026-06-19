@@ -36,7 +36,7 @@ jobs:
         run: |
           pip install pyyaml
           if [ -d ../urisys ]; then
-            pip install -e ../uricore/core/python 2>/dev/null || pip install ../uricore 2>/dev/null || true
+            pip install -e ../uricontrol/core/python 2>/dev/null || pip install ../uricore 2>/dev/null || true
             pip install -e ../urisys 2>/dev/null || true
           fi
 

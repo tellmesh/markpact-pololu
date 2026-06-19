@@ -7,7 +7,7 @@ Mapa mesh (centrum urisys): [`urisys/docs/MESH.md`](https://github.com/tellmesh/
 
 Jeden logiczny **UriRouter** (semantyka URI + resolver + transport), wiele adapterów i runtime'ów (ESP32 → cloud), bez jednego „Traefika dla wszystkiego”.
 
-Implementacja: pakiet **[`urirouter`](https://github.com/tellmesh/urirouter)** (`uri_router`), orchestracja przez **[`urisys`](https://github.com/tellmesh/urisys)**.
+Implementacja: pakiet **[`uriresolver`](https://github.com/tellmesh/uriresolver)** (`uri_resolver`), orchestracja przez **[`urisys`](https://github.com/tellmesh/urisys)**.
 
 ## Fazy
 
@@ -38,9 +38,9 @@ Implementacja: pakiet **[`urirouter`](https://github.com/tellmesh/urirouter)** (
 | Zadanie | Status | Artefakt |
 |---------|--------|----------|
 | MQTT canonical `tellmesh/…` | ✅ | `targets.yaml`, `uritic-host` dual-base |
-| Natywny MQTT | ✅ | `uri_router.transport` (paho-mqtt) |
+| Natywny MQTT | ✅ | `uri_resolver.transport` (paho-mqtt) |
 | Resolver MQTT PC | ✅ | `urisys.runtime.mqtt-pc.yaml` (generated) |
-| `request_id` / `trace_id` / `deadline_ms` | ✅ | `uri_router.envelope`, `uritic-host` |
+| `request_id` / `trace_id` / `deadline_ms` | ✅ | `uri_resolver.envelope`, `uritic-host` |
 | Integration test HTTP+MQTT+urisys | ✅ | `scripts/integration-test.sh` |
 | NATS / Zenoh / serial | 📋 | Faza 4+ |
 
@@ -48,14 +48,14 @@ Implementacja: pakiet **[`urirouter`](https://github.com/tellmesh/urirouter)** (
 
 | Zadanie | Status | Artefakt |
 |---------|--------|----------|
-| Pakiet `urirouter` wyodrębniony z `uricore` | ✅ | `tellmesh/urirouter` |
-| Shimy `uri_control.*` w `uricore` | ✅ | re-export z `uri_router` |
-| `urisys` → `uri_router` bezpośrednio | ✅ | `markpact_run.py`, `pyproject.toml` |
+| Pakiet `uriresolver` wyodrębniony z `uricore` | ✅ | `tellmesh/uriresolver` |
+| Shimy `uri_control.*` w `uricore` | ✅ | re-export z `uri_resolver` |
+| `urisys` → `uri_resolver` bezpośrednio | ✅ | `markpact_run.py`, `pyproject.toml` |
 | Dokumentacja mesh + diagramy | ✅ | `urisys/docs/MESH.md` |
-| `targets.profiles` + `context.runtime_profile` | ✅ | `uri_router.resolver`, hybrid resolver |
-| PyPI publish `urirouter` | 📋 | CI release |
+| `targets.profiles` + `context.runtime_profile` | ✅ | `uri_resolver.resolver`, hybrid resolver |
+| PyPI publish `uriresolver` | 📋 | CI release |
 | Centralna `policy.operations` | 📋 | handlerach + device_profile |
-| `urirouter-embedded` / `uri_routes.h` | 📋 | marksync |
+| `uriresolver-embedded` / `uri_routes.h` | 📋 | marksync |
 | Cloud registry + audit | 📋 | urisys-node |
 
 ### Faza 4 — Kontrakty cross-pack (📋)
@@ -72,10 +72,10 @@ Implementacja: pakiet **[`urirouter`](https://github.com/tellmesh/urirouter)** (
 make resolver          # generuj urisys.runtime.*.yaml
 make resolver-check    # CI drift guard
 make ci                # walidacja + smoke
-make integration-test  # HTTP/MQTT/urisys/uri_router delegate
+make integration-test  # HTTP/MQTT/urisys/uri_resolver delegate
 
 export TELLMESH_ROOT=~/github/tellmesh
-pip install -e $TELLMESH_ROOT/urirouter -e $TELLMESH_ROOT/uricore
+pip install -e $TELLMESH_ROOT/uriresolver -e $TELLMESH_ROOT/uricore
 ./scripts/run-urisys-flow.sh tic-t249-hybrid-pc-esp32
 
 # MQTT delegate (broker + uritic-host)
@@ -88,7 +88,7 @@ urisys markpact run markpacts/pololu-tic-t249.stepper.markpact.md#tic-t249-smoke
 
 | Metryka | Stan |
 |---------|------|
-| Pakiet routera | `urirouter` 0.1.0 (osobne repo) |
+| Pakiet routera | `uriresolver` 0.1.0 (osobne repo) |
 | Formatów resolvera | 1 źródło (`targets.yaml`) + generator |
 | Transportów | http, mqtt-native, mqtt-bridge |
 | Topic MQTT | canonical `tellmesh/` + legacy `uritic/` |
